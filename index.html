@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koshika · India's Dry Laboratory</title>
+<meta name="description" content="Koshika is a free, phone-friendly dry laboratory for Indian students and labs: sequence workbench, PCR primer design, NCBI search, BLAST, literature, Bacillus wiki and 3D structures.">
+<meta name="theme-color" content="#1e1b4b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
+<div class="shell">
+  <aside class="rail" id="rail">
+    <a class="logo" href="#/home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#lg)" stroke-width="3"/><circle cx="24" cy="24" r="15" fill="rgba(255,255,255,.08)"/><path d="M17 15c6 4 8 14 14 18M31 15c-6 4-8 14-14 18" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M19.5 19h9M18.5 24h11M19.5 29h9" stroke="#fcd34d" stroke-width="2" stroke-linecap="round"/></svg>
+      <span><b>Koshika</b><small>India's Dry Laboratory</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/home"><span class="dot">🏠</span>Home</a>
+      <div class="sec">Benches</div>
+      <a href="#/workbench"><span class="dot">🧪</span>Sequence Workbench</a>
+      <a href="#/primer"><span class="dot">🧬</span>Primer Studio</a>
+      <a href="#/blast"><span class="dot">🎯</span>BLAST</a>
+      <a href="#/structure"><span class="dot">🧊</span>3D Structures</a>
+      <div class="sec">Knowledge</div>
+      <a href="#/search"><span class="dot">🔎</span>NCBI Search</a>
+      <a href="#/wiki"><span class="dot">🦠</span>Bacillus Wiki</a>
+      <a href="#/literature"><span class="dot">📚</span>Literature</a>
+      <div class="sec">You</div>
+      <a href="#/account"><span class="dot">👤</span>Account &amp; Saved</a>
+      <a href="#/about"><span class="dot">ℹ️</span>About Koshika</a>
+    </nav>
+    <div class="foot">Built by <b>Paul Renaldi</b><br>Dept. of Biotechnology, Arignar Anna College (Arts &amp; Science), Krishnagiri</div>
+  </aside>
+  <main class="main" id="main">
+    <div class="bar"><span class="crumb" id="crumb">Koshika</span><span class="sp"></span>
+      <button class="pill" id="themeBtn" title="Switch light or dark">🌓 Theme</button>
+      <a class="pill" href="#/account" id="userPill">👤 Sign in</a>
+    </div>
+
+    <!-- HOME -->
+    <section data-view="home">
+      <div class="hero">
+        <canvas id="heroHelix" aria-hidden="true"></canvas>
+        <div class="tri"><i style="background:#f59e0b"></i><i style="background:#fff"></i><i style="background:#16a34a"></i></div>
+        <h1>A complete <span>dry lab</span> in your browser, built in India.</h1>
+        <p>Read sequences, design PCR primers, search NCBI, run BLAST, find papers, explore Bacillus genes and view 3D proteins. Free, and it works on your phone.</p>
+        <div class="row"><a class="btn" href="#/workbench">🧪 Open the Workbench</a><a class="btn ghost" href="#/primer">🧬 Design primers</a></div>
+      </div>
+      <div class="grid g4" style="margin-top:22px">
+        <div class="stat"><b>8</b><span>lab benches in one place</span></div>
+        <div class="stat"><b>₹0</b><span>free for every student</span></div>
+        <div class="stat"><b>NCBI · EBI · PDB</b><span>live public data</span></div>
+        <div class="stat"><b>📱 + 💻</b><span>phone and PC</span></div>
+      </div>
+      <div class="grid g4 mods" id="modGrid"></div>
+    </section>
+
+    <!-- WORKBENCH -->
+    <section data-view="workbench" class="hidden">
+      <div class="head"><div class="ic c-wb">🧪</div><div><h1>Sequence Workbench</h1><p>Paste DNA or protein, or open a FASTA / GenBank file. Get composition, reverse complement, translation, ORFs and restriction sites, then export.</p></div></div>
+      <div class="card">
+        <div class="row" style="margin-bottom:10px"><label class="l grow" for="wbIn" style="margin:0">Your sequence</label>
+          <button class="btn sm line" id="wbExample">Example: GFP</button>
+          <label class="btn sm line" style="cursor:pointer">📂 Open file<input type="file" id="wbFile" accept=".fa,.fasta,.fna,.faa,.gb,.gbk,.genbank,.txt,.seq" hidden></label>
+          <button class="btn sm line" id="wbClear">Clear</button></div>
+        <textarea class="in" id="wbIn" placeholder=">my_gene&#10;ATGGTGAGCAAGGGCGAGGAG..."></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="wbRun">Analyse</button>
+          <button class="btn alt" id="wbToPrimer">🧬 Send to Primer Studio</button>
+          <button class="btn alt" id="wbToBlast">🎯 Send to BLAST</button>
+          <button class="btn line" id="wbSave">💾 Save</button>
+          <span class="note" id="wbInfo"></span>
+        </div>
+      </div>
+      <div id="wbOut"></div>
+    </section>
+
+    <!-- PRIMER -->
+    <section data-view="primer" class="hidden">
+      <div class="head"><div class="ic c-pr">🧬</div><div><h1>Primer Studio</h1><p>Primer3 method with Primer-BLAST settings: design pairs, universal primers, check any primer, and verify specificity at NCBI. Any product size, including long-range.</p></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><iframe id="primerFrame" title="Primer Studio" src="about:blank" style="width:100%;height:calc(100vh - 220px);min-height:720px;border:0;display:block"></iframe></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section data-view="search" class="hidden">
+      <div class="head"><div class="ic c-se">🔎</div><div><h1>NCBI Search</h1><p>Search nucleotide sequences, proteins, genes and PubMed in one place. Open any sequence in the Workbench with one tap.</p></div></div>
+      <div class="card">
+        <div class="tabs" id="seTabs"><button data-db="nuccore" class="on">Nucleotide</button><button data-db="protein">Protein</button><button data-db="gene">Gene</button><button data-db="pubmed">PubMed</button></div>
+        <div class="row"><input class="in grow" id="seQ" placeholder="e.g. 16S rRNA Bacillus subtilis, GAPDH Homo sapiens, NM_002046"><button class="btn" id="seGo">Search</button></div>
+        <div class="chips" style="margin-top:12px" id="seEx"></div>
+      </div>
+      <div class="card" id="seOut"><div class="empty"><span class="big">🔎</span>Results from NCBI will appear here.</div></div>
+    </section>
+
+    <!-- BLAST -->
+    <section data-view="blast" class="hidden">
+      <div class="head"><div class="ic c-bl">🎯</div><div><h1>BLAST</h1><p>Find similar sequences in NCBI databases. Your query runs on NCBI's BLAST servers, which usually takes 30 seconds to a few minutes.</p></div></div>
+      <div class="card">
+        <div class="grid g3">
+          <div><label class="l" for="blProg">Program</label><select class="in" id="blProg"><option value="blastn">blastn: DNA vs DNA</option><option value="blastp">blastp: protein vs protein</option><option value="blastx">blastx: DNA (translated) vs protein</option><option value="tblastn">tblastn: protein vs DNA (translated)</option></select></div>
+          <div><label class="l" for="blDb">Database</label><select class="in" id="blDb"></select></div>
+          <div><label class="l" for="blOrg">Limit to organism (optional)</label><input class="in" id="blOrg" placeholder="e.g. Bacillus subtilis"></div>
+        </div>
+        <label class="l" for="blIn" style="margin-top:14px">Query sequence</label>
+        <textarea class="in" id="blIn" placeholder=">query&#10;AGAGTTTGATCCTGGCTCAGGACGAACGCTGGCGGCGTGCCTAATACATGCAAGTCG..."></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn" id="blGo">Run BLAST</button><button class="btn line" id="blEx">Example: 16S fragment</button><span class="note" id="blStatus"></span></div>
+      </div>
+      <div class="card" id="blOut"><div class="empty"><span class="big">🎯</span>Top hits will appear here with identity, coverage and E-value.</div></div>
+    </section>
+
+    <!-- LITERATURE -->
+    <section data-view="literature" class="hidden">
+      <div class="head"><div class="ic c-li">📚</div><div><h1>Literature</h1><p>Search over 40 million life-science papers through Europe PMC, including all of PubMed. Filter to open-access papers you can read in full.</p></div></div>
+      <div class="card">
+        <div class="row"><input class="in grow" id="liQ" placeholder="e.g. Bacillus subtilis biofilm, PCR primer design, Indian rice blast"><button class="btn" id="liGo">Search</button></div>
+        <div class="row" style="margin-top:12px"><label class="chip"><input type="checkbox" id="liOA"> Open access only</label><label class="chip"><input type="checkbox" id="liIN"> Indian authors</label><select class="in" id="liSort" style="width:auto"><option value="">Most relevant</option><option value="P_PDATE_D desc">Newest first</option><option value="CITED desc">Most cited</option></select></div>
+      </div>
+      <div class="card" id="liOut"><div class="empty"><span class="big">📚</span>Search to see papers, abstracts and full-text links.</div></div>
+    </section>
+
+    <!-- WIKI -->
+    <section data-view="wiki" class="hidden">
+      <div class="head"><div class="ic c-wk">🦠</div><div><h1>Bacillus Wiki</h1><p>Gene pages for <i>Bacillus subtilis</i> 168, the model Gram-positive bacterium, built live from NCBI: function, location, DNA, protein, papers and ready primers.</p></div></div>
+      <div class="card">
+        <div class="row"><input class="in grow" id="wkQ" placeholder="Gene name or keyword, e.g. spo0A, sporulation, amylase"><button class="btn" id="wkGo">Find gene</button></div>
+        <div class="note" style="margin:12px 0 6px">Popular genes</div>
+        <div class="chips" id="wkPop"></div>
+      </div>
+      <div id="wkOut"></div>
+    </section>
+
+    <!-- STRUCTURE -->
+    <section data-view="structure" class="hidden">
+      <div class="head"><div class="ic c-st">🧊</div><div><h1>3D Structures</h1><p>Load any protein from the Protein Data Bank by its ID, or open your own .pdb file, and rotate it in 3D.</p></div></div>
+      <div class="card">
+        <div class="row"><input class="in" id="stQ" placeholder="PDB ID, e.g. 1GFL" style="max-width:220px;text-transform:uppercase"><button class="btn" id="stGo">Load</button>
+          <label class="btn line" style="cursor:pointer">📂 Open .pdb<input type="file" id="stFile" accept=".pdb,.ent,.txt" hidden></label>
+          <select class="in" id="stStyle" style="width:auto"><option value="cartoon">Cartoon</option><option value="stick">Sticks</option><option value="sphere">Spheres</option><option value="surface">Surface</option></select>
+          <button class="btn line" id="stSpin">↻ Spin</button></div>
+        <div class="chips" style="margin-top:12px" id="stEx"></div>
+      </div>
+      <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:18px" id="stGrid">
+        <div class="card" style="padding:0;overflow:hidden"><div id="stView" style="width:100%;height:560px;position:relative"></div></div>
+        <div class="card" id="stInfo"><div class="empty"><span class="big">🧊</span>Structure details appear here.</div></div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section data-view="account" class="hidden">
+      <div class="head"><div class="ic c-ac">👤</div><div><h1>Account &amp; Saved</h1><p>Sign in to keep your sequences, primers and searches across your phone and PC.</p></div></div>
+      <div class="grid g2">
+        <div class="card" id="acAuth"></div>
+        <div class="card"><h3>Saved items</h3><div id="acList"></div></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section data-view="about" class="hidden">
+      <div class="head"><div class="ic c-ac">ℹ️</div><div><h1>About Koshika</h1><p>कोशिका (koshika) means "cell". Koshika is a free dry laboratory for Indian students, teachers and small labs.</p></div></div>
+      <div class="grid g2">
+        <div class="card"><h3>Why Koshika</h3><p>Most Indian colleges have few wet-lab resources, but almost every student has a phone. Koshika brings the core computer tools of molecular biology into one simple, free place, connected live to the world's public databases.</p><p>Data comes from NCBI (GenBank, Gene, Protein, PubMed, BLAST), Europe PMC and the RCSB Protein Data Bank. Koshika stores only what you save.</p></div>
+        <div class="card"><h3>Roadmap</h3><ul><li>Lab-tested primer database from Indian labs</li><li>More organism wikis: fungi, algae, Indian crops and pathogens</li><li>Multiple alignment and phylogenetic trees</li><li>Thesis library for Indian colleges</li><li>Partnership with IBDC for Indian data</li></ul></div>
+        <div class="card"><h3>Credits</h3><p>Built by <b>Paul Renaldi</b>, B.Sc. Biotechnology, Arignar Anna College (Arts &amp; Science), Krishnagiri. Primer engine follows the Primer3 method; Tm by the nearest-neighbour model (SantaLucia).</p><p class="note">Data © their providers. NCBI data is public; please cite the original sources in your work.</p></div>
+        <div class="card"><h3>Open source</h3><p>Koshika is MIT-licensed. Code: <a href="https://github.com/renaldibosco/koshika">github.com/renaldibosco/koshika</a></p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/seq.js"></script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+<script src="js/workbench.js"></script>
+<script src="js/search.js"></script>
+<script src="js/blast.js"></script>
+<script src="js/literature.js"></script>
+<script src="js/wiki.js"></script>
+<script src="js/structure.js"></script>
+<script src="js/primerview.js"></script>
+<script src="js/account.js"></script>
+<script>Koshika.start();</script>
+</body>
+</html>

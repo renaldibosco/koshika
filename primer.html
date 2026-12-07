@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primer Studio · Koshika</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fb;--card:#ffffff;--ink:#0f172a;--mute:#64748b;--line:#e3e7f0;
+  --brand:#6d28d9;--brand2:#7c3aed;--soft:#f3e8ff;
+  --good:#1f8a4c;--goodbg:#e4f5ea;--warn:#b5600b;--warnbg:#fdf0e1;--bad:#b3261e;--badbg:#fbe7e5;
+  --gc:#c2410c;--at:#2563eb;--site:#7c3aed;--tail:#0369a1;--clamp:#6b7280;
+  --mono:ui-monospace,"Roboto Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#5b21b6,#7c3aed)!important}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:12px 16px 0}
+header h1{margin:0;font-size:19px;letter-spacing:.3px}
+header p{margin:2px 0 8px;font-size:12px;opacity:.85}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{flex:1;background:none;border:0;color:#fff;opacity:.7;padding:9px 6px 10px;font-size:14px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{opacity:1;border-bottom-color:#fff}
+main{padding:12px 12px 90px;max-width:760px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--brand)}
+.card h3{font-size:14px;margin:12px 0 6px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px}
+textarea{min-height:110px;font-family:var(--mono);font-size:13px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.row label{margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:600 15px system-ui;padding:12px 16px;width:100%;margin-top:12px}
+.btn.alt{background:var(--soft);color:var(--brand)}
+.btn.sm{width:auto;padding:7px 11px;font-size:13px;margin:0;border-radius:8px}
+.small{font-size:12px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--brand);font-weight:600;font-size:14px;padding:4px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:10px}
+.chk input{width:auto}
+.err{background:var(--badbg);color:var(--bad);border-radius:8px;padding:10px;font-size:14px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0}
+/* result */
+.pair{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;background:var(--card);overflow:hidden}
+.pair-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--soft)}
+.pair-head b{font-size:15px}
+.spec{margin:8px 12px 4px;border-radius:10px;padding:10px 12px;font-size:14px;border:1px solid var(--line,#ddd)}
+.spec.good{background:var(--goodbg);color:var(--good)}
+.spec.warn{background:var(--warnbg);color:var(--warn)}
+.spec.bad{background:var(--badbg);color:var(--bad)}
+.spec.wait{color:inherit}
+.spec ul{margin:6px 0 0;padding-left:18px}
+.spec li{margin:2px 0}
+.spec .small{color:inherit;opacity:.85}
+.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px}
+.badge.good{background:var(--goodbg);color:var(--good)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.primer{padding:12px;border-top:1px solid var(--line)}
+.primer .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.primer .name{font-weight:700}
+.seq{font-family:var(--mono);font-size:15px;letter-spacing:.5px;word-break:break-all;margin:6px 0;line-height:1.7}
+.seq .g,.seq .c{color:var(--gc);font-weight:700}
+.seq .a,.seq .t{color:var(--at)}
+.seq .x{color:var(--mute)}
+.part{border-radius:4px;padding:1px 0}
+.part.site{background:rgba(124,58,237,.14);color:var(--site);font-weight:700}
+.part.tail{background:rgba(3,105,161,.12);color:var(--tail)}
+.part.clamp{color:var(--clamp)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+/* GC panel: the main thing */
+.gcbox{display:flex;gap:12px;align-items:center;margin:8px 0 4px}
+.gcnum{min-width:78px;text-align:center;border-radius:10px;padding:6px 4px}
+.gcnum b{display:block;font-size:24px;line-height:1.1}
+.gcnum span{font-size:11px;font-weight:600}
+.gcnum.good{background:var(--goodbg);color:var(--good)}
+.gcnum.warn{background:var(--warnbg);color:var(--warn)}
+.gcnum.bad{background:var(--badbg);color:var(--bad)}
+.gcbar{flex:1}
+.bar{position:relative;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar .zone{position:absolute;top:0;bottom:0;background:rgba(31,138,76,.28);border-left:2px solid var(--good);border-right:2px solid var(--good);z-index:2}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;background:var(--gc);opacity:.85}
+.bar .mark{z-index:3;position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
+.gctext{font-size:13px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.stat{background:var(--bg);border-radius:8px;padding:6px;text-align:center}
+.stat b{display:block;font-size:15px}
+.stat span{font-size:11px;color:var(--mute)}
+.checks{list-style:none;padding:0;margin:8px 0 0;font-size:13px}
+.checks li{padding:2px 0}
+.checks .ok:before{content:"✓ ";color:var(--good);font-weight:700}
+.checks .warn:before{content:"! ";color:var(--warn);font-weight:700}
+.checks .info:before{content:"i ";color:var(--brand);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600}
+.tblwrap{overflow-x:auto;padding:8px 12px 0}
+.bt{min-width:720px;font-size:12px}.bt td,.bt th{white-space:nowrap}.mono{font-family:var(--mono)}.mono .g,.mono .c{color:var(--gc);font-weight:700}.mono .a,.mono .t{color:var(--at)}
+/* library */
+.lib-group{margin:14px 0 6px;font-weight:700;color:var(--brand)}
+.lib{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.lib .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.lib .use{font-size:12px;color:var(--mute)}
+.pill{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--soft);color:var(--brand);font-weight:700}
+.minigc{font-weight:700;font-size:13px}
+.minigc.good{color:var(--good)}.minigc.warn{color:var(--warn)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:.95}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.empty{text-align:center;color:var(--mute);padding:24px 8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Primer Studio</h1>
+  <p>Primer3 method · Primer-BLAST settings · Koshika</p>
+  <nav>
+    <button data-tab="design" class="on">Design</button>
+    <button data-tab="library">Universal</button>
+    <button data-tab="check">Check</button>
+    <button data-tab="saved">Saved</button>
+  </nav>
+</header>
+
+<main>
+<!-- DESIGN -->
+<section id="design" class="tab on">
+  <div class="card">
+    <h2>PCR template</h2>
+    <label for="tpl">Paste DNA sequence or FASTA</label>
+    <textarea id="tpl" placeholder=">my_gene&#10;ATGGCTAGCAAAGGAGAAGAACTTTTC..."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm alt" id="fileBtn">Open file (.fasta .txt .gb)</button>
+      <button class="btn sm alt" id="exampleBtn">Example (GFP)</button>
+      <button class="btn sm alt" id="clearBtn">Clear</button>
+    </div>
+    <input type="file" id="file" accept=".fa,.fasta,.fas,.txt,.gb,.gbk,.seq,text/*" hidden>
+    <div class="small" id="tplInfo" style="margin-top:6px"></div>
+
+    <details id="ncbiBox">
+      <summary>Get a sequence from NCBI (online)</summary>
+      <label for="accQ">Gene name or accession number</label>
+      <input id="accQ" placeholder="GAPDH Homo sapiens   or   NM_002046">
+      <button class="btn sm" id="accBtn" style="margin-top:8px">Search NCBI</button>
+      <div id="accOut"></div>
+      <label for="apiKey" style="margin-top:12px">NCBI API key (optional)</label>
+      <input id="apiKey" placeholder="raises the limit from 3 to 10 requests a second">
+      <div class="small">Free from your NCBI account. Without one the app still works, just more slowly when you search repeatedly.</div>
+    </details>
+
+    <details>
+      <summary>Range (where primers may sit)</summary>
+      <div class="row"><div><label>Forward from</label><input id="fFrom" inputmode="numeric" placeholder="1"></div><div><label>Forward to</label><input id="fTo" inputmode="numeric" placeholder="end"></div></div>
+      <div class="row"><div><label>Reverse from</label><input id="rFrom" inputmode="numeric" placeholder="1"></div><div><label>Reverse to</label><input id="rTo" inputmode="numeric" placeholder="end"></div></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Primer parameters</h2>
+    <details>
+      <summary>Use my own primer (optional)</summary>
+      <label>Forward primer (5'→3', on plus strand)</label><input id="ownF" style="font-family:var(--mono)">
+      <label>Reverse primer (5'→3', on minus strand)</label><input id="ownR" style="font-family:var(--mono)">
+    </details>
+    <div class="row">
+      <div><label>Product size min</label><input id="pMin" inputmode="numeric" value="70"></div>
+      <div><label>Product size max</label><input id="pMax" inputmode="numeric" value="1000"></div>
+    </div>
+    <label>Number of primer pairs to return</label><input id="num" inputmode="numeric" value="10">
+    <label>Primer melting temperature (Tm, °C)</label>
+    <div class="row">
+      <div><label>Min</label><input id="tmMin" inputmode="decimal" value="57.0"></div>
+      <div><label>Opt</label><input id="tmOpt" inputmode="decimal" value="60.0"></div>
+      <div><label>Max</label><input id="tmMax" inputmode="decimal" value="63.0"></div>
+      <div><label>Max Tm diff</label><input id="tmDiff" inputmode="decimal" value="3"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="pref3"> Prefer primers at 3' side of the template</label>
+
+    <details id="advBox">
+      <summary>+ Advanced parameters</summary>
+      <label>Primer size (bases)</label>
+      <div class="row">
+        <div><label>Min</label><input id="lMin" inputmode="numeric" value="15"></div>
+        <div><label>Opt</label><input id="lOpt" inputmode="numeric" value="20"></div>
+        <div><label>Max</label><input id="lMax" inputmode="numeric" value="25"></div>
+      </div>
+      <label>Primer GC content (%)</label>
+      <div class="row">
+        <div><label>Min</label><input id="gcMin" inputmode="decimal" value="40"></div>
+        <div><label>Max</label><input id="gcMax" inputmode="decimal" value="60"></div>
+        <div><label>GC clamp</label><input id="gcClamp" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="small">NCBI's default GC range is 20–80%. This app uses 40–60% so every primer has a safe GC content.</div>
+      <div class="row">
+        <div><label>Max poly-X</label><input id="polyX" inputmode="numeric" value="5"></div>
+        <div><label>Max 3' stability</label><input id="endStab" inputmode="decimal" value="9"></div>
+      </div>
+      <div class="row">
+        <div><label>Max self compl.</label><input id="sAny" inputmode="decimal" value="8"></div>
+        <div><label>Max self 3' compl.</label><input id="sEnd" inputmode="decimal" value="3"></div>
+      </div>
+      <div class="row">
+        <div><label>Max pair compl.</label><input id="pAny" inputmode="decimal" value="8"></div>
+        <div><label>Max pair 3' compl.</label><input id="pEnd" inputmode="decimal" value="3"></div>
+      </div>
+      <label>PCR buffer (used for Tm)</label>
+      <div class="row">
+        <div><label>Na⁺/K⁺ mM</label><input id="mv" inputmode="decimal" value="50"></div>
+        <div><label>Mg²⁺ mM</label><input id="dv" inputmode="decimal" value="1.5"></div>
+        <div><label>dNTP mM</label><input id="dntp" inputmode="decimal" value="0.6"></div>
+        <div><label>Primer nM</label><input id="dna" inputmode="decimal" value="50"></div>
+      </div>
+      <label>Max size of other products to report on the template (bp)</label>
+      <input id="maxOff" inputmode="numeric" value="4000">
+    </details>
+    <details>
+      <summary>Specificity check (online, NCBI)</summary>
+      <div class="small">When you tap <b>Check specificity</b> on a primer pair, the app asks NCBI Primer-BLAST whether the pair could also copy other genes. Needs internet; takes about 30–90 seconds.</div>
+      <label>Organism of your sample</label>
+      <select id="spOrg"></select>
+      <label>Search in</label>
+      <select id="spDb"></select>
+    </details>
+    <details>
+      <summary>Cloning add-ons (5' end)</summary>
+      <div class="row">
+        <div><label>Forward site</label><select id="fSite"></select></div>
+        <div><label>Reverse site</label><select id="rSite"></select></div>
+      </div>
+      <label>Clamp before the site</label>
+      <select id="clamp"><option value="">None</option><option value="GC">GC</option><option value="GCGC" selected>GCGC</option><option value="CGCGCG">CGCGCG</option></select>
+      <div class="row">
+        <div><label>Forward tail</label><select id="fTail"></select></div>
+        <div><label>Reverse tail</label><select id="rTail"></select></div>
+      </div>
+    </details>
+    <button class="btn" id="goBtn">Get primers</button>
+    <button class="btn alt" id="resetBtn">Reset parameters</button>
+  </div>
+  <div id="results"></div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library" class="tab">
+  <div class="card">
+    <h2>Universal primers</h2>
+    <input id="libSearch" placeholder="Search: 16S, ITS, COI, M13, plant…">
+    <div class="small" style="margin-top:6px">Published universal primers, 5'→3'. GC % and Tm are calculated for each one. Letters like M, Y, N are mixed bases (degenerate).</div>
+  </div>
+  <div id="libList"></div>
+</section>
+
+<!-- CHECK -->
+<section id="check" class="tab">
+  <div class="card">
+    <h2>Check a primer</h2>
+    <label>Primer (5'→3')</label>
+    <input id="chkSeq" style="font-family:var(--mono)" placeholder="e.g. TCAGTGGAGAGGGTGAAGGTGATGC">
+    <label>Partner primer (optional, for Tm match and dimer check)</label>
+    <input id="chkSeq2" style="font-family:var(--mono)">
+    <button class="btn" id="chkBtn">Check</button>
+  </div>
+  <div id="chkOut"></div>
+</section>
+
+<!-- SAVED -->
+<section id="saved" class="tab">
+  <div class="card">
+    <h2>Saved primers (order sheet)</h2>
+    <div class="small">Primers you save appear here. Copy or share the list to order them.</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm" id="copyOrder">Copy list</button>
+      <button class="btn sm alt" id="shareOrder">Share</button>
+      <button class="btn sm alt" id="clearOrder">Clear all</button>
+    </div>
+  </div>
+  <div id="savedList"></div>
+</section>
+</main>
+<div id="toast"></div>
+
+<script src="js/primer/engine.js"></script>
+<script src="js/primer/p3.js"></script>
+<script src="js/primer/library.js"></script>
+<script src="js/primer/ncbi.js"></script>
+<script src="js/primer/entrez.js"></script>
+<script src="js/primer/app.js"></script>
+<script>
+(function(){ // Koshika hand-off: parent page puts a sequence here
+  function take(){ try{ var v=localStorage.getItem("koshika.primerSeq"); if(v){ localStorage.removeItem("koshika.primerSeq"); var t=document.getElementById("tpl"); t.value=JSON.parse(v); t.dispatchEvent(new Event("input",{bubbles:true})); var d=document.querySelector('[data-tab="design"]'); if(d) d.click(); } }catch(e){} }
+  window.koshikaTake=take; take();
+})();
+</script>
+</body>
+</html>
