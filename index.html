@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261208c">
+<link rel="stylesheet" href="css/app.css?v=20261208d">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -105,7 +105,7 @@
       <div class="card">
         <div class="grid g3">
           <div><label class="l" for="blProg">Program</label><select class="in" id="blProg"><option value="blastn">blastn: DNA vs DNA</option><option value="blastp">blastp: protein vs protein</option><option value="blastx">blastx: DNA (translated) vs protein</option><option value="tblastn">tblastn: protein vs DNA (translated)</option></select></div>
-          <div><label class="l" for="blDb">Database</label><select class="in" id="blDb"></select></div>
+          <div><label class="l" for="blDb">Database</label><select class="in" id="blDb"></select><p class="note" style="margin-top:6px">⚡ Faster: pick 16S rRNA, RefSeq RNA or Swiss-Prot, or add an organism. core_nt and nr are the biggest and slowest.</p></div>
           <div><label class="l" for="blOrg">Limit to organism (optional)</label><input class="in" id="blOrg" placeholder="e.g. Bacillus subtilis"></div>
         </div>
         <label class="l" for="blIn" style="margin-top:14px">Query sequence</label>
@@ -175,18 +175,18 @@
   </main>
 </div>
 
-<script src="js/config.js?v=20261208c"></script>
-<script src="js/seq.js?v=20261208c"></script>
-<script src="js/core.js?v=20261208c"></script>
-<script src="js/home.js?v=20261208c"></script>
-<script src="js/workbench.js?v=20261208c"></script>
-<script src="js/search.js?v=20261208c"></script>
-<script src="js/blast.js?v=20261208c"></script>
-<script src="js/literature.js?v=20261208c"></script>
-<script src="js/wiki.js?v=20261208c"></script>
-<script src="js/structure.js?v=20261208c"></script>
-<script src="js/primerview.js?v=20261208c"></script>
-<script src="js/account.js?v=20261208c"></script>
+<script src="js/config.js?v=20261208d"></script>
+<script src="js/seq.js?v=20261208d"></script>
+<script src="js/core.js?v=20261208d"></script>
+<script src="js/home.js?v=20261208d"></script>
+<script src="js/workbench.js?v=20261208d"></script>
+<script src="js/search.js?v=20261208d"></script>
+<script src="js/blast.js?v=20261208d"></script>
+<script src="js/literature.js?v=20261208d"></script>
+<script src="js/wiki.js?v=20261208d"></script>
+<script src="js/structure.js?v=20261208d"></script>
+<script src="js/primerview.js?v=20261208d"></script>
+<script src="js/account.js?v=20261208d"></script>
 <script>Koshika.start();</script>
 </body>
 </html>

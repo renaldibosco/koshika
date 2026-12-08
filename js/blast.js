@@ -10,6 +10,21 @@
   };
   var EX16S = ">16S_fragment\nAGAGTTTGATCCTGGCTCAGGACGAACGCTGGCGGCGTGCCTAATACATGCAAGTCGAGCGGACAGATGGGAGCTTGCTCCCTGATGTTAGCGGCGGACGGGTGAGTAACACGTGGGTAACCTGCCTGTAAGACTGGGATAACTCCGGGAAACCGGGGCTAATACCGGATGGTTGTTTGAACCGCATGGTTCAAACATAAAAGGTGGCTTCGGCTACCACTTACAGATGGACCCGCGGCGCATTAGCTAGTTGGTGAGGTAACGGCTCACCAAGGC";
   var timer = null;
+  // Recent results are cached on this device (NCBI keeps a request for ~24 h), so repeating a search is instant.
+  function key(p) { var h = 0, t = [p.PROGRAM, p.DATABASE, p.ENTREZ_QUERY || "", p.QUERY.replace(/^>.*\n/, "").replace(/\s/g, "").toUpperCase()].join("|"); for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return "b" + (h >>> 0).toString(36); }
+  function cacheGet(k) { var c = K.store.get("blastCache", []), x = c.filter(function (e) { return e.k === k; })[0]; return x && Date.now() - x.t < 864e5 ? x : null; }
+  function cachePut(k, rid, j) {
+    var c = K.store.get("blastCache", []).filter(function (e) { return e.k !== k; });
+    c.unshift({ k: k, rid: rid, t: Date.now(), j: j });
+    for (var n = Math.min(c.length, 6); n > 0; n--) { try { localStorage.setItem("koshika.blastCache", JSON.stringify(c.slice(0, n))); return; } catch (e) {} }
+  }
+  function notify(msg) {
+    document.title = "✅ " + msg + " · Koshika";
+    if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]); } catch (e) {}
+    if (document.hidden && window.Notification && Notification.permission === "granted") try { new Notification("Koshika", { body: msg, icon: "assets/icon.svg" }); } catch (e) {}
+    K.toast(msg);
+  }
+  var curKey = null;
 
   function fillDb() { var p = $("blProg").value; $("blDb").innerHTML = DBS[p].map(function (d) { return '<option value="' + d[0] + '">' + d[1] + "</option>"; }).join(""); }
   function status(msg, busy) { $("blStatus").innerHTML = (busy ? '<span class="spin"></span> ' : "") + esc(msg); }
@@ -22,8 +37,12 @@
     if (prog === "blastn") p.MEGABLAST = "on";
     if (org) p.ENTREZ_QUERY = '"' + org + '"[Organism]';
     if (K.cfg.ncbiEmail) p.EMAIL = K.cfg.ncbiEmail;
+    var k = key(p), hit = cacheGet(k);
+    if (hit) { clearTimeout(timer); curKey = null; status(""); K.toast("Shown instantly from your recent searches"); return show(hit.j, hit.rid, true); }
+    curKey = k;
+    if (window.Notification && Notification.permission === "default") try { Notification.requestPermission(); } catch (e) {}
     clearTimeout(timer); $("blGo").disabled = true; status("Sending to NCBI…", true);
-    K.loading($("blOut"), "Your search is queued at NCBI BLAST…");
+    K.loading($("blOut"), "Your search is queued at NCBI BLAST. It usually takes 1 to 5 minutes. You can use other benches meanwhile: Koshika will alert you when it is ready.");
     K.net(URL_, { method: "POST", body: form(p), contentType: "application/x-www-form-urlencoded", proxy: true })
       .then(function (html) {
         var rid = (html.match(/RID = (\S+)/) || [])[1], rtoe = +((html.match(/RTOE = (\d+)/) || [])[1] || 20);
@@ -44,7 +63,7 @@
         if (st === "READY") {
           if (/ThereAreHits=no/.test(t)) { done(); return K.error($("blOut"), "BLAST finished: no significant hits."); }
           status("Downloading results…", true);
-          return K.net(URL_ + "?" + form({ CMD: "Get", RID: rid, FORMAT_TYPE: "JSON2_S" }), { proxy: true }).then(function (j) { show(JSON.parse(j), rid); });
+          return K.net(URL_ + "?" + form({ CMD: "Get", RID: rid, FORMAT_TYPE: "JSON2_S" }), { proxy: true }).then(function (j) { j = JSON.parse(j); if (curKey) cachePut(curKey, rid, j); show(j, rid); notify("BLAST results ready"); });
         }
         throw new Error(st === "FAILED" ? "NCBI reported the search failed" : "The request expired at NCBI");
       }).catch(fail);
@@ -52,7 +71,7 @@
   }
   function done() { $("blGo").disabled = false; status(""); }
   function fail(e) { done(); K.error($("blOut"), "BLAST could not finish: " + e.message + ". Please try again."); }
-  function show(j, rid) {
+  function show(j, rid, cached) {
     done();
     var s = j.BlastOutput2[0].report.results.search, hits = s.hits || [], ql = s.query_len;
     if (!hits.length) return K.error($("blOut"), "No significant hits.");
@@ -60,7 +79,7 @@
       var d = h.description[0], hs = h.hsps[0], id = 100 * hs.identity / hs.align_len, cov = 100 * (hs.query_to - hs.query_from + 1) / ql;
       return { i: i, acc: d.accession, title: d.title, sci: d.sciname || "", id: id, cov: Math.min(100, cov), ev: hs.evalue, bits: hs.bit_score, len: h.len, hs: hs };
     });
-    var html = '<div class="row"><h3 style="margin:0">' + hits.length + ' hits</h3><span style="flex:1"></span><span class="note">Query ' + ql + " · request " + esc(rid) + '</span><button class="btn sm line" id="blCsv">⬇ CSV</button><button class="btn sm line" id="blSave">💾 Save</button></div>';
+    var html = '<div class="row"><h3 style="margin:0">' + hits.length + ' hits</h3><span style="flex:1"></span><span class="note">Query ' + ql + " · request " + esc(rid) + (cached ? " · from recent searches" : "") + '</span><button class="btn sm line" id="blCsv">⬇ CSV</button><button class="btn sm line" id="blSave">💾 Save</button></div>';
     html += '<div class="scroll" style="margin-top:12px"><table class="t"><tr><th>#</th><th>Description</th><th>Identity</th><th>Coverage</th><th>E-value</th><th>Score</th><th>Accession</th></tr>' + rows.map(function (r) {
       var badge = r.id >= 97 ? "g" : r.id >= 85 ? "" : "w";
       return "<tr><td>" + (r.i + 1) + "</td><td>" + esc(r.title.slice(0, 110)) + (r.title.length > 110 ? "…" : "") + (r.sci ? '<div class="note"><i>' + esc(r.sci) + "</i></div>" : "") + '</td><td><span class="badge ' + badge + '">' + r.id.toFixed(1) + '%</span></td><td class="n">' + r.cov.toFixed(0) + '%</td><td class="n mono">' + Number(r.ev).toExponential(1) + '</td><td class="n">' + Math.round(r.bits) + '</td><td><a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/nuccore/' + esc(r.acc) + '">' + esc(r.acc) + "</a> <button class=\"btn sm line\" data-al=\"" + r.i + '">Align</button></td></tr>';
