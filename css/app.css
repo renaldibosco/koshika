@@ -140,3 +140,7 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:transparent;border-radius:10px;font-size:20px;cursor:pointer;line-height:1}
 .pw-eye:hover,.pw-eye:focus-visible{background:rgba(67,56,202,.08);outline:none}
 .btn:disabled{opacity:.55;cursor:progress}
+.refs{margin:12px 0 0;padding-left:22px;display:grid;gap:12px;line-height:1.55}
+.refs a{word-break:break-all}
+.ref-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(67,56,202,.1);color:var(--brand);margin-right:4px}
+@media(min-width:900px){.span2{grid-column:1/-1}}
