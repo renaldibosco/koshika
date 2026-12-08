@@ -136,3 +136,7 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .mod h3{font-size:20px}
 .mod p{margin:0;color:var(--mute);font-size:15px}
 .mod .go{margin-top:auto;font-weight:700;color:var(--brand);font-size:14.5px}
+.pw{position:relative}.pw .in{padding-right:52px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:transparent;border-radius:10px;font-size:20px;cursor:pointer;line-height:1}
+.pw-eye:hover,.pw-eye:focus-visible{background:rgba(67,56,202,.08);outline:none}
+.btn:disabled{opacity:.55;cursor:progress}

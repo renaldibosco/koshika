@@ -16,7 +16,8 @@
     return lib().then(function () { sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey); sb.auth.onAuthStateChange(function (_e, s) { setUser(s && s.user); }); return sb; });
   }
   function setUser(u) {
-    A.user = u || null;
+    var was = A.user && A.user.id; A.user = u || null;
+    if (was === (A.user && A.user.id) && $("acAuth").innerHTML) { $("userPill").textContent = u ? "👤 " + (u.email || "Account").split("@")[0] : "👤 Sign in"; return; }
     $("userPill").textContent = u ? "👤 " + (u.email || "Account").split("@")[0] : "👤 Sign in";
     if (!$("acAuth").closest("section").classList.contains("hidden")) render();
   }
@@ -27,21 +28,55 @@
   function authCard() {
     if (!enabled()) return '<h3>Accounts are not switched on yet</h3><p>Koshika keeps your saved items <b>on this device</b> for now. To turn on sign-in, the site owner adds a free Supabase project (see <span class="mono">README.md</span>).</p>';
     if (A.user) return '<h3>Signed in</h3><dl class="kv"><dt>Email</dt><dd>' + esc(A.user.email) + '</dd><dt>Since</dt><dd>' + esc((A.user.created_at || "").slice(0, 10)) + '</dd></dl><div class="row" style="margin-top:16px"><button class="btn line" id="acOut">Sign out</button></div>' + (K.store.get("saved", []).length ? '<p class="note" style="margin-top:14px">You also have items saved on this device.</p><button class="btn sm alt" id="acMove">Move them to my account</button>' : "");
-    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button></div><p class="note" id="acMsg" style="margin-top:12px"></p>';
+    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><div class="pw"><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" id="acEye" aria-label="Show password" title="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><button class="btn sm line hidden" id="acResend" style="margin-top:8px">Resend confirmation email</button>';
   }
   function render() {
     $("acAuth").innerHTML = authCard();
     var msg = function (t) { if ($("acMsg")) $("acMsg").textContent = t; };
+    var note = K.store.get("authNote", ""); if (note) { K.store.set("authNote", ""); if ($("acMsg")) msg(note); else K.toast(note); }
     var friendly = function (m) {
       m = m || "";
-      if (/after \d+ seconds|rate limit/i.test(m)) return "Please wait a minute before trying again.";
-      if (/invalid login credentials/i.test(m)) return "Wrong email or password. If you just signed up, confirm the email first.";
-      if (/email not confirmed/i.test(m)) return "Confirm your email first: open the link Supabase sent you, then tap Sign in.";
+      if (/after \d+ seconds|rate limit|too many/i.test(m)) return "Too many tries. Please wait a minute and try again.";
+      if (/invalid login credentials/i.test(m)) return "Wrong email or password.";
+      if (/email not confirmed/i.test(m)) { showResend(true); return "This email is not confirmed yet. Open the link in the email we sent, or tap Resend below."; }
       if (/already registered/i.test(m)) return "This email already has an account. Tap Sign in.";
+      if (/failed to fetch|network/i.test(m)) return "No connection to the login server. Check your internet and try again.";
       return m;
     };
-    if ($("acIn")) $("acIn").onclick = function () { msg("Signing in…"); client().then(function (c) { return c.auth.signInWithPassword({ email: $("acEmail").value.trim(), password: $("acPass").value }); }).then(function (r) { msg(r.error ? friendly(r.error.message) : ""); }).catch(function (e) { msg(friendly(e.message)); }); };
-    if ($("acUp")) $("acUp").onclick = function () { var p = $("acPass").value; if (p.length < 8) return msg("Use at least 8 characters."); msg("Creating account…"); client().then(function (c) { return c.auth.signUp({ email: $("acEmail").value.trim(), password: p, options: { emailRedirectTo: location.origin + location.pathname } }); }).then(function (r) { if (r.error) return msg(friendly(r.error.message)); if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return msg("This email already has an account. Tap Sign in."); msg(r.data && r.data.session ? "" : "Check your email to confirm your account, then tap Sign in."); }).catch(function (e) { msg(friendly(e.message)); }); };
+    var showResend = function (on) { if ($("acResend")) $("acResend").classList.toggle("hidden", !on); };
+    var email = function () { return $("acEmail").value.trim(); };
+    var busy = function (on) { ["acIn", "acUp"].forEach(function (id) { if ($(id)) $(id).disabled = on; }); };
+    var go = function (label, fn) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())) return msg("Enter a valid email address.");
+      if ($("acPass").value.length < 8) return msg("Password must be at least 8 characters.");
+      msg(label); busy(true); showResend(false);
+      client().then(fn).catch(function (e) { msg(friendly(e.message)); }).then(function () { busy(false); });
+    };
+    if ($("acEye")) $("acEye").onclick = function () {
+      var i = $("acPass"), show = i.type === "password";
+      i.type = show ? "text" : "password"; this.textContent = show ? "🙈" : "👁";
+      this.setAttribute("aria-label", show ? "Hide password" : "Show password"); this.title = this.getAttribute("aria-label"); i.focus();
+    };
+    if ($("acPass")) $("acPass").onkeydown = function (e) { if (e.key === "Enter") $("acIn").click(); };
+    if ($("acIn")) $("acIn").onclick = function () {
+      go("Signing in…", function (c) { return c.auth.signInWithPassword({ email: email(), password: $("acPass").value }).then(function (r) { if (r.error) msg(friendly(r.error.message)); else { msg(""); K.toast("Signed in"); } }); });
+    };
+    if ($("acUp")) $("acUp").onclick = function () {
+      go("Creating account…", function (c) {
+        return c.auth.signUp({ email: email(), password: $("acPass").value, options: { emailRedirectTo: location.origin + "/" } }).then(function (r) {
+          if (r.error) return msg(friendly(r.error.message));
+          if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return msg("This email already has an account. Tap Sign in.");
+          if (r.data && r.data.session) { msg(""); K.toast("Account created. You are signed in."); return; }
+          msg("Account created. We sent a confirmation link to " + email() + ". Open it (check Spam too), then tap Sign in."); showResend(true);
+        });
+      });
+    };
+    if ($("acResend")) $("acResend").onclick = function () {
+      if (!email()) return msg("Enter your email first.");
+      msg("Sending…");
+      client().then(function (c) { return c.auth.resend({ type: "signup", email: email(), options: { emailRedirectTo: location.origin + "/" } }); })
+        .then(function (r) { msg(r.error ? friendly(r.error.message) : "Sent. Check your inbox and Spam folder."); }).catch(function (e) { msg(friendly(e.message)); });
+    };
     if ($("acOut")) $("acOut").onclick = function () { client().then(function (c) { return c.auth.signOut(); }); };
     if ($("acMove")) $("acMove").onclick = function () { var local = K.store.get("saved", []); Promise.all(local.map(function (x) { return A.add(x.kind, x.title, x.data); })).then(function () { K.store.set("saved", []); K.toast("Moved " + local.length + " items"); render(); }).catch(function (e) { K.toast(e.message); }); };
     list();
@@ -68,7 +103,17 @@
     return "";
   }
   K.views.account = {
-    init: function () { if (enabled()) client().then(function (c) { return c.auth.getSession(); }).then(function (r) { setUser(r.data.session && r.data.session.user); }).catch(function () {}); },
+    init: function () {
+      var h = location.hash;
+      if (/access_token=|error_description=|[?&#]code=/.test(h + location.search)) {
+        var err = /error_description=([^&]*)/.exec(h);
+        K.store.set("authNote", err ? "Link problem: " + decodeURIComponent(err[1].replace(/\+/g, " ")) + ". Sign in, or tap Resend for a new link." : "Email confirmed. Welcome to Koshika!");
+        A.fromLink = true;
+      }
+      var toAccount = function () { if (A.fromLink) { A.fromLink = false; history.replaceState(null, "", location.pathname + "#/account"); window.dispatchEvent(new HashChangeEvent("hashchange")); } };
+      if (!enabled()) return toAccount();
+      client().then(function (c) { return c.auth.getSession(); }).then(function (r) { setUser(r.data.session && r.data.session.user); }).catch(function () {}).then(toAccount);
+    },
     show: render
   };
 })();

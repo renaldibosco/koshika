@@ -1,0 +1,9 @@
+{
+  "name": "Koshika: India's Dry Laboratory",
+  "short_name": "Koshika",
+  "start_url": "/#/home",
+  "display": "standalone",
+  "background_color": "#f4f5fb",
+  "theme_color": "#1e1b4b",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
