@@ -24,7 +24,7 @@
       viewer = $3Dmol.createViewer($("stView"), { backgroundColor: document.documentElement.getAttribute("data-theme") === "dark" ? "#121933" : "white" });
       viewer.addModel(text, "pdb"); style(); if (spin) viewer.spin("y");
       var atoms = viewer.getModel().selectedAtoms({}), chains = {}, res = {};
-      atoms.forEach(function (a) { chains[a.chain] = 1; res[a.chain + a.resi] = 1; });
+      atoms.forEach(function (a) { if (a.hetflag) return; chains[a.chain] = 1; res[a.chain + ":" + a.resi] = 1; });
       return { label: label, atoms: atoms.length, chains: Object.keys(chains).length, residues: Object.keys(res).length };
     });
   }

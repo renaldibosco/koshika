@@ -22,17 +22,32 @@
 
   // ---------- network ----------
   // Try the public API directly (NCBI E-utilities, Europe PMC and RCSB allow this); if the browser blocks it, go through our /api/proxy.
-  function viaProxy(url, opts) {
-    return fetch("/api/proxy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: url, method: opts.method || "GET", body: opts.body || "", contentType: opts.contentType || "" }) })
-      .then(function (r) { if (!r.ok) throw new Error("proxy " + r.status); return r.json(); })
-      .then(function (j) { if (!j.status || j.status >= 400) throw new Error("HTTP " + j.status); return j.text; });
+  // fetch with a time limit, so a silent network never leaves a bench spinning forever
+  function timed(url, init, ms) {
+    var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, ms);
+    if (c) init.signal = c.signal;
+    return fetch(url, init).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e.name === "AbortError" ? new Error("timed out") : e; });
   }
+  function viaProxy(url, opts) {
+    return timed("/api/proxy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: url, method: opts.method || "GET", body: opts.body || "", contentType: opts.contentType || "" }) }, opts.timeout || 45000)
+      .then(function (r) { if (!r.ok) throw new Error("proxy " + r.status); return r.json(); })
+      .then(function (j) { if (!j.status || j.status >= 400) throw new Error(j.status ? "HTTP " + j.status : "the data service did not answer"); return j.text; });
+  }
+  // Hosts that did not answer directly on this network are sent through the proxy for the rest of the visit.
+  var slow = {};
+  try { slow = JSON.parse(sessionStorage.getItem("koshika.slowHosts") || "{}"); } catch (e) {}
+  function host(u) { try { return new URL(u).host; } catch (e) { return ""; } }
   K.net = function (url, opts) {
     opts = opts || {};
-    if (opts.proxy) return viaProxy(url, opts);
-    return fetch(url, { method: opts.method || "GET", body: opts.body || undefined, headers: opts.contentType ? { "Content-Type": opts.contentType } : undefined })
+    var h = host(url);
+    if (opts.proxy || slow[h]) return viaProxy(url, opts);
+    return timed(url, { method: opts.method || "GET", body: opts.body || undefined, headers: opts.contentType ? { "Content-Type": opts.contentType } : undefined }, 8000)
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .catch(function (e) { if (/HTTP 4/.test(e.message)) throw e; return viaProxy(url, opts); });
+      .catch(function (e) {
+        if (/HTTP 4/.test(e.message)) throw e;
+        slow[h] = 1; try { sessionStorage.setItem("koshika.slowHosts", JSON.stringify(slow)); } catch (x) {}
+        return viaProxy(url, opts);
+      });
   };
   K.json = function (url, opts) { return K.net(url, opts).then(function (t) { return JSON.parse(t); }); };
   var EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";

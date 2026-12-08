@@ -13,7 +13,9 @@
       if (!ids.length) return K.error($("wkOut"), "No B. subtilis 168 gene matches “" + q + "”.");
       if (ids.length === 1) return page(ids[0]);
       return K.eutils("esummary", { db: "gene", id: ids.join(","), retmode: "json" }).then(function (t2) {
-        var r = JSON.parse(t2).result;
+        var r = JSON.parse(t2).result, lq = q.toLowerCase();
+        var exact = ids.filter(function (id) { var g = r[id]; return g && (g.name.toLowerCase() === lq || ("," + (g.otheraliases || "").toLowerCase().replace(/\s/g, "") + ",").indexOf("," + lq + ",") >= 0); });
+        if (exact.length === 1) { history.replaceState(null, "", "#/wiki/" + exact[0]); return page(exact[0]); }
         $("wkOut").innerHTML = '<div class="card"><h3>' + ids.length + " genes found</h3>" + ids.map(function (id) { var g = r[id]; return '<div class="res"><h4><a href="#/wiki/' + id + '">' + esc(g.name) + '</a></h4><div class="meta">' + esc(g.description) + (g.otheraliases ? " · aliases: " + esc(g.otheraliases) : "") + "</div></div>"; }).join("") + "</div>";
       });
     }).catch(function (e) { K.error($("wkOut"), "Could not reach NCBI (" + e.message + ")."); });
@@ -64,6 +66,6 @@
       $("wkQ").addEventListener("keydown", function (e) { if (e.key === "Enter") find(); });
       if (!$("wkOut").innerHTML) $("wkOut").innerHTML = '<div class="card"><div class="empty"><span class="big">🦠</span>Pick a popular gene or search by name. Pages are built live from NCBI Gene and PubMed.</div></div>';
     },
-    show: function (args) { if (args && args[0] && /^\d+$/.test(args[0])) page(args[0]); }
+    show: function (args) { var a = args && args[0] && decodeURIComponent(args[0]); if (!a) return; if (/^\d+$/.test(a)) page(a); else find(a); }
   };
 })();

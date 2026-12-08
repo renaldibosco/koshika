@@ -112,7 +112,8 @@
       }
       var toAccount = function () { if (A.fromLink) { A.fromLink = false; history.replaceState(null, "", location.pathname + "#/account"); window.dispatchEvent(new HashChangeEvent("hashchange")); } };
       if (!enabled()) return toAccount();
-      client().then(function (c) { return c.auth.getSession(); }).then(function (r) { setUser(r.data.session && r.data.session.user); }).catch(function () {}).then(toAccount);
+      var boot = function () { client().then(function (c) { return c.auth.getSession(); }).then(function (r) { setUser(r.data.session && r.data.session.user); }).catch(function () {}).then(toAccount); };
+      if (A.fromLink || !window.requestIdleCallback) boot(); else requestIdleCallback(boot, { timeout: 2500 });
     },
     show: render
   };
