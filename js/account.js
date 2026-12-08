@@ -32,8 +32,16 @@
   function render() {
     $("acAuth").innerHTML = authCard();
     var msg = function (t) { if ($("acMsg")) $("acMsg").textContent = t; };
-    if ($("acIn")) $("acIn").onclick = function () { client().then(function (c) { return c.auth.signInWithPassword({ email: $("acEmail").value.trim(), password: $("acPass").value }); }).then(function (r) { if (r.error) msg(r.error.message); }).catch(function (e) { msg(e.message); }); };
-    if ($("acUp")) $("acUp").onclick = function () { var p = $("acPass").value; if (p.length < 8) return msg("Use at least 8 characters."); client().then(function (c) { return c.auth.signUp({ email: $("acEmail").value.trim(), password: p }); }).then(function (r) { msg(r.error ? r.error.message : "Check your email to confirm your account, then sign in."); }).catch(function (e) { msg(e.message); }); };
+    var friendly = function (m) {
+      m = m || "";
+      if (/after \d+ seconds|rate limit/i.test(m)) return "Please wait a minute before trying again.";
+      if (/invalid login credentials/i.test(m)) return "Wrong email or password. If you just signed up, confirm the email first.";
+      if (/email not confirmed/i.test(m)) return "Confirm your email first: open the link Supabase sent you, then tap Sign in.";
+      if (/already registered/i.test(m)) return "This email already has an account. Tap Sign in.";
+      return m;
+    };
+    if ($("acIn")) $("acIn").onclick = function () { msg("Signing in…"); client().then(function (c) { return c.auth.signInWithPassword({ email: $("acEmail").value.trim(), password: $("acPass").value }); }).then(function (r) { msg(r.error ? friendly(r.error.message) : ""); }).catch(function (e) { msg(friendly(e.message)); }); };
+    if ($("acUp")) $("acUp").onclick = function () { var p = $("acPass").value; if (p.length < 8) return msg("Use at least 8 characters."); msg("Creating account…"); client().then(function (c) { return c.auth.signUp({ email: $("acEmail").value.trim(), password: p, options: { emailRedirectTo: location.origin + location.pathname } }); }).then(function (r) { if (r.error) return msg(friendly(r.error.message)); if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return msg("This email already has an account. Tap Sign in."); msg(r.data && r.data.session ? "" : "Check your email to confirm your account, then tap Sign in."); }).catch(function (e) { msg(friendly(e.message)); }); };
     if ($("acOut")) $("acOut").onclick = function () { client().then(function (c) { return c.auth.signOut(); }); };
     if ($("acMove")) $("acMove").onclick = function () { var local = K.store.get("saved", []); Promise.all(local.map(function (x) { return A.add(x.kind, x.title, x.data); })).then(function () { K.store.set("saved", []); K.toast("Moved " + local.length + " items"); render(); }).catch(function (e) { K.toast(e.message); }); };
     list();
