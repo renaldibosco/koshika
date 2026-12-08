@@ -1,4 +1,5 @@
 -- Koshika: saved items for signed-in users.
+-- Policies use (select auth.uid()) so Postgres checks the user once per query, not once per row (Supabase performance advisor).
 -- Run this once in Supabase → SQL Editor → New query → Run.
 create table if not exists public.saved_items (
   id uuid primary key default gen_random_uuid(),
@@ -15,6 +16,6 @@ alter table public.saved_items enable row level security;
 drop policy if exists "own rows: read" on public.saved_items;
 drop policy if exists "own rows: insert" on public.saved_items;
 drop policy if exists "own rows: delete" on public.saved_items;
-create policy "own rows: read"   on public.saved_items for select using (auth.uid() = user_id);
-create policy "own rows: insert" on public.saved_items for insert with check (auth.uid() = user_id);
-create policy "own rows: delete" on public.saved_items for delete using (auth.uid() = user_id);
+create policy "own rows: read"   on public.saved_items for select to authenticated using ((select auth.uid()) = user_id);
+create policy "own rows: insert" on public.saved_items for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "own rows: delete" on public.saved_items for delete to authenticated using ((select auth.uid()) = user_id);
