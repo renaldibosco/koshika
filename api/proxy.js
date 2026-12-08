@@ -7,7 +7,8 @@ const ALLOWED = [
   "https://www.ncbi.nlm.nih.gov/tools/primer-blast/",
   "https://www.ebi.ac.uk/europepmc/webservices/rest/",
   "https://files.rcsb.org/download/",
-  "https://data.rcsb.org/rest/v1/"
+  "https://data.rcsb.org/rest/v1/",
+  "https://subtiwiki.uni-goettingen.de/v5/api/"
 ];
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");

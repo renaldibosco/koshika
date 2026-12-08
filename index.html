@@ -7,12 +7,21 @@
 <meta name="description" content="Koshika is a free, phone-friendly dry laboratory for Indian students and labs: sequence workbench, PCR primer design, NCBI search, BLAST, literature, Bacillus wiki and 3D structures.">
 <meta name="theme-color" content="#1e1b4b">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koshika">
+<meta property="og:title" content="Koshika · India's Dry Laboratory">
+<meta property="og:description" content="Free, phone-friendly bioinformatics for Indian students and labs: primer design, BLAST, NCBI search, papers, Bacillus wiki and 3D structures.">
+<meta property="og:image" content="https://koshika-dun.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/app.css?v=20261208h">
+<script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css?v=20261208i">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -35,13 +44,14 @@
       <a href="#/literature"><span class="dot">📚</span>Literature</a>
       <div class="sec">You</div>
       <a href="#/account"><span class="dot">👤</span>Account &amp; Saved</a>
+      <a href="#/help"><span class="dot">❓</span>Help &amp; FAQ</a>
       <a href="#/about"><span class="dot">ℹ️</span>About Koshika</a>
     </nav>
     <div class="foot">Built by <b>Paul Renaldi</b><br>Dept. of Biotechnology, Arignar Anna College (Arts &amp; Science), Krishnagiri</div>
   </aside>
   <main class="main" id="main">
     <div class="bar"><span class="crumb" id="crumb">Koshika</span><span class="sp"></span>
-      <button class="pill" id="themeBtn" title="Switch light or dark">🌓 Theme</button>
+      <button class="pill" id="themeBtn" title="Appearance: mode, colour and text size">🎨 Appearance</button>
       <a class="pill" href="#/account" id="userPill">👤 Sign in</a>
     </div>
 
@@ -170,24 +180,51 @@
         <div class="card"><h3>Roadmap</h3><ul><li>Lab-tested primer database from Indian labs</li><li>More organism wikis: fungi, algae, Indian crops and pathogens</li><li>Multiple alignment and phylogenetic trees</li><li>Thesis library for Indian colleges</li><li>Partnership with IBDC for Indian data</li></ul></div>
         <div class="card"><h3>Credits</h3><p>Built by <b>Paul Renaldi</b>, B.Sc. Biotechnology, Arignar Anna College (Arts &amp; Science), Krishnagiri. Primer engine follows the Primer3 method; Tm by the nearest-neighbour model (SantaLucia).</p><p class="note">Data © their providers. NCBI data is public; please cite the original sources in your work.</p></div>
         <div class="card"><h3>Open source</h3><p>Koshika is MIT-licensed. Code: <a href="https://github.com/renaldibosco/koshika">github.com/renaldibosco/koshika</a></p></div>
-        <div class="card span2" id="references"><h3>References</h3><p class="note">Koshika is built on these published methods and databases. Please cite them, along with the original data sources, in your work.</p><ol class="refs"><li><span class="ref-tag">Primer design method</span> Untergasser A, Cutcutache I, Koressaar T, Ye J, Faircloth BC, Remm M, Rozen SG (2012). Primer3—new capabilities and interfaces. <i>Nucleic Acids Research</i> 40(15): e115. <a href="https://doi.org/10.1093/nar/gks596" target="_blank" rel="noopener">doi:10.1093/nar/gks596</a></li><li><span class="ref-tag">Primer specificity check</span> Ye J, Coulouris G, Zaretskaya I, Cutcutache I, Rozen S, Madden TL (2012). Primer-BLAST: a tool to design target-specific primers for polymerase chain reaction. <i>BMC Bioinformatics</i> 13: 134. <a href="https://doi.org/10.1186/1471-2105-13-134" target="_blank" rel="noopener">doi:10.1186/1471-2105-13-134</a></li><li><span class="ref-tag">Melting temperature (Tm)</span> SantaLucia J Jr (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <i>PNAS</i> 95(4): 1460–1465. <a href="https://doi.org/10.1073/pnas.95.4.1460" target="_blank" rel="noopener">doi:10.1073/pnas.95.4.1460</a></li><li><span class="ref-tag">BLAST</span> Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ (1990). Basic local alignment search tool. <i>Journal of Molecular Biology</i> 215(3): 403–410. <a href="https://doi.org/10.1016/S0022-2836(05)80360-2" target="_blank" rel="noopener">doi:10.1016/S0022-2836(05)80360-2</a></li><li><span class="ref-tag">Bacillus subtilis genome</span> Kunst F, Ogasawara N, Moszer I, et al. (1997). The complete genome sequence of the Gram-positive bacterium <i>Bacillus subtilis</i>. <i>Nature</i> 390(6657): 249–256. <a href="https://doi.org/10.1038/36786" target="_blank" rel="noopener">doi:10.1038/36786</a></li><li><span class="ref-tag">Bacillus gene annotation</span> Pedreira T, Elfmann C, Stülke J (2022). The current state of SubtiWiki, the database for the model organism <i>Bacillus subtilis</i>. <i>Nucleic Acids Research</i> 50(D1): D875–D882. <a href="https://doi.org/10.1093/nar/gkab943" target="_blank" rel="noopener">doi:10.1093/nar/gkab943</a></li><li><span class="ref-tag">3D structure viewer</span> Rego N, Koes D (2015). 3Dmol.js: molecular visualization with WebGL. <i>Bioinformatics</i> 31(8): 1322–1324. <a href="https://doi.org/10.1093/bioinformatics/btu829" target="_blank" rel="noopener">doi:10.1093/bioinformatics/btu829</a></li></ol></div>
+        <div class="card span2" id="references"><h3>References</h3><p class="note">Koshika is built on these published methods and databases. Please cite them, along with the original data sources, in your work.</p><ol class="refs"><li><span class="ref-tag">Primer design method</span> Untergasser A, Cutcutache I, Koressaar T, Ye J, Faircloth BC, Remm M, Rozen SG (2012). Primer3—new capabilities and interfaces. <i>Nucleic Acids Research</i> 40(15): e115. <a href="https://doi.org/10.1093/nar/gks596" target="_blank" rel="noopener">doi:10.1093/nar/gks596</a></li><li><span class="ref-tag">Primer specificity check</span> Ye J, Coulouris G, Zaretskaya I, Cutcutache I, Rozen S, Madden TL (2012). Primer-BLAST: a tool to design target-specific primers for polymerase chain reaction. <i>BMC Bioinformatics</i> 13: 134. <a href="https://doi.org/10.1186/1471-2105-13-134" target="_blank" rel="noopener">doi:10.1186/1471-2105-13-134</a></li><li><span class="ref-tag">Melting temperature (Tm)</span> SantaLucia J Jr (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <i>PNAS</i> 95(4): 1460–1465. <a href="https://doi.org/10.1073/pnas.95.4.1460" target="_blank" rel="noopener">doi:10.1073/pnas.95.4.1460</a></li><li><span class="ref-tag">BLAST</span> Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ (1990). Basic local alignment search tool. <i>Journal of Molecular Biology</i> 215(3): 403–410. <a href="https://doi.org/10.1016/S0022-2836(05)80360-2" target="_blank" rel="noopener">doi:10.1016/S0022-2836(05)80360-2</a></li><li><span class="ref-tag">Bacillus subtilis genome</span> Kunst F, Ogasawara N, Moszer I, et al. (1997). The complete genome sequence of the Gram-positive bacterium <i>Bacillus subtilis</i>. <i>Nature</i> 390(6657): 249–256. <a href="https://doi.org/10.1038/36786" target="_blank" rel="noopener">doi:10.1038/36786</a></li><li><span class="ref-tag">Bacillus gene annotation</span> Pedreira T, Elfmann C, Stülke J (2022). The current state of SubtiWiki, the database for the model organism <i>Bacillus subtilis</i>. <i>Nucleic Acids Research</i> 50(D1): D875–D882. <a href="https://doi.org/10.1093/nar/gkab943" target="_blank" rel="noopener">doi:10.1093/nar/gkab943</a></li><li><span class="ref-tag">SubtiWiki data (live)</span> Elfmann C, Dumann V, van den Berg T, Stülke J (2025). A new framework for <i>SubtiWiki</i>, the database for the model organism <i>Bacillus subtilis</i>. <i>Nucleic Acids Research</i> 53(D1): D864–D870. <a href="https://doi.org/10.1093/nar/gkae957" target="_blank" rel="noopener">doi:10.1093/nar/gkae957</a></li><li><span class="ref-tag">3D structure viewer</span> Rego N, Koes D (2015). 3Dmol.js: molecular visualization with WebGL. <i>Bioinformatics</i> 31(8): 1322–1324. <a href="https://doi.org/10.1093/bioinformatics/btu829" target="_blank" rel="noopener">doi:10.1093/bioinformatics/btu829</a></li></ol></div>
       </div>
     </section>
+    <section data-view="help" class="hidden">
+      <div class="head"><div class="ic c-ac">❓</div><div><h1>Help &amp; FAQ</h1><p>Quick answers for students and teachers. New here? Start with the Workbench example, then send it to Primer Studio.</p></div></div>
+      <div class="grid g2">
+        <div class="card"><h3>A first 5-minute tour</h3><ol class="steps"><li>Open <a href="#/workbench">Sequence Workbench</a> and tap <b>Example: GFP</b>, then <b>Analyse</b>.</li><li>Tap <b>Send to Primer Studio</b> and press <b>Get primers</b>.</li><li>Open <a href="#/wiki">Bacillus Wiki</a> and pick <b>spo0A</b> to see a full gene page.</li><li>Load <b>1GFL</b> in <a href="#/structure">3D Structures</a> and spin it.</li><li>Sign in under <a href="#/account">Account</a> to keep what you save.</li></ol></div>
+        <div class="card"><h3>Frequently asked</h3>
+          <details class="faq"><summary>Is Koshika free?</summary><p>Yes. Koshika is free and open source (MIT licence). The public databases it reads, NCBI, Europe PMC, RCSB PDB and SubtiWiki, are free too.</p></details>
+          <details class="faq"><summary>Why does BLAST take minutes?</summary><p>BLAST runs on NCBI's own servers in the USA, shared by researchers worldwide, and NCBI asks sites to check a search at most once a minute. Use the 16S rRNA, RefSeq RNA or Swiss-Prot databases, or add an organism, for faster results. A running search survives closing the page, and repeat searches are instant.</p></details>
+          <details class="faq"><summary>Are the primers the same as Primer3 / Primer-BLAST?</summary><p>Koshika follows Primer3's published method with Primer-BLAST's default settings: nearest-neighbour Tm (SantaLucia 1998), the same complementarity and penalty rules. Use <b>Specificity check</b> to confirm a pair against a genome at NCBI before ordering.</p></details>
+          <details class="faq"><summary>Do I need an account?</summary><p>No. Every bench works without signing in. An account only keeps your saved sequences, primers and results across phone and PC.</p></details>
+          <details class="faq"><summary>Can I use Koshika results in my project or thesis?</summary><p>Yes. Cite the original methods and databases listed under <a href="#/about">References</a>, and the accession numbers of the sequences you used.</p></details>
+          <details class="faq"><summary>Literature shows "via PubMed". Why?</summary><p>Koshika searches Europe PMC first. If it is slow or unreachable on your network, PubMed at NCBI answers instead, so you always get papers.</p></details>
+          <details class="faq"><summary>I forgot my password.</summary><p>Go to <a href="#/account">Account</a>, type your email and tap <b>Forgot password?</b>. A reset link will be emailed to you.</p></details>
+        </div>
+        <div class="card"><h3>Works on any phone</h3><p>Add Koshika to your home screen: in Chrome tap <b>⋮ → Add to Home screen</b>; on iPhone tap <b>Share → Add to Home Screen</b>. Use <b>🎨 Appearance</b> (top right) for dark mode, colours and bigger text.</p></div>
+        <div class="card"><h3>Report a problem or idea</h3><p>Open an issue on <a href="https://github.com/renaldibosco/koshika/issues" target="_blank" rel="noopener">GitHub</a>, or tell the Department of Biotechnology team. Screenshots help.</p></div>
+      </div>
+    </section>
+    <section data-view="privacy" class="hidden">
+      <div class="head"><div class="ic c-ac">🔒</div><div><h1>Privacy &amp; Terms</h1><p>Plain-language summary. Last updated 8 December 2026.</p></div></div>
+      <div class="grid g2">
+        <div class="card"><h3>What Koshika stores</h3><ul><li><b>Without an account:</b> nothing on our servers. Your saved items, recent BLAST results and appearance settings stay in your own browser.</li><li><b>With an account:</b> your email address, an encrypted password (handled by Supabase), and the items you choose to save.</li><li>No ads, no tracking scripts, no selling of data.</li></ul></div>
+        <div class="card"><h3>Who else sees your searches</h3><p>The sequences and words you search are sent to the public services that answer them: NCBI (USA), Europe PMC (UK), RCSB PDB (USA) and SubtiWiki (Germany). Do not paste confidential or unpublished patient data.</p></div>
+        <div class="card"><h3>Your control</h3><ul><li>Download all your saved items at any time (Account → Export).</li><li>Delete your account and everything saved with it (Account → Delete account). This cannot be undone.</li><li>Accounts are stored with Supabase, Mumbai region (India).</li></ul></div>
+        <div class="card"><h3>Terms of use</h3><ul><li>Koshika is provided free, as is, for learning and research. Check important results with the original tools before lab work or publication.</li><li>Please do not overload the service with automated scripts.</li><li>Data belongs to its original providers; cite them.</li><li>Code is MIT-licensed: <a href="https://github.com/renaldibosco/koshika" target="_blank" rel="noopener">github.com/renaldibosco/koshika</a>.</li></ul></div>
+      </div>
+    </section>
+    <footer class="site-foot"><span>© 2026 Koshika · Free &amp; open source</span><span class="sp"></span><a href="#/help">Help</a><a href="#/privacy">Privacy &amp; Terms</a><a href="#/about">References</a><a href="https://github.com/renaldibosco/koshika" target="_blank" rel="noopener">GitHub</a></footer>
   </main>
 </div>
 
-<script src="js/config.js?v=20261208h"></script>
-<script src="js/seq.js?v=20261208h"></script>
-<script src="js/core.js?v=20261208h"></script>
-<script src="js/home.js?v=20261208h"></script>
-<script src="js/workbench.js?v=20261208h"></script>
-<script src="js/search.js?v=20261208h"></script>
-<script src="js/blast.js?v=20261208h"></script>
-<script src="js/literature.js?v=20261208h"></script>
-<script src="js/wiki.js?v=20261208h"></script>
-<script src="js/structure.js?v=20261208h"></script>
-<script src="js/primerview.js?v=20261208h"></script>
-<script src="js/account.js?v=20261208h"></script>
+<script src="js/config.js?v=20261208i"></script>
+<script src="js/seq.js?v=20261208i"></script>
+<script src="js/core.js?v=20261208i"></script>
+<script src="js/home.js?v=20261208i"></script>
+<script src="js/workbench.js?v=20261208i"></script>
+<script src="js/search.js?v=20261208i"></script>
+<script src="js/blast.js?v=20261208i"></script>
+<script src="js/literature.js?v=20261208i"></script>
+<script src="js/wiki.js?v=20261208i"></script>
+<script src="js/structure.js?v=20261208i"></script>
+<script src="js/primerview.js?v=20261208i"></script>
+<script src="js/account.js?v=20261208i"></script>
 <script>Koshika.start();</script>
 </body>
 </html>

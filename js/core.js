@@ -80,7 +80,7 @@
   };
 
   // ---------- router ----------
-  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", account: "Account & Saved", about: "About" };
+  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
   K.views = {};
   function route() {
     var parts = (location.hash.replace(/^#\/?/, "") || "home").split("/");
@@ -96,8 +96,41 @@
   K.start = function () {
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
     window.addEventListener("hashchange", route); route();
-    var th = K.store.get("theme", "light"); document.documentElement.setAttribute("data-theme", th);
-    K.$("themeBtn").onclick = function () { th = th === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", th); K.store.set("theme", th); };
+    // ---------- appearance: mode, accent, text size ----------
+    var AP = K.store.get("appearance", { mode: K.store.get("theme", "system"), accent: "indigo", size: "m" });
+    var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    var ACC = [["indigo", "#4338ca", "Indigo"], ["teal", "#0f766e", "Teal"], ["saffron", "#c2410c", "Saffron"], ["emerald", "#15803d", "Emerald"], ["rose", "#be123c", "Rose"], ["ocean", "#1d4ed8", "Ocean"], ["graphite", "#334155", "Graphite"]];
+    function apply() {
+      var r = document.documentElement, dark = AP.mode === "dark" || (AP.mode === "system" && mq && mq.matches);
+      r.setAttribute("data-theme", dark ? "dark" : "light");
+      if (AP.accent && AP.accent !== "indigo") r.setAttribute("data-accent", AP.accent); else r.removeAttribute("data-accent");
+      if (AP.size && AP.size !== "m") r.setAttribute("data-size", AP.size); else r.removeAttribute("data-size");
+      var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = getComputedStyle(r).getPropertyValue("--r1").trim() || "#1e1b4b";
+      K.store.set("appearance", AP);
+      try { window.dispatchEvent(new Event("koshika:appearance")); } catch (e) {}
+    }
+    if (mq && mq.addEventListener) mq.addEventListener("change", function () { if (AP.mode === "system") apply(); });
+    apply();
+    K.$("themeBtn").onclick = function () {
+      var seg = function (key, opts) { return '<div class="seg" data-k="' + key + '">' + opts.map(function (o) { return '<button data-v="' + o[0] + '"' + (AP[key] === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>"; };
+      var el = document.createElement("div"); el.className = "ap"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Appearance");
+      el.innerHTML = '<div class="panel"><h3>🎨 Appearance<button class="x" aria-label="Close">✕</button></h3>' +
+        '<div class="lab">Mode</div>' + seg("mode", [["light", "☀️ Light"], ["dark", "🌙 Dark"], ["system", "💻 Auto"]]) +
+        '<div class="lab">Accent colour</div><div class="sw">' + ACC.map(function (a) { return '<button data-a="' + a[0] + '" title="' + a[2] + '" aria-label="' + a[2] + '" style="background:' + a[1] + '"' + (AP.accent === a[0] ? ' class="on"' : "") + "></button>"; }).join("") + "</div>" +
+        '<div class="lab">Text size</div>' + seg("size", [["s", "A−"], ["m", "A"], ["l", "A+"], ["xl", "A++"]]) +
+        '<p class="hint">Saved on this device. Auto follows your phone or computer setting.</p></div>';
+      document.body.appendChild(el);
+      var close = function () { el.remove(); document.removeEventListener("keydown", esc_); };
+      var esc_ = function (e) { if (e.key === "Escape") close(); };
+      document.addEventListener("keydown", esc_);
+      el.onclick = function (e) {
+        var t = e.target;
+        if (t === el || t.classList.contains("x")) return close();
+        if (t.dataset.a) { AP.accent = t.dataset.a; el.querySelectorAll(".sw button").forEach(function (b) { b.classList.toggle("on", b === t); }); apply(); }
+        if (t.dataset.v) { var k = t.parentNode.dataset.k; AP[k] = t.dataset.v; t.parentNode.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === t); }); apply(); }
+      };
+      el.querySelector(".x").focus();
+    };
     K.$("menuBtn").onclick = function () {
       K.$("rail").classList.add("open"); var s = document.createElement("div"); s.className = "scrim"; document.body.appendChild(s);
       s.onclick = function () { K.$("rail").classList.remove("open"); s.remove(); };

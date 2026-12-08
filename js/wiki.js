@@ -20,6 +20,39 @@
       });
     }).catch(function (e) { K.error($("wkOut"), "Could not reach NCBI (" + e.message + ")."); });
   }
+  // Curated annotation from SubtiWiki v5 (Elfmann et al. 2025; Pedreira et al. 2022)
+  function swText(t) {
+    return String(t || "").replace(/<[^>]+>/g, "").replace(/\[(?:wiki|SW)\|([^\]]+)\]/gi, "$1").replace(/\[pubmed\|([\d, ]+)\]/gi, "").replace(/\[(?:gene|protein|metabolite)\|\d+\]/gi, "").replace(/\[https?:\S+ ([^\]]+)\]/g, "$1").replace(/''/g, "").replace(/\s+([,.;)])/g, "$1").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
+  }
+  function uniq(a) { var seen = {}; return a.filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }); }
+  function subti(name) {
+    var box = $("wkSW"), url = "https://subtiwiki.uni-goettingen.de/v5/api/gene/" + encodeURIComponent(name);
+    K.json(url, { timeout: 20000 }).then(function (j) {
+      var d = j && j.data; if (!d) throw new Error("not found");
+      var p = d.protein || {}, o = d.outlinks || {};
+      var cats = uniq((d.categories || []).map(function (c) { return swText(c.name); })).slice(0, 8);
+      var partners = uniq([].concat.apply([], (p.interactions || []).map(function (x) { return (x.molecules || []).map(function (m) { return m.name; }); })).filter(function (n) { return n && n.toLowerCase() !== (p.name || "").toLowerCase(); })).slice(0, 14);
+      var operon = (d.operons || []).map(function (op) { return (op.genes || []).map(function (gg) { return gg.name; }).join("–"); }).filter(Boolean);
+      var regs = ((d.regulon || {}).operon_regulations || []).length + ((d.regulon || {}).gene_regulations || []).length;
+      var homs = (d.homologies || []).slice().sort(function (x, y) { return y.identity - x.identity; }).slice(0, 4);
+      var row = function (k, v) { return v ? "<dt>" + k + "</dt><dd>" + v + "</dd>" : ""; };
+      var html = '<div class="row"><h3 style="margin:0">From SubtiWiki</h3><span class="badge g">curated</span><span style="flex:1"></span><a class="btn sm line" target="_blank" rel="noopener" href="https://subtiwiki.uni-goettingen.de/v5/gene/' + encodeURIComponent(d.name) + '">Open in SubtiWiki ↗</a>' + (o.uniprot ? '<a class="btn sm line" target="_blank" rel="noopener" href="https://www.uniprot.org/uniprotkb/' + esc(o.uniprot) + '">UniProt ' + esc(o.uniprot) + ' ↗</a><a class="btn sm line" target="_blank" rel="noopener" href="https://alphafold.ebi.ac.uk/entry/' + esc(o.uniprot) + '">AlphaFold ↗</a>' : "") + "</div>";
+      if (d.description) html += '<p style="margin:12px 0 4px">' + esc(swText(d.description)) + "</p>";
+      html += '<dl class="kv" style="margin-top:12px">' +
+        row("Function", esc(swText(d.function))) + row("Product", esc(swText(d.product))) +
+        row("Essential", d.essential ? '<span class="badge ' + (d.essential === "yes" ? "w" : "") + '">' + esc(d.essential) + "</span>" : "") +
+        row("Protein", p.name ? esc(p.name) + (p.molecular_weight ? " · " + Number(p.molecular_weight).toFixed(1) + " kDa" : "") + (p.isoelectric_point ? " · pI " + Number(p.isoelectric_point).toFixed(2) : "") : "") +
+        row("Operon", operon.length ? esc(operon.join("; ")) : "") +
+        row("Synonyms", (d.synonyms || []).length ? esc(d.synonyms.join(", ")) : "") +
+        row("Regulates", regs ? regs + " operons / genes (regulon)" : "") +
+        row("Interacts with", partners.length ? partners.map(function (n) { return '<span class="badge">' + esc(n) + "</span>"; }).join(" ") : "") +
+        row("Categories", cats.length ? cats.map(function (n) { return '<span class="badge">' + esc(n) + "</span>"; }).join(" ") : "") +
+        row("Homologs", homs.length ? homs.map(function (h) { return "<i>" + esc(h.organism) + "</i> " + Number(h.identity).toFixed(0) + "%"; }).join(" · ") : "") +
+        row("Literature", (d.references || []).length ? (d.references || []).length + " curated references" : "") +
+        "</dl>";
+      box.innerHTML = html;
+    }).catch(function () { box.innerHTML = '<h3>From SubtiWiki</h3><p class="note">SubtiWiki has no page for this gene, or it could not be reached. <a target="_blank" rel="noopener" href="https://subtiwiki.uni-goettingen.de/v5/">Open SubtiWiki ↗</a></p>'; });
+  }
   function page(id) {
     K.loading($("wkOut"), "Building gene page…");
     K.eutils("esummary", { db: "gene", id: id, retmode: "json" }).then(function (t) {
@@ -30,10 +63,12 @@
       html += '<div class="grid g4">' + [[gi ? K.fmt(len, 0) + " bp" : "–", "gene length"], [gi ? K.fmt(Math.floor(len / 3) - 1, 0) + " aa" : "–", "protein (approx.)"], [gi ? K.fmt(Math.min(a, b), 0) : "–", "start on chromosome"], [strand + " strand", "orientation"]].map(function (x) { return '<div class="stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("") + "</div>";
       if (gi) html += '<div style="margin-top:16px"><div class="note">Position on the 4.2 Mb chromosome (' + esc(gi.chraccver) + ')</div><svg id="wkMap" style="width:100%;height:56px;display:block"></svg></div>';
       if (g.summary) html += '<h3 style="margin-top:18px">Summary</h3><p>' + esc(g.summary) + "</p>";
-      html += '<div class="row" style="margin-top:12px"><button class="btn" id="wkDna">🧪 Open DNA in Workbench</button><button class="btn alt" id="wkPrimer">🧬 Design primers for this gene</button><button class="btn alt" id="wkLit">📚 Papers about ' + esc(g.name) + '</button><a class="btn line" target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/gene/' + id + '">NCBI Gene ↗</a><a class="btn line" target="_blank" rel="noopener" href="https://subtiwiki.uni-goettingen.de/">SubtiWiki ↗</a></div></div>';
+      html += '<div class="row" style="margin-top:12px"><button class="btn" id="wkDna">🧪 Open DNA in Workbench</button><button class="btn alt" id="wkPrimer">🧬 Design primers for this gene</button><button class="btn alt" id="wkLit">📚 Papers about ' + esc(g.name) + '</button><a class="btn line" target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/gene/' + id + '">NCBI Gene ↗</a><a class="btn line" target="_blank" rel="noopener" href="https://subtiwiki.uni-goettingen.de/v5/gene/' + encodeURIComponent(g.name) + '">SubtiWiki ↗</a></div></div>';
+      html += '<div class="card" style="margin-top:18px" id="wkSW"><h3>From SubtiWiki</h3><span class="spin"></span> <span class="note">Loading curated annotation…</span></div>';
       html += '<div class="grid g2" style="margin-top:18px"><div class="card"><h3>Gene sequence</h3><div id="wkSeq"><span class="spin"></span></div></div><div class="card"><h3>Recent papers (PubMed)</h3><div id="wkPap"><span class="spin"></span></div></div></div>';
       $("wkOut").innerHTML = html;
       if (gi) drawMap(Math.min(a, b), Math.max(a, b));
+      subti(g.name);
       var fasta = null;
       var seqP = gi ? K.geneFasta(gi).then(function (f) { fasta = f; var s = Seq.parse(f)[0].seq; $("wkSeq").innerHTML = '<div class="row" style="margin-bottom:8px"><span class="badge">GC ' + Seq.gc(s).toFixed(1) + '%</span><span class="badge">' + s.length + ' bp</span><span class="badge">starts ' + s.slice(0, 3) + '</span><span class="badge">ends ' + s.slice(-3) + '</span></div><div class="seqview" style="max-height:260px">' + Seq.colour(s) + "</div>"; return f; }).catch(function () { $("wkSeq").innerHTML = '<p class="note">Sequence could not be loaded.</p>'; }) : Promise.resolve(null);
       $("wkDna").onclick = function () { seqP.then(function (f) { if (f) K.handoff("workbench", { seq: f }); }); };

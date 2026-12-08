@@ -13,7 +13,7 @@
   }
   function client() {
     if (sb) return Promise.resolve(sb);
-    return lib().then(function () { sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey); sb.auth.onAuthStateChange(function (_e, s) { setUser(s && s.user); }); return sb; });
+    return lib().then(function () { sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey); sb.auth.onAuthStateChange(function (ev, s) { if (ev === "PASSWORD_RECOVERY") { A.recovery = true; A.user = null; } setUser(s && s.user); }); return sb; });
   }
   function setUser(u) {
     var was = A.user && A.user.id; A.user = u || null;
@@ -27,8 +27,12 @@
 
   function authCard() {
     if (!enabled()) return '<h3>Accounts are not switched on yet</h3><p>Koshika keeps your saved items <b>on this device</b> for now. To turn on sign-in, the site owner adds a free Supabase project (see <span class="mono">README.md</span>).</p>';
-    if (A.user) return '<h3>Signed in</h3><dl class="kv"><dt>Email</dt><dd>' + esc(A.user.email) + '</dd><dt>Since</dt><dd>' + esc((A.user.created_at || "").slice(0, 10)) + '</dd></dl><div class="row" style="margin-top:16px"><button class="btn line" id="acOut">Sign out</button></div>' + (K.store.get("saved", []).length ? '<p class="note" style="margin-top:14px">You also have items saved on this device.</p><button class="btn sm alt" id="acMove">Move them to my account</button>' : "");
-    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><div class="pw"><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" id="acEye" aria-label="Show password" title="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><button class="btn sm line hidden" id="acResend" style="margin-top:8px">Resend confirmation email</button>';
+    if (A.user && A.recovery) return '<h3>Set a new password</h3><p class="note">You opened a password-reset link. Choose a new password for ' + esc(A.user.email) + '.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acSetPw">Save new password</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
+    if (A.user) return '<h3>Signed in</h3><dl class="kv"><dt>Email</dt><dd>' + esc(A.user.email) + '</dd><dt>Since</dt><dd>' + esc((A.user.created_at || "").slice(0, 10)) + '</dd></dl><div class="row" style="margin-top:16px"><button class="btn line" id="acOut">Sign out</button><button class="btn line" id="acExport">⬇ Export my data</button><button class="btn line" id="acPwBtn">Change password</button></div>' +
+      '<div id="acPwBox" class="hidden" style="margin-top:14px"><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:10px"><button class="btn sm" id="acSetPw">Save new password</button></div></div>' +
+      (K.store.get("saved", []).length ? '<p class="note" style="margin-top:14px">You also have items saved on this device.</p><button class="btn sm alt" id="acMove">Move them to my account</button>' : "") +
+      '<p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><details class="faq" style="margin-top:10px"><summary>Delete account</summary><p>This permanently deletes your account and everything saved in it. It cannot be undone.</p><p style="margin-left:22px"><button class="btn sm line danger" id="acDel">Delete my account</button></p></details>';
+    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><div class="pw"><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" id="acEye" data-eye="acPass" aria-label="Show password" title="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button><span style="flex:1"></span><button type="button" class="linkbtn" id="acForgot">Forgot password?</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><button class="btn sm line hidden" id="acResend" style="margin-top:8px">Resend confirmation email</button>';
   }
   function render() {
     $("acAuth").innerHTML = authCard();
@@ -52,11 +56,11 @@
       msg(label); busy(true); showResend(false);
       client().then(fn).catch(function (e) { msg(friendly(e.message)); }).then(function () { busy(false); });
     };
-    if ($("acEye")) $("acEye").onclick = function () {
-      var i = $("acPass"), show = i.type === "password";
-      i.type = show ? "text" : "password"; this.textContent = show ? "🙈" : "👁";
-      this.setAttribute("aria-label", show ? "Hide password" : "Show password"); this.title = this.getAttribute("aria-label"); i.focus();
-    };
+    $("acAuth").querySelectorAll("[data-eye]").forEach(function (b) { b.onclick = function () {
+      var i = $(b.dataset.eye), show = i.type === "password";
+      i.type = show ? "text" : "password";
+      b.textContent = show ? "🙈" : "👁"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.title = b.getAttribute("aria-label"); i.focus();
+    }; });
     if ($("acPass")) $("acPass").onkeydown = function (e) { if (e.key === "Enter") $("acIn").click(); };
     if ($("acIn")) $("acIn").onclick = function () {
       go("Signing in…", function (c) { return c.auth.signInWithPassword({ email: email(), password: $("acPass").value }).then(function (r) { if (r.error) msg(friendly(r.error.message)); else { msg(""); K.toast("Signed in"); } }); });
@@ -76,6 +80,34 @@
       msg("Sending…");
       client().then(function (c) { return c.auth.resend({ type: "signup", email: email(), options: { emailRedirectTo: location.origin + "/" } }); })
         .then(function (r) { msg(r.error ? friendly(r.error.message) : "Sent. Check your inbox and Spam folder."); }).catch(function (e) { msg(friendly(e.message)); });
+    };
+    if ($("acForgot")) $("acForgot").onclick = function () {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())) return msg("Type your email above first, then tap Forgot password?");
+      msg("Sending reset link…");
+      client().then(function (c) { return c.auth.resetPasswordForEmail(email(), { redirectTo: location.origin + "/" }); })
+        .then(function (r) { msg(r.error ? friendly(r.error.message) : "If an account exists for " + email() + ", a reset link is on its way. Check Spam too."); }).catch(function (e) { msg(friendly(e.message)); });
+    };
+    if ($("acPwBtn")) $("acPwBtn").onclick = function () { $("acPwBox").classList.toggle("hidden"); if (!$("acPwBox").classList.contains("hidden")) $("acNew").focus(); };
+    if ($("acSetPw")) $("acSetPw").onclick = function () {
+      var p = $("acNew").value; if (p.length < 8) return msg("Password must be at least 8 characters.");
+      msg("Saving…"); $("acSetPw").disabled = true;
+      client().then(function (c) { return c.auth.updateUser({ password: p }); }).then(function (r) {
+        $("acSetPw").disabled = false;
+        if (r.error) return msg(friendly(r.error.message));
+        A.recovery = false; K.toast("Password changed"); render();
+      }).catch(function (e) { $("acSetPw").disabled = false; msg(friendly(e.message)); });
+    };
+    if ($("acExport")) $("acExport").onclick = function () {
+      K.saved.list().then(function (items) {
+        K.download("koshika-my-data-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify({ account: { email: A.user.email, created_at: A.user.created_at }, exported_at: new Date().toISOString(), saved_items: items }, null, 2), "application/json");
+      }).catch(function (e) { msg("Could not export (" + e.message + ")."); });
+    };
+    if ($("acDel")) $("acDel").onclick = function () {
+      var typed = prompt("This deletes your Koshika account and everything saved in it. It cannot be undone.\n\nType DELETE to confirm.");
+      if (typed !== "DELETE") return msg("Account not deleted.");
+      msg("Deleting…");
+      client().then(function (c) { return c.rpc("delete_my_account").then(function (r) { if (r.error) throw r.error; return c.auth.signOut(); }); })
+        .then(function () { K.toast("Your account was deleted"); }).catch(function (e) { msg("Could not delete the account (" + e.message + ")."); });
     };
     if ($("acOut")) $("acOut").onclick = function () { client().then(function (c) { return c.auth.signOut(); }); };
     if ($("acMove")) $("acMove").onclick = function () { var local = K.store.get("saved", []); Promise.all(local.map(function (x) { return A.add(x.kind, x.title, x.data); })).then(function () { K.store.set("saved", []); K.toast("Moved " + local.length + " items"); render(); }).catch(function (e) { K.toast(e.message); }); };
@@ -107,7 +139,8 @@
       var h = location.hash;
       if (/access_token=|error_description=|[?&#]code=/.test(h + location.search)) {
         var err = /error_description=([^&]*)/.exec(h);
-        K.store.set("authNote", err ? "Link problem: " + decodeURIComponent(err[1].replace(/\+/g, " ")) + ". Sign in, or tap Resend for a new link." : "Email confirmed. Welcome to Koshika!");
+        if (/type=recovery/.test(h)) A.recovery = true;
+        K.store.set("authNote", A.recovery ? "Choose your new password below." : err ? "Link problem: " + decodeURIComponent(err[1].replace(/\+/g, " ")) + ". Sign in, or tap Resend for a new link." : "Email confirmed. Welcome to Koshika!");
         A.fromLink = true;
       }
       var toAccount = function () { if (A.fromLink) { A.fromLink = false; history.replaceState(null, "", location.pathname + "#/account"); window.dispatchEvent(new HashChangeEvent("hashchange")); } };
