@@ -48,7 +48,7 @@
         var rid = (html.match(/RID = (\S+)/) || [])[1], rtoe = +((html.match(/RTOE = (\d+)/) || [])[1] || 20);
         if (!rid) throw new Error("NCBI did not accept the search");
         status("Running at NCBI · request " + rid, true);
-        wait(rid, Math.max(15, rtoe), Date.now());
+        wait(rid, Math.min(60, Math.max(15, rtoe || 20)), Date.now()); // NCBI's estimate can be wildly high; check within a minute
       })
       .catch(fail);
   }
