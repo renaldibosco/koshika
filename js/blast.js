@@ -48,6 +48,7 @@
         var rid = (html.match(/RID = (\S+)/) || [])[1], rtoe = +((html.match(/RTOE = (\d+)/) || [])[1] || 20);
         if (!rid) throw new Error("NCBI did not accept the search");
         status("Running at NCBI · request " + rid, true);
+        K.store.set("blastPending", { rid: rid, k: curKey, t: Date.now(), q: $("blIn").value.slice(0, 20000), prog: prog, db: $("blDb").value });
         wait(rid, Math.min(60, Math.max(15, rtoe || 20)), Date.now()); // NCBI's estimate can be wildly high; check within a minute
       })
       .catch(fail);
@@ -55,7 +56,8 @@
   function wait(rid, secs, t0) {
     var left = secs;
     (function tick() {
-      status("Running at NCBI · request " + rid + " · next check in " + left + "s · " + Math.round((Date.now() - t0) / 1000) + "s elapsed", true);
+      var el = Math.round((Date.now() - t0) / 1000);
+      status("Running at NCBI · request " + rid + " · next check in " + left + "s · " + (el >= 60 ? Math.floor(el / 60) + " min " + (el % 60) + "s" : el + "s") + " elapsed" + (el > 300 ? " · NCBI is busy right now. You can close this page: Koshika will pick the search up when you come back (for 24 h)." : ""), true);
       if (left-- > 0) { timer = setTimeout(tick, 1000); return; }
       K.net(URL_ + "?" + form({ CMD: "Get", FORMAT_OBJECT: "SearchInfo", RID: rid }), { proxy: true }).then(function (t) {
         var st = (t.match(/Status=(\w+)/) || [])[1];
@@ -69,7 +71,7 @@
       }).catch(fail);
     })();
   }
-  function done() { $("blGo").disabled = false; status(""); }
+  function done() { $("blGo").disabled = false; status(""); K.store.set("blastPending", null); }
   function fail(e) { done(); K.error($("blOut"), "BLAST could not finish: " + e.message + ". Please try again."); }
   function show(j, rid, cached) {
     done();
@@ -99,6 +101,13 @@
   K.views.blast = {
     init: function () {
       fillDb(); $("blProg").onchange = fillDb; $("blGo").onclick = run;
+      var pend = K.store.get("blastPending", null);
+      if (pend && pend.rid && Date.now() - pend.t < 864e5) {
+        $("blIn").value = pend.q || ""; if (pend.prog) { $("blProg").value = pend.prog; fillDb(); } if (pend.db) $("blDb").value = pend.db;
+        curKey = pend.k; $("blGo").disabled = true;
+        K.loading($("blOut"), "Picking up your earlier BLAST search at NCBI…");
+        wait(pend.rid, 20, pend.t);
+      }
       $("blEx").onclick = function () { $("blProg").value = "blastn"; fillDb(); $("blDb").value = "rRNA_typestrains/16S_ribosomal_RNA"; $("blIn").value = EX16S; };
     },
     show: function () { var h = K.takeHandoff("blast"); if (h) { $("blIn").value = h.seq; if (h.prog) { $("blProg").value = h.prog; fillDb(); } } }
