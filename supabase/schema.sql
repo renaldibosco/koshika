@@ -30,3 +30,8 @@ end;
 $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- Least privilege: visitors who are not signed in get nothing; signed-in users may only read, add and delete (RLS limits them to their own rows).
+revoke all on table public.saved_items from anon;
+revoke truncate, references, trigger, update on table public.saved_items from authenticated;
+grant select, insert, delete on table public.saved_items to authenticated;

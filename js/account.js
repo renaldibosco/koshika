@@ -27,12 +27,12 @@
 
   function authCard() {
     if (!enabled()) return '<h3>Accounts are not switched on yet</h3><p>Koshika keeps your saved items <b>on this device</b> for now. To turn on sign-in, the site owner adds a free Supabase project (see <span class="mono">README.md</span>).</p>';
-    if (A.user && A.recovery) return '<h3>Set a new password</h3><p class="note">You opened a password-reset link. Choose a new password for ' + esc(A.user.email) + '.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acSetPw">Save new password</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
+    if (A.user && A.recovery) return '<h3>Set a new password</h3><p class="note">You opened a password-reset link. Choose a new password for ' + esc(A.user.email) + '.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acSetPw">Save new password</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
     if (A.user) return '<h3>Signed in</h3><dl class="kv"><dt>Email</dt><dd>' + esc(A.user.email) + '</dd><dt>Since</dt><dd>' + esc((A.user.created_at || "").slice(0, 10)) + '</dd></dl><div class="row" style="margin-top:16px"><button class="btn line" id="acOut">Sign out</button><button class="btn line" id="acExport">⬇ Export my data</button><button class="btn line" id="acPwBtn">Change password</button></div>' +
-      '<div id="acPwBox" class="hidden" style="margin-top:14px"><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:10px"><button class="btn sm" id="acSetPw">Save new password</button></div></div>' +
+      '<div id="acPwBox" class="hidden" style="margin-top:14px"><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:10px"><button class="btn sm" id="acSetPw">Save new password</button></div></div>' +
       (K.store.get("saved", []).length ? '<p class="note" style="margin-top:14px">You also have items saved on this device.</p><button class="btn sm alt" id="acMove">Move them to my account</button>' : "") +
       '<p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><details class="faq" style="margin-top:10px"><summary>Delete account</summary><p>This permanently deletes your account and everything saved in it. It cannot be undone.</p><p style="margin-left:22px"><button class="btn sm line danger" id="acDel">Delete my account</button></p></details>';
-    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><div class="pw"><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" id="acEye" data-eye="acPass" aria-label="Show password" title="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button><span style="flex:1"></span><button type="button" class="linkbtn" id="acForgot">Forgot password?</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><button class="btn sm line hidden" id="acResend" style="margin-top:8px">Resend confirmation email</button>';
+    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><div class="pw"><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" id="acEye" data-eye="acPass" aria-label="Show password" title="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button><span style="flex:1"></span><button type="button" class="linkbtn" id="acForgot">Forgot password?</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><button class="btn sm line hidden" id="acResend" style="margin-top:8px">Resend confirmation email</button>';
   }
   function render() {
     $("acAuth").innerHTML = authCard();
@@ -44,6 +44,8 @@
       if (/invalid login credentials/i.test(m)) return "Wrong email or password.";
       if (/email not confirmed/i.test(m)) { showResend(true); return "This email is not confirmed yet. Open the link in the email we sent, or tap Resend below."; }
       if (/already registered/i.test(m)) return "This email already has an account. Tap Sign in.";
+      if (/weak|at least one character|should contain/i.test(m)) return "That password is too weak. Use at least 8 characters, with both letters and numbers.";
+      if (/same.*password|different from the old/i.test(m)) return "Choose a password different from your current one.";
       if (/failed to fetch|network/i.test(m)) return "No connection to the login server. Check your internet and try again.";
       return m;
     };
@@ -53,6 +55,7 @@
     var go = function (label, fn) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())) return msg("Enter a valid email address.");
       if ($("acPass").value.length < 8) return msg("Password must be at least 8 characters.");
+      if (label !== "Signing in…" && !(/[a-z]/i.test($("acPass").value) && /\d/.test($("acPass").value))) return msg("Use both letters and numbers in your password.");
       msg(label); busy(true); showResend(false);
       client().then(fn).catch(function (e) { msg(friendly(e.message)); }).then(function () { busy(false); });
     };
@@ -89,7 +92,7 @@
     };
     if ($("acPwBtn")) $("acPwBtn").onclick = function () { $("acPwBox").classList.toggle("hidden"); if (!$("acPwBox").classList.contains("hidden")) $("acNew").focus(); };
     if ($("acSetPw")) $("acSetPw").onclick = function () {
-      var p = $("acNew").value; if (p.length < 8) return msg("Password must be at least 8 characters.");
+      var p = $("acNew").value; if (p.length < 8 || !(/[a-z]/i.test(p) && /\d/.test(p))) return msg("Use at least 8 characters, with both letters and numbers.");
       msg("Saving…"); $("acSetPw").disabled = true;
       client().then(function (c) { return c.auth.updateUser({ password: p }); }).then(function (r) {
         $("acSetPw").disabled = false;
