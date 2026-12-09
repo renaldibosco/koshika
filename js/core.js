@@ -94,6 +94,7 @@
     window.scrollTo(0, 0);
   }
   K.start = function () {
+    if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
     window.addEventListener("hashchange", route); route();
     // ---------- appearance: mode, accent, text size ----------
