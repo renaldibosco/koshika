@@ -27,6 +27,8 @@
 
   function authCard() {
     if (!enabled()) return '<h3>Accounts are not switched on yet</h3><p>Koshika keeps your saved items <b>on this device</b> for now. To turn on sign-in, the site owner adds a free Supabase project (see <span class="mono">README.md</span>).</p>';
+    if (A.link && A.link.type === "recovery") return '<h3>Choose a new password</h3><p class="note">You opened a Koshika password-reset link. Type your new password and press Save.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acLinkGo">Save new password</button><button class="btn line" id="acLinkX">Cancel</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
+    if (A.link) return '<h3>Confirm your email</h3><p class="note">One tap to finish creating your Koshika account.</p><div class="row" style="margin-top:16px"><button class="btn" id="acLinkGo">Confirm my email</button><button class="btn line" id="acLinkX">Cancel</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
     if (A.user && A.recovery) return '<h3>Set a new password</h3><p class="note">You opened a password-reset link. Choose a new password for ' + esc(A.user.email) + '.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acSetPw">Save new password</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
     if (A.user) return '<h3>Signed in</h3><dl class="kv"><dt>Email</dt><dd>' + esc(A.user.email) + '</dd><dt>Since</dt><dd>' + esc((A.user.created_at || "").slice(0, 10)) + '</dd></dl><div class="row" style="margin-top:16px"><button class="btn line" id="acOut">Sign out</button><button class="btn line" id="acExport">⬇ Export my data</button><button class="btn line" id="acPwBtn">Change password</button></div>' +
       '<div id="acPwBox" class="hidden" style="margin-top:14px"><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:10px"><button class="btn sm" id="acSetPw">Save new password</button></div></div>' +
@@ -84,6 +86,25 @@
       client().then(function (c) { return c.auth.resend({ type: "signup", email: email(), options: { emailRedirectTo: location.origin + "/" } }); })
         .then(function (r) { msg(r.error ? friendly(r.error.message) : "Sent. Check your inbox and Spam folder."); }).catch(function (e) { msg(friendly(e.message)); });
     };
+    // Links from Koshika emails carry a one-time token; it is used only when the person presses the button,
+    // so mail scanners that open links automatically cannot use it up first.
+    if ($("acLinkX")) $("acLinkX").onclick = function () { A.link = null; render(); };
+    if ($("acLinkGo")) $("acLinkGo").onclick = function () {
+      var L = A.link, rec = L.type === "recovery", p = rec ? $("acNew").value : "";
+      if (rec && (p.length < 8 || !(/[a-z]/i.test(p) && /\d/.test(p)))) return msg("Use at least 8 characters, with both letters and numbers.");
+      $("acLinkGo").disabled = true; msg(rec ? "Saving your new password…" : "Confirming…");
+      client().then(function (c) {
+        return c.auth.verifyOtp({ token_hash: L.token, type: rec ? "recovery" : (L.type || "email") }).then(function (r) {
+          if (r.error) throw r.error;
+          return rec ? c.auth.updateUser({ password: p }).then(function (u) { if (u.error) throw u.error; }) : null;
+        });
+      }).then(function () {
+        A.link = null; A.recovery = false; K.toast(rec ? "Password changed. You are signed in." : "Email confirmed. Welcome to Koshika!"); render();
+      }).catch(function (e) {
+        $("acLinkGo").disabled = false;
+        msg(/expired|invalid/i.test(e.message) ? "This link has expired or was already used. Go back, tap Forgot password? and use the newest email." : friendly(e.message));
+      });
+    };
     if ($("acForgot")) $("acForgot").onclick = function () {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())) return msg("Type your email above first, then tap Forgot password?");
       msg("Sending reset link…");
@@ -139,7 +160,12 @@
   }
   K.views.account = {
     init: function () {
-      var h = location.hash;
+      var h = location.hash, m = /^#\/(reset|confirm)\?(.*)$/.exec(h);
+      if (m) {
+        var q = {}; m[2].split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+        if (q.token_hash) A.link = { token: q.token_hash, type: m[1] === "reset" ? "recovery" : (q.type || "email") };
+        history.replaceState(null, "", location.pathname + "#/account");
+      }
       if (/access_token=|error_description=|[?&#]code=/.test(h + location.search)) {
         var err = /error_description=([^&]*)/.exec(h);
         if (/type=recovery/.test(h)) A.recovery = true;
