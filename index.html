@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261209b">
+<link rel="stylesheet" href="css/app.css?v=20261209d">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -38,6 +38,8 @@
       <a href="#/primer"><span class="dot">🧬</span>Primer Studio</a>
       <a href="#/blast"><span class="dot">🎯</span>BLAST</a>
       <a href="#/structure"><span class="dot">🧊</span>3D Structures</a>
+      <a href="#/gel"><span class="dot">🧫</span>Gel Simulator</a>
+      <a href="#/calc"><span class="dot">🧮</span>Lab Calculators</a>
       <div class="sec">Knowledge</div>
       <a href="#/search"><span class="dot">🔎</span>NCBI Search</a>
       <a href="#/wiki"><span class="dot">🦠</span>Bacillus Wiki</a>
@@ -65,7 +67,7 @@
         <div class="row"><a class="btn" href="#/workbench">🧪 Open the Workbench</a><a class="btn ghost" href="#/primer">🧬 Design primers</a></div>
       </div>
       <div class="grid g4" style="margin-top:22px">
-        <div class="stat"><b>8</b><span>lab benches in one place</span></div>
+        <div class="stat"><b>9</b><span>lab benches in one place</span></div>
         <div class="stat"><b>₹0</b><span>free for every student</span></div>
         <div class="stat"><b>NCBI · EBI · PDB</b><span>live public data</span></div>
         <div class="stat"><b>📱 + 💻</b><span>phone and PC</span></div>
@@ -86,6 +88,7 @@
           <button class="btn" id="wbRun">Analyse</button>
           <button class="btn alt" id="wbToPrimer">🧬 Send to Primer Studio</button>
           <button class="btn alt" id="wbToBlast">🎯 Send to BLAST</button>
+          <button class="btn alt" id="wbToGel">🧫 Send to Gel</button>
           <button class="btn line" id="wbSave">💾 Save</button>
           <span class="note" id="wbInfo"></span>
         </div>
@@ -183,6 +186,47 @@
         <div class="card span2" id="references"><h3>References</h3><p class="note">Koshika is built on these published methods and databases. Please cite them, along with the original data sources, in your work.</p><ol class="refs"><li><span class="ref-tag">Primer design method</span> Untergasser A, Cutcutache I, Koressaar T, Ye J, Faircloth BC, Remm M, Rozen SG (2012). Primer3—new capabilities and interfaces. <i>Nucleic Acids Research</i> 40(15): e115. <a href="https://doi.org/10.1093/nar/gks596" target="_blank" rel="noopener">doi:10.1093/nar/gks596</a></li><li><span class="ref-tag">Primer specificity check</span> Ye J, Coulouris G, Zaretskaya I, Cutcutache I, Rozen S, Madden TL (2012). Primer-BLAST: a tool to design target-specific primers for polymerase chain reaction. <i>BMC Bioinformatics</i> 13: 134. <a href="https://doi.org/10.1186/1471-2105-13-134" target="_blank" rel="noopener">doi:10.1186/1471-2105-13-134</a></li><li><span class="ref-tag">Melting temperature (Tm)</span> SantaLucia J Jr (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <i>PNAS</i> 95(4): 1460–1465. <a href="https://doi.org/10.1073/pnas.95.4.1460" target="_blank" rel="noopener">doi:10.1073/pnas.95.4.1460</a></li><li><span class="ref-tag">BLAST</span> Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ (1990). Basic local alignment search tool. <i>Journal of Molecular Biology</i> 215(3): 403–410. <a href="https://doi.org/10.1016/S0022-2836(05)80360-2" target="_blank" rel="noopener">doi:10.1016/S0022-2836(05)80360-2</a></li><li><span class="ref-tag">Bacillus subtilis genome</span> Kunst F, Ogasawara N, Moszer I, et al. (1997). The complete genome sequence of the Gram-positive bacterium <i>Bacillus subtilis</i>. <i>Nature</i> 390(6657): 249–256. <a href="https://doi.org/10.1038/36786" target="_blank" rel="noopener">doi:10.1038/36786</a></li><li><span class="ref-tag">Bacillus gene annotation</span> Pedreira T, Elfmann C, Stülke J (2022). The current state of SubtiWiki, the database for the model organism <i>Bacillus subtilis</i>. <i>Nucleic Acids Research</i> 50(D1): D875–D882. <a href="https://doi.org/10.1093/nar/gkab943" target="_blank" rel="noopener">doi:10.1093/nar/gkab943</a></li><li><span class="ref-tag">SubtiWiki data (live)</span> Elfmann C, Dumann V, van den Berg T, Stülke J (2025). A new framework for <i>SubtiWiki</i>, the database for the model organism <i>Bacillus subtilis</i>. <i>Nucleic Acids Research</i> 53(D1): D864–D870. <a href="https://doi.org/10.1093/nar/gkae957" target="_blank" rel="noopener">doi:10.1093/nar/gkae957</a></li><li><span class="ref-tag">3D structure viewer</span> Rego N, Koes D (2015). 3Dmol.js: molecular visualization with WebGL. <i>Bioinformatics</i> 31(8): 1322–1324. <a href="https://doi.org/10.1093/bioinformatics/btu829" target="_blank" rel="noopener">doi:10.1093/bioinformatics/btu829</a></li></ol></div>
       </div>
     </section>
+    <section data-view="gel" class="hidden">
+      <div class="head"><div class="ic c-ge">🧫</div><div><h1>Gel Simulator</h1><p>See where your DNA bands will run before you pour the gel: PCR products, plasmid digests or any sizes, next to a ladder.</p></div></div>
+      <div class="grid gelgrid">
+        <div>
+          <div class="card">
+            <h3>Gel settings</h3>
+            <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+              <div><label class="l" for="gelLadder">Ladder (lane 1)</label><select class="in" id="gelLadder"><option value="100bp">100 bp ladder</option><option value="1kb" selected>1 kb ladder</option><option value="50bp">50 bp ladder</option><option value="lambda">λ DNA / HindIII</option></select></div>
+              <div><label class="l" for="gelAg">Agarose</label><select class="in" id="gelAg"><option value="0.7">0.7%</option><option value="0.8">0.8%</option><option value="1" selected>1%</option><option value="1.2">1.2%</option><option value="1.5">1.5%</option><option value="2">2%</option><option value="2.5">2.5%</option><option value="3">3%</option></select></div>
+              <div style="grid-column:1/-1"><label class="l" for="gelStain">Stain / view</label><select class="in" id="gelStain"><option value="etbr">Ethidium bromide (UV, orange)</option><option value="sybr">SYBR Safe / Green</option><option value="white">Printable (dark bands on white)</option></select></div>
+            </div>
+            <div class="row" style="margin-top:12px"><button class="btn sm alt" id="gelAuto">✨ Best ladder &amp; %</button><button class="btn sm line" id="gelEx">Example</button><button class="btn sm line" id="gelClear">Clear lanes</button></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Add a lane: band sizes</h3>
+            <label class="l" for="gelName" style="margin-top:10px">Sample name</label><input class="in" id="gelName" placeholder="e.g. PCR colony 1">
+            <label class="l" for="gelSizes" style="margin-top:10px">Band sizes (bp)</label><input class="in" id="gelSizes" placeholder="e.g. 256  or  3000, 1200, 450  or  1.5k">
+            <div class="row" style="margin-top:10px"><button class="btn" id="gelAdd">Add lane</button></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Add a lane: digest a sequence</h3>
+            <label class="l" for="gelSeq" style="margin-top:10px">DNA sequence or FASTA</label><textarea class="in mono" id="gelSeq" rows="4" placeholder="Paste a plasmid or PCR product"></textarea>
+            <label class="l" style="margin-top:10px">Restriction enzymes</label><div class="chips" id="gelEnz"></div>
+            <label class="chip" style="margin-top:10px;display:inline-block"><input type="checkbox" id="gelCirc"> Circular (plasmid)</label>
+            <div class="row" style="margin-top:10px"><button class="btn" id="gelDigest">✂️ Digest &amp; add lane</button><button class="btn line" id="gelUncut">Add uncut</button></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="padding:14px">
+            <div style="background:#0b1020;border-radius:14px;padding:6px;display:flex;justify-content:center"><canvas id="gelCanvas" role="img" aria-label="Simulated agarose gel"></canvas></div>
+            <div class="row" style="margin-top:12px"><button class="btn sm" id="gelPng">⬇ Download PNG</button><button class="btn sm alt" id="gelSave">💾 Save</button><span class="note" style="margin-left:auto">Simulated: real gels vary with voltage, time and buffer.</span></div>
+          </div>
+          <div class="card" style="margin-top:16px"><h3>Lanes</h3><div id="gelTable" style="margin-top:8px"></div></div>
+        </div>
+      </div>
+    </section>
+    <section data-view="calc" class="hidden">
+      <div class="head"><div class="ic c-ca">🧮</div><div><h1>Lab Calculators</h1><p>Everyday wet-lab maths with units: answers update as you type.</p></div></div>
+      <div class="card" style="margin-bottom:16px"><input class="in" id="calcFind" placeholder="🔎 Find a calculator: dilution, primer, ligation, rpm…"></div>
+      <div class="grid g2" id="calcGrid"></div>
+    </section>
     <section data-view="help" class="hidden">
       <div class="head"><div class="ic c-ac">❓</div><div><h1>Help &amp; FAQ</h1><p>Quick answers for students and teachers. New here? Start with the Workbench example, then send it to Primer Studio.</p></div></div>
       <div class="grid g2">
@@ -213,18 +257,20 @@
   </main>
 </div>
 
-<script src="js/config.js?v=20261209b"></script>
-<script src="js/seq.js?v=20261209b"></script>
-<script src="js/core.js?v=20261209b"></script>
-<script src="js/home.js?v=20261209b"></script>
-<script src="js/workbench.js?v=20261209b"></script>
-<script src="js/search.js?v=20261209b"></script>
-<script src="js/blast.js?v=20261209b"></script>
-<script src="js/literature.js?v=20261209b"></script>
-<script src="js/wiki.js?v=20261209b"></script>
-<script src="js/structure.js?v=20261209b"></script>
-<script src="js/primerview.js?v=20261209b"></script>
-<script src="js/account.js?v=20261209b"></script>
+<script src="js/config.js?v=20261209d"></script>
+<script src="js/seq.js?v=20261209d"></script>
+<script src="js/core.js?v=20261209d"></script>
+<script src="js/home.js?v=20261209d"></script>
+<script src="js/workbench.js?v=20261209d"></script>
+<script src="js/search.js?v=20261209d"></script>
+<script src="js/blast.js?v=20261209d"></script>
+<script src="js/literature.js?v=20261209d"></script>
+<script src="js/wiki.js?v=20261209d"></script>
+<script src="js/gel.js?v=20261209d"></script>
+<script src="js/calc.js?v=20261209d"></script>
+<script src="js/structure.js?v=20261209d"></script>
+<script src="js/primerview.js?v=20261209d"></script>
+<script src="js/account.js?v=20261209d"></script>
 <script>Koshika.start();</script>
 </body>
 </html>

@@ -78,6 +78,7 @@
       $("wbFile").onchange = function (e) { var f = e.target.files[0]; if (!f) return; f.text().then(function (t) { $("wbIn").value = t; info(); run(); }); e.target.value = ""; };
       $("wbToPrimer").onclick = function () { var r = Seq.parse($("wbIn").value)[0]; if (!r) return K.toast("Add a sequence first"); K.handoff("primer", { seq: Seq.fasta(r.name, r.seq) }); };
       $("wbToBlast").onclick = function () { var r = Seq.parse($("wbIn").value)[0]; if (!r) return K.toast("Add a sequence first"); K.handoff("blast", { seq: Seq.fasta(r.name, r.seq), prog: Seq.kind(r.seq) === "protein" ? "blastp" : "blastn" }); };
+      $("wbToGel").onclick = function () { var r = Seq.parse($("wbIn").value)[0]; if (!r || Seq.kind(r.seq) === "protein") return K.toast("Add a DNA sequence first"); K.handoff("gel", { seq: Seq.fasta(r.name, r.seq) }); };
       $("wbSave").onclick = function () { var r = Seq.parse($("wbIn").value)[0]; if (!r) return K.toast("Add a sequence first"); K.saved.add("sequence", r.name + " (" + r.seq.length + ")", { fasta: Seq.fasta(r.name, r.seq) }); };
     },
     show: function () { var h = K.takeHandoff("workbench"); if (h && h.seq) { $("wbIn").value = h.seq; info(); run(); } }

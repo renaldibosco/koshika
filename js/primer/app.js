@@ -304,6 +304,7 @@
           '<button class="btn sm alt" data-act="copyPair" data-i="' + i + '">Copy pair</button>' +
           '<button class="btn sm" data-act="blast" data-i="' + i + '">Check specificity (NCBI)</button>' +
           '<button class="btn sm alt" data-act="blastWeb" data-i="' + i + '">Open in Primer-BLAST</button>' +
+          (host ? '<button class="btn sm alt" data-act="gel" data-i="' + i + '">🧫 Run on gel</button>' : "") +
         "</div>" + '<div id="spec-' + i + '"></div>' + "</div>";
     }).join("");
     el.innerHTML = head + body;
@@ -331,6 +332,10 @@
       setTimeout(function () { openUrl(url); }, 400);
     }
     if (act === "blast") runSpecificity(p, +b.dataset.i, b);
+    if (act === "gel" && host) {
+      var bands = [p.product].concat((p.others || []).slice(0, 4).map(function (q) { return q.size; })).filter(Boolean);
+      host.Koshika.handoff("gel", { lanes: [{ label: "Pair " + p.rank, bands: bands, note: p.others && p.others.length ? "intended + other products" : "PCR product" }] });
+    }
   });
 
   // ---------- online specificity check (NCBI Primer-BLAST) ----------

@@ -149,6 +149,7 @@
         return '<div class="res"><h4>' + (ICON[x.kind] || "📌") + " " + esc(x.title) + '</h4><div class="meta">' + esc(x.kind) + " · " + esc((x.created_at || "").slice(0, 10)) + '</div><div class="row">' + open(x) + '<button class="btn sm line" data-del="' + esc(x.id) + '">Delete</button></div></div>';
       }).join("");
       $("acList").querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { K.saved.remove(b.dataset.del).then(list); }; });
+      $("acList").querySelectorAll("[data-gel]").forEach(function (b) { b.onclick = function () { var it = items.filter(function (x) { return String(x.id) === b.dataset.gel; })[0]; K.handoff("gel", { lanes: it.data.lanes }); }; });
       $("acList").querySelectorAll("[data-fa]").forEach(function (b) { b.onclick = function () { var it = items.filter(function (x) { return String(x.id) === b.dataset.fa; })[0]; K.handoff("workbench", { seq: it.data.fasta }); }; });
     }).catch(function (e) { K.error($("acList"), "Could not load saved items (" + e.message + ")."); });
   }
@@ -159,6 +160,7 @@
     if (d.pdb) return '<a class="btn sm alt" target="_blank" rel="noopener" href="https://www.rcsb.org/structure/' + esc(d.pdb) + '">Open ' + esc(d.pdb) + " ↗</a>";
     if (d.db && d.id) return '<a class="btn sm alt" target="_blank" rel="noopener" href="https://' + (d.db === "pubmed" ? "pubmed.ncbi.nlm.nih.gov/" + esc(d.id) + "/" : "www.ncbi.nlm.nih.gov/" + esc(d.db) + "/" + esc(d.accession || d.id)) + '">Open ↗</a>';
     if (d.doi) return '<a class="btn sm alt" target="_blank" rel="noopener" href="https://doi.org/' + esc(d.doi) + '">Open ↗</a>';
+    if (d.lanes) return '<button class="btn sm alt" data-gel="' + esc(x.id) + '">Open in Gel Simulator</button>';
     if (d.rid) return '<span class="note">Top hit: ' + esc((d.top && d.top[0] && d.top[0].title || "").slice(0, 60)) + "</span>";
     return "";
   }

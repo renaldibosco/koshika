@@ -6,6 +6,8 @@
     ["primer", "🧬", "c-pr", "Primer Studio", "Primer3-method design, universal primers, primer check and Primer-BLAST."],
     ["blast", "🎯", "c-bl", "BLAST", "Find similar DNA or protein sequences in NCBI databases."],
     ["structure", "🧊", "c-st", "3D Structures", "Load any PDB protein and rotate it in 3D."],
+    ["gel", "🧫", "c-ge", "Gel Simulator", "Predict band positions for PCR products and digests next to a ladder."],
+    ["calc", "🧮", "c-ca", "Lab Calculators", "Molarity, dilution, primers, ligation, annealing, master mix and more."],
     ["search", "🔎", "c-se", "NCBI Search", "Nucleotide, Protein, Gene and PubMed in one search box."],
     ["wiki", "🦠", "c-wk", "Bacillus Wiki", "Live gene pages for Bacillus subtilis 168."],
     ["literature", "📚", "c-li", "Literature", "40M+ papers from Europe PMC with open-access full text."],

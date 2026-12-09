@@ -184,3 +184,12 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .danger{border-color:rgba(225,29,72,.35)!important;color:var(--rose)!important}
 .linkbtn{border:0;background:none;color:var(--brand);font-weight:600;font-size:14.5px;cursor:pointer;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .pwbox{margin-top:16px;padding:16px;border:1.5px solid var(--brand);border-radius:14px;background:var(--soft)}
+.callout{border-left:4px solid var(--saffron);background:rgba(245,158,11,.1);padding:10px 14px;border-radius:10px;font-size:14.5px;color:var(--ink2)}
+.chip input{accent-color:var(--brand);margin:0 4px 0 0;vertical-align:-1px}
+.c-ge{background:linear-gradient(135deg,#0f766e,#22d3ee)}.c-ca{background:linear-gradient(135deg,#c2410c,#fb923c)}
+.calc h3{display:flex;align-items:center;gap:8px}.calc .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.calc .ans{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600;min-height:46px}
+.calc .ans small{display:block;font-weight:500;color:var(--mute);margin-top:4px}
+.unit{display:flex;gap:6px}.unit .in{flex:1}.unit select{width:auto;flex:none}
+.gelgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+@media(max-width:980px){.gelgrid{grid-template-columns:1fr}.gelgrid>div:last-child{order:-1}}
