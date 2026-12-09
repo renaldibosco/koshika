@@ -14,7 +14,10 @@
   function head(n, src) { $("liOut").innerHTML = '<div class="row"><h3 style="margin:0">' + K.fmt(n, 0) + ' papers</h3><span style="flex:1"></span><span class="note">via ' + src + '</span></div><div id="liList"></div><div id="liMore"></div>'; }
   function more(has) {
     $("liMore").innerHTML = has ? '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn line" id="liMoreBtn">Load more</button></div>' : "";
-    if ($("liMoreBtn")) $("liMoreBtn").onclick = function () { $("liMoreBtn").disabled = true; mode === "pubmed" ? pubmed(true, run) : go(true); };
+    if ($("liMoreBtn")) $("liMoreBtn").onclick = function () {
+      var b = $("liMoreBtn"); b.disabled = true; b.innerHTML = '<span class="spin" style="width:16px;height:16px;border-width:2px"></span> Loading more papers…';
+      mode === "pubmed" ? pubmed(true, run) : go(true);
+    };
   }
   function wire() {
     $("liList").querySelectorAll("[data-abs]:not([data-w])").forEach(function (b) {
@@ -38,7 +41,7 @@
     }
     var mine = run;
     var url = API + "?query=" + encodeURIComponent(q) + "&format=json&resultType=core&pageSize=20&cursorMark=" + encodeURIComponent(cursor) + ($("liSort").value ? "&sort=" + encodeURIComponent($("liSort").value) : "");
-    K.json(url, { timeout: 60000 }).then(function (j) {
+    K.json(url, { timeout: more_ ? 20000 : 60000 }).then(function (j) {
       if (mine !== run || mode !== "epmc") return;
       clearTimeout(fb);
       total = j.hitCount || 0; var list = (j.resultList || {}).result || [];
@@ -47,7 +50,11 @@
       if (!more_) head(total, "Europe PMC");
       $("liList").insertAdjacentHTML("beforeend", list.map(card).join(""));
       shown += list.length; more(shown < total); wire();
-    }).catch(function (e) { if (mine !== run || mode !== "epmc") return; clearTimeout(fb); mode = "pubmed"; pubmed(false, mine); });
+    }).catch(function (e) {
+      if (mine !== run || mode !== "epmc") return; clearTimeout(fb);
+      if (more_ && $("liMoreBtn")) { $("liMoreBtn").disabled = false; $("liMoreBtn").textContent = "Try again: load more"; K.toast("Europe PMC is slow right now. Tap again, or search again to use PubMed."); return; }
+      mode = "pubmed"; pubmed(false, mine);
+    });
   }
   function pubmed(more_, my) {
     var s = $("liQ").value.trim(), sort = $("liSort").value;
@@ -66,7 +73,11 @@
         $("liList").insertAdjacentHTML("beforeend", ids.map(function (id) { return pmCard(res[id] || {}, id); }).join(""));
         pmStart += ids.length; shown = pmStart; more(pmStart < total); wire();
       });
-    }).catch(function (e) { if (my === run) K.error($("liOut"), "Could not reach Europe PMC or PubMed (" + e.message + "). Check your internet and try again."); });
+    }).catch(function (e) {
+      if (my !== run) return;
+      if (more_ && $("liMoreBtn")) { $("liMoreBtn").disabled = false; $("liMoreBtn").textContent = "Try again: load more"; return; }
+      K.error($("liOut"), "Could not reach Europe PMC or PubMed (" + e.message + "). Check your internet and try again.");
+    });
   }
   function pmCard(d, id) {
     var ids = {}; (d.articleids || []).forEach(function (a) { ids[a.idtype] = a.value; });

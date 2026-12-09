@@ -283,12 +283,12 @@ th{color:var(--mute);font-weight:600}
 </main>
 <div id="toast"></div>
 
-<script src="js/primer/engine.js?v=20261209a"></script>
+<script src="js/primer/engine.js?v=20261209b"></script>
 <script src="js/primer/p3.js"></script>
-<script src="js/primer/library.js?v=20261209a"></script>
-<script src="js/primer/ncbi.js?v=20261209a"></script>
-<script src="js/primer/entrez.js?v=20261209a"></script>
-<script src="js/primer/app.js?v=20261209a"></script>
+<script src="js/primer/library.js?v=20261209b"></script>
+<script src="js/primer/ncbi.js?v=20261209b"></script>
+<script src="js/primer/entrez.js?v=20261209b"></script>
+<script src="js/primer/app.js?v=20261209b"></script>
 <script>
 (function(){ // Koshika hand-off: parent page puts a sequence here
   function take(){ try{ var v=localStorage.getItem("koshika.primerSeq"); if(v){ localStorage.removeItem("koshika.primerSeq"); var t=document.getElementById("tpl"); t.value=JSON.parse(v); t.dispatchEvent(new Event("input",{bubbles:true})); var d=document.querySelector('[data-tab="design"]'); if(d) d.click(); } }catch(e){} }
