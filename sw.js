@@ -1,7 +1,7 @@
 // Koshika service worker: keeps the app's own files on the device so it opens fast on slow or patchy mobile data.
 // Pages: network first (fresh), falling back to the saved copy. Styles, scripts, icons: saved copy first, refreshed in the background.
 // Data from NCBI, Europe PMC, RCSB, SubtiWiki, Supabase and /api is never cached here.
-var CACHE = "koshika-v20261209e";
+var CACHE = "koshika-v20261209f";
 
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
@@ -17,7 +17,12 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET" || url.origin !== location.origin || url.pathname.indexOf("/api/") === 0) return;
 
   if (req.mode === "navigate") {
+    var key = url.pathname === "/primer.html" ? "/primer.html" : "/";
     e.respondWith(timeout(6000, fetch(req)).then(function (res) {
+      // A weak or meddling network can hand back something that is not the page (a cut-off file, a stylesheet, an operator page).
+      // Only trust a complete HTML page; otherwise show the last good copy kept on the device.
+      var ct = res.headers.get("content-type") || "";
+      if (!res.ok || ct.indexOf("text/html") < 0) return caches.match(key).then(function (r) { return r || res; });
       var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(url.pathname === "/primer.html" ? "/primer.html" : "/", copy); });
       return res;
     }).catch(function () { return caches.match(url.pathname === "/primer.html" ? "/primer.html" : "/").then(function (r) { return r || fetch(req); }); }));
