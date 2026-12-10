@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "Koshika: a free browser-based dry laboratory for biology teaching and small labs"
+message: >-
+  If you use Koshika in teaching, in a report or in a paper, please cite it
+  along with the original data sources and the published methods listed under
+  References on the About page. A result's version number and build date are
+  shown there, so a figure can be traced to the build that produced it.
+type: software
+authors:
+  - given-names: Paul
+    family-names: Renaldi
+    affiliation: >-
+      Department of Biotechnology, Arignar Anna College (Arts & Science),
+      Krishnagiri, Tamil Nadu, India
+repository-code: "https://github.com/renaldibosco/koshika"
+url: "https://koshika-dun.vercel.app"
+abstract: >-
+  Koshika is a free dry laboratory that runs entirely in a web browser, built
+  for biotechnology students, teachers and small laboratories that do not have
+  licensed software or a dedicated computer room. It provides nineteen benches
+  covering sequence analysis, PCR primer design, BLAST, 16S identification,
+  agarose gel prediction, plasmid mapping and cloning checks, statistics,
+  multiple alignment and phylogeny, protein properties, qPCR and growth assays,
+  buffer and media preparation, laboratory calculations, CRISPR guide design,
+  Sanger chromatogram reading, 3D structure viewing, gene and pathway lookup,
+  and literature search. Most calculations run on the user's own device, so the
+  site works on a phone and without a network connection once saved; the
+  remainder query public databases directly. Each bench names the published
+  method it follows and states the limits of that method, and the site ships
+  with eleven ready-made practical exercises for class use.
+keywords:
+  - bioinformatics
+  - education
+  - dry laboratory
+  - sequence analysis
+  - primer design
+  - 16S rRNA identification
+  - India
+license: MIT
+version: "1.0"
+date-released: "2026-12-10"
