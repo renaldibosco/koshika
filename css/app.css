@@ -296,3 +296,141 @@ ul.chk li.no{color:var(--ink)}
 .drop span{font-size:13px;color:var(--mute)}
 .drop:hover,.drop.over{border-color:var(--brand);background:var(--soft)}
 #sgqCut,#sgqSpan,#sgqPos{width:100%;padding:6px 0}
+
+/* ============================================================
+   INSTRUMENT LAYER
+   The benches are read like equipment, not like a dashboard, so:
+   depth comes from hairlines and tight shadows rather than blur,
+   every number is tabular, every readout sits behind a bezel, and
+   each bench carries its own colour through the page it owns.
+   ============================================================ */
+:root{
+  --hair:rgba(15,23,42,.08);
+  --lift:0 1px 1px rgba(15,23,42,.04),0 2px 4px rgba(15,23,42,.04),0 8px 16px -8px rgba(15,23,42,.12);
+  --lift2:0 1px 1px rgba(15,23,42,.05),0 4px 10px rgba(15,23,42,.06),0 18px 32px -14px rgba(15,23,42,.18);
+  --inset:inset 0 1px 0 rgba(255,255,255,.7);
+  --bench:var(--brand);
+}
+:root[data-theme=dark]{
+  --hair:rgba(255,255,255,.07);
+  --lift:0 1px 1px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.3);
+  --lift2:0 2px 6px rgba(0,0,0,.45),0 20px 36px -16px rgba(0,0,0,.6);
+  --inset:inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* every bench owns a colour, and the page it is on picks it up */
+body[data-bench=workbench]{--bench:#0f9b8e}
+body[data-bench=primer]{--bench:#7c3aed}
+body[data-bench=blast]{--bench:#e11d48}
+body[data-bench=structure]{--bench:#db2777}
+body[data-bench=gel]{--bench:#0f766e}
+body[data-bench=calc]{--bench:#c2410c}
+body[data-bench=plasmid]{--bench:#4338ca}
+body[data-bench=stats]{--bench:#0369a1}
+body[data-bench=align]{--bench:#15803d}
+body[data-bench=protein]{--bench:#9333ea}
+body[data-bench=assay]{--bench:#0e7490}
+body[data-bench=buffer]{--bench:#b45309}
+body[data-bench=gene]{--bench:#1d4ed8}
+body[data-bench=sanger]{--bench:#be123c}
+body[data-bench=search]{--bench:#2563eb}
+body[data-bench=wiki]{--bench:#16a34a}
+body[data-bench=literature]{--bench:#9333ea}
+
+::selection{background:color-mix(in srgb,var(--bench) 22%,transparent)}
+:focus-visible{outline:2px solid var(--bench);outline-offset:2px;border-radius:8px}
+
+/* surfaces: a hairline carries the edge, the shadow only lifts it */
+.card{border:1px solid var(--hair);box-shadow:var(--lift)}
+.card:where(:hover){box-shadow:var(--lift)}
+.mod{border:1px solid var(--hair);box-shadow:var(--lift)}
+.mod:hover{box-shadow:var(--lift2);border-color:color-mix(in srgb,var(--brand) 26%,var(--hair))}
+
+/* the page head carries the bench's colour */
+.head .ic{box-shadow:0 6px 18px -6px color-mix(in srgb,var(--bench) 65%,transparent),var(--inset)}
+.head h1{letter-spacing:-.025em}
+
+/* numbers read as measurements */
+.kpi b,table.t td,table.t th,.stat b,.mono,input.in[inputmode=decimal]{font-variant-numeric:tabular-nums}
+.kpi{border:1px solid var(--hair);background:var(--card);box-shadow:var(--lift)}
+.kpi b{letter-spacing:-.02em}
+.kpi span{letter-spacing:.01em}
+
+/* a readout sits behind a bezel, the way an instrument screen does */
+.card :where(div):has(> canvas){
+  background:linear-gradient(180deg,#0e1427,#0b1020);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(0,0,0,.4),0 10px 24px -14px rgba(0,0,0,.6);
+  border-radius:14px;padding:10px
+}
+/* charts drawn on white keep a paper bezel instead */
+.card :where(div):has(> #sgCanvas),.card :where(div):has(> #asStdCv),.card :where(div):has(> #asGrCv),
+.card :where(div):has(> #ptHydro),.card :where(div):has(> #ptCharge),.card :where(div):has(> #alTreeCv),
+.card :where(div):has(> #sgqCv){
+  background:#fff;border:1px solid var(--hair);
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.03),0 6px 18px -12px rgba(15,23,42,.35)
+}
+
+/* controls */
+.in{border-color:var(--hair);box-shadow:var(--inset)}
+.in:focus{border-color:var(--bench);box-shadow:0 0 0 3px color-mix(in srgb,var(--bench) 16%,transparent)}
+.btn{box-shadow:var(--lift),var(--inset);border:1px solid transparent}
+.btn:active{box-shadow:var(--lift)}
+.btn.line{border-color:var(--hair);box-shadow:none}
+.btn.line:hover{border-color:color-mix(in srgb,var(--bench) 40%,var(--hair));color:var(--bench)}
+.chip{box-shadow:var(--inset)}
+.chip:hover{border-color:color-mix(in srgb,var(--bench) 35%,var(--line))}
+
+/* the rail: quieter, so the work is the loud part */
+.rail{box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+.nav a.on{box-shadow:0 2px 6px rgba(0,0,0,.25),0 10px 24px -12px rgba(0,0,0,.5)}
+.nav a .dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+
+/* tables read as data sheets */
+table.t th{letter-spacing:.04em;text-transform:uppercase;font-size:11.5px;color:var(--mute)}
+table.t tr:hover td{background:color-mix(in srgb,var(--bench) 4%,transparent)}
+
+/* ---------- finishes: three ways for the same site to feel ---------- */
+/* Paper: for printing, projecting and reading in bright light. Flat, high contrast. */
+:root[data-finish=paper]{
+  --bg:#ffffff;--card:#ffffff;--soft:#f1f3f9;--line:#d9dee9;--hair:rgba(15,23,42,.14);
+  --lift:none;--lift2:none;--inset:none;--r:12px;--ink:#0b1020;--ink2:#273142;--mute:#5a6678
+}
+:root[data-finish=paper] .card,:root[data-finish=paper] .mod,:root[data-finish=paper] .kpi{box-shadow:none;border:1px solid var(--hair)}
+:root[data-finish=paper] .hero{background:#0f172a}
+:root[data-finish=paper] .btn{box-shadow:none}
+
+/* Console: the instrument look, dark and precise, for a dim lab bench. */
+:root[data-finish=console]{
+  --bg:#070b16;--card:#0d1426;--soft:#141d36;--line:#1e2a46;--line2:#162039;--hair:rgba(125,211,252,.12);
+  --ink:#e2eaf7;--ink2:#b7c4dd;--mute:#7f8fae;
+  --lift:0 1px 0 rgba(125,211,252,.06),0 10px 24px -16px rgba(0,0,0,.9);
+  --lift2:0 1px 0 rgba(125,211,252,.1),0 18px 36px -18px rgba(0,0,0,1);
+  --inset:inset 0 1px 0 rgba(125,211,252,.08);--r:12px
+}
+:root[data-finish=console] body,:root[data-finish=console] .main{background:
+  radial-gradient(1200px 600px at 80% -10%,rgba(56,189,248,.06),transparent 60%),var(--bg)}
+:root[data-finish=console] .card{backdrop-filter:saturate(1.1)}
+:root[data-finish=console] .head h1,:root[data-finish=console] h2,:root[data-finish=console] h3{letter-spacing:-.015em}
+:root[data-finish=console] table.t th{color:#7dd3fc;letter-spacing:.08em}
+:root[data-finish=console] .kpi b{text-shadow:0 0 18px color-mix(in srgb,var(--bench) 45%,transparent)}
+:root[data-finish=console] .mono{color:#cfe3ff}
+
+/* ---------- density ---------- */
+:root[data-density=tight] .card{padding:14px}
+:root[data-density=tight] .kpi{padding:9px 11px}
+:root[data-density=tight] .nav a{padding:8px 11px;font-size:15px}
+:root[data-density=tight] .head{margin-bottom:14px}
+:root[data-density=tight] table.t td,:root[data-density=tight] table.t th{padding:6px 8px}
+:root[data-density=tight] .main{padding-top:16px}
+
+/* ---------- the live preview in the Appearance panel ---------- */
+.ap .preview{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0;height:92px;border-radius:12px;overflow:hidden;border:1px solid var(--hair);box-shadow:var(--lift);margin-bottom:6px}
+.ap .pv-rail{background:linear-gradient(180deg,var(--r1),var(--r3))}
+.ap .pv-body{background:var(--bg);padding:10px}
+.ap .pv-h{display:block;height:9px;width:54%;border-radius:4px;background:var(--ink);opacity:.85}
+.ap .pv-l{display:block;height:6px;width:82%;border-radius:4px;background:var(--mute);opacity:.5;margin-top:7px}
+.ap .pv-l.short{width:58%}
+.ap .pv-kpi{display:flex;gap:6px;margin-top:10px}
+.ap .pv-kpi i{flex:1;height:26px;border-radius:7px;background:var(--card);border:1px solid var(--hair);box-shadow:var(--lift)}
+.ap .pv-kpi i:first-child{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent}

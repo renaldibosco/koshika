@@ -145,6 +145,7 @@
     document.title = (v === "home" ? "Koshika · India's Dry Laboratory" : NAMES[v] + " · Koshika");
     var md = document.querySelector('meta[name="description"]');
     if (md && DESC[v]) md.setAttribute("content", DESC[v]);
+    document.body.setAttribute("data-bench", v);   // the page takes on that bench's colour
     if (K.fillIcons) K.fillIcons();
     if (K.lang && v === "home") try { K.lang.apply(K.lang.get()); } catch (e) {}
     K.$("rail").classList.remove("open"); var sc = document.querySelector(".scrim"); if (sc) sc.remove();
@@ -178,7 +179,7 @@
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
     window.addEventListener("hashchange", route); route();
     // ---------- appearance: mode, accent, text size ----------
-    var AP = K.store.get("appearance", { mode: K.store.get("theme", "system"), accent: "indigo", size: "m" });
+    var AP = K.store.get("appearance", { mode: K.store.get("theme", "system"), accent: "indigo", size: "m", density: "roomy", finish: "lab" });
     var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
     var ACC = [["indigo", "#4338ca", "Indigo"], ["teal", "#0f766e", "Teal"], ["saffron", "#c2410c", "Saffron"], ["emerald", "#15803d", "Emerald"], ["rose", "#be123c", "Rose"], ["ocean", "#1d4ed8", "Ocean"], ["graphite", "#334155", "Graphite"]];
     function apply() {
@@ -186,6 +187,8 @@
       r.setAttribute("data-theme", dark ? "dark" : "light");
       if (AP.accent && AP.accent !== "indigo") r.setAttribute("data-accent", AP.accent); else r.removeAttribute("data-accent");
       if (AP.size && AP.size !== "m") r.setAttribute("data-size", AP.size); else r.removeAttribute("data-size");
+      if (AP.density === "tight") r.setAttribute("data-density", "tight"); else r.removeAttribute("data-density");
+      if (AP.finish && AP.finish !== "lab") r.setAttribute("data-finish", AP.finish); else r.removeAttribute("data-finish");
       var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = getComputedStyle(r).getPropertyValue("--r1").trim() || "#1e1b4b";
       K.store.set("appearance", AP);
       try { window.dispatchEvent(new Event("koshika:appearance")); } catch (e) {}
@@ -196,7 +199,10 @@
       var seg = function (key, opts) { return '<div class="seg" data-k="' + key + '">' + opts.map(function (o) { return '<button data-v="' + o[0] + '"' + (AP[key] === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>"; };
       var el = document.createElement("div"); el.className = "ap"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Appearance");
       el.innerHTML = '<div class="panel"><h3>Appearance<button class="x" aria-label="Close">✕</button></h3>' +
+        '<div class="preview" id="apPrev"><div class="pv-rail"></div><div class="pv-body"><span class="pv-h"></span><span class="pv-l"></span><span class="pv-l short"></span><div class="pv-kpi"><i></i><i></i><i></i></div></div></div>' +
         '<div class="lab">Mode</div>' + seg("mode", [["light", "Light"], ["dark", "Dark"], ["system", "Auto"]]) +
+        '<div class="lab">Finish</div>' + seg("finish", [["lab", "Lab"], ["paper", "Paper"], ["console", "Console"]]) +
+        '<div class="lab">Density</div>' + seg("density", [["roomy", "Roomy"], ["tight", "Tight"]]) +
         '<div class="lab">Accent colour</div><div class="sw">' + ACC.map(function (a) { return '<button data-a="' + a[0] + '" title="' + a[2] + '" aria-label="' + a[2] + '" style="background:' + a[1] + '"' + (AP.accent === a[0] ? ' class="on"' : "") + "></button>"; }).join("") + "</div>" +
         '<div class="lab">Text size</div>' + seg("size", [["s", "A−"], ["m", "A"], ["l", "A+"], ["xl", "A++"]]) +
         (K.lang ? '<div class="lab">Language</div><div class="seg" data-k="lang">' + K.lang.list.map(function (L) {
