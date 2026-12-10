@@ -11,6 +11,8 @@
     ["plasmid", "🧷", "c-pl", "Plasmid Studio", "Circular plasmid maps, unique cut sites and a cloning plan that is checked for you."],
     ["stats", "📊", "c-sg", "Stats & Graphs", "Mean, SD, SEM, t-test and ANOVA from your readings, with a chart to download."],
     ["align", "🌳", "c-al", "Alignment & Tree", "Line sequences up, find what they share, and draw the tree their differences imply."],
+    ["protein", "🧶", "c-pt", "Protein Properties", "Weight, pI, charge, extinction coefficient and hydropathy for any protein."],
+    ["assay", "📈", "c-as", "Assay Analysis", "qPCR fold change, amplification efficiency, and growth rate from OD readings."],
     ["search", "🔎", "c-se", "NCBI Search", "Nucleotide, Protein, Gene and PubMed in one search box."],
     ["wiki", "🦠", "c-wk", "Bacillus Wiki", "Live gene pages for Bacillus subtilis 168."],
     ["literature", "📚", "c-li", "Literature", "40M+ papers from Europe PMC with open-access full text."],

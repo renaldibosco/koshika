@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210b">
+<link rel="stylesheet" href="css/app.css?v=20261210c">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -43,6 +43,8 @@
       <a href="#/plasmid"><span class="dot">🧷</span>Plasmid Studio</a>
       <a href="#/stats"><span class="dot">📊</span>Stats &amp; Graphs</a>
       <a href="#/align"><span class="dot">🧬</span>Alignment &amp; Tree</a>
+      <a href="#/protein"><span class="dot">🧶</span>Protein Properties</a>
+      <a href="#/assay"><span class="dot">📈</span>Assay Analysis</a>
       <div class="sec">Knowledge</div>
       <a href="#/search"><span class="dot">🔎</span>NCBI Search</a>
       <a href="#/wiki"><span class="dot">🦠</span>Bacillus Wiki</a>
@@ -70,7 +72,7 @@
         <div class="row"><a class="btn" href="#/workbench">🧪 Open the Workbench</a><a class="btn ghost" href="#/primer">🧬 Design primers</a></div>
       </div>
       <div class="grid g4" style="margin-top:22px">
-        <div class="stat"><b>12</b><span>lab benches in one place</span></div>
+        <div class="stat"><b>14</b><span>lab benches in one place</span></div>
         <div class="stat"><b>₹0</b><span>free for every student</span></div>
         <div class="stat"><b>NCBI · EBI · PDB</b><span>live public data</span></div>
         <div class="stat"><b>📱 + 💻</b><span>phone and PC</span></div>
@@ -328,6 +330,103 @@
         </div>
       </div>
     </section>
+    <section data-view="protein" class="hidden">
+      <div class="head"><div class="ic c-pt">🧶</div><div><h1>Protein Properties</h1><p>The numbers you need before you order, express or purify a protein: weight, charge, how to measure its concentration, and where it is water-hating.</p></div></div>
+      <div class="grid gelgrid">
+        <div>
+          <div class="card">
+            <h3>Your protein</h3>
+            <label class="l" for="ptIn" style="margin-top:10px">Protein sequence or FASTA</label>
+            <textarea class="in mono" id="ptIn" rows="7" placeholder="Paste a protein sequence. A DNA sequence is translated first."></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn" id="ptGo">Analyse</button><button class="btn line" id="ptEx">Example: GFP</button><button class="btn line" id="ptClear">Clear</button></div>
+            <div class="row" style="margin-top:10px"><button class="btn sm alt" id="ptSave">💾 Save</button><button class="btn sm line" id="ptToWb">Open in Workbench</button></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>What these numbers mean</h3>
+            <div id="ptSays" style="margin-top:8px"></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Charge against pH</h3>
+            <div style="background:#fff;border-radius:12px;margin-top:10px;display:flex;justify-content:center"><canvas id="ptCharge" role="img" aria-label="Net charge against pH"></canvas></div>
+            <p class="note" style="margin-top:8px">Where the line crosses zero is the isoelectric point. A protein is least soluble there, which is why buffers are usually chosen a unit or two away from it.</p>
+          </div>
+        </div>
+        <div>
+          <div class="card"><h3>At a glance</h3><div id="ptStat" style="margin-top:10px"></div></div>
+          <div class="card" style="margin-top:16px">
+            <h3>Hydropathy along the chain</h3>
+            <div class="row" style="margin-top:8px;align-items:center;gap:10px"><label class="l" for="ptWin" style="margin:0">Window</label><input type="range" id="ptWin" min="5" max="31" step="2" value="19" style="flex:1"><span class="mono" id="ptWinV">19</span></div>
+            <div style="background:#fff;border-radius:12px;margin-top:10px;display:flex;justify-content:center"><canvas id="ptHydro" role="img" aria-label="Kyte-Doolittle hydropathy plot"></canvas></div>
+            <p class="note" id="ptHydroNote" style="margin-top:8px"></p>
+          </div>
+          <div class="card" style="margin-top:16px"><h3>Amino acid composition</h3><div id="ptComp" style="margin-top:10px"></div></div>
+        </div>
+      </div>
+    </section>
+    <section data-view="assay" class="hidden">
+      <div class="head"><div class="ic c-as">📈</div><div><h1>Assay Analysis</h1><p>Turn raw instrument readings into a result: relative expression from qPCR, amplification efficiency, and growth rate from OD readings.</p></div></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="chips"><button class="chip on" id="asT1">🧪 qPCR: ΔΔCt</button><button class="chip" id="asT2">📉 Standard curve</button><button class="chip" id="asT3">🦠 Growth curve</button></div>
+      </div>
+      <div id="asP1">
+        <div class="grid gelgrid">
+          <div>
+            <div class="card">
+              <h3>Ct values</h3>
+              <p class="note" style="margin-top:6px">One line per well: <span class="mono">sample name, target Ct, reference Ct</span>. Repeat the name for each replicate.</p>
+              <textarea class="in mono" id="asCtIn" rows="9" placeholder="Control, 24.10, 18.30&#10;Control, 24.25, 18.22&#10;Treated, 21.40, 18.35"></textarea>
+              <div class="row" style="margin-top:10px"><button class="btn" id="asCtRun">Calculate</button><button class="btn line" id="asCtEx">Example</button></div>
+              <label class="l" for="asCal" style="margin-top:12px">Compare everything against</label>
+              <select class="in" id="asCal"></select>
+            </div>
+          </div>
+          <div>
+            <div class="card"><h3>Relative expression</h3><div id="asCtOut" style="margin-top:10px"></div>
+              <div class="row" style="margin-top:12px"><button class="btn sm alt" id="asCtToStats">📊 Test these in Stats &amp; Graphs</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="asP2" class="hidden">
+        <div class="grid gelgrid">
+          <div>
+            <div class="card">
+              <h3>Dilution series</h3>
+              <p class="note" style="margin-top:6px">One line per point: <span class="mono">starting quantity, Ct</span>. Quantity can be copies, nanograms or a dilution factor.</p>
+              <textarea class="in mono" id="asStdIn" rows="8" placeholder="1000000, 15.20&#10;100000, 18.55&#10;10000, 21.88"></textarea>
+              <div class="row" style="margin-top:10px"><button class="btn" id="asStdRun">Calculate</button><button class="btn line" id="asStdEx">Example</button></div>
+            </div>
+          </div>
+          <div>
+            <div class="card"><h3>Efficiency</h3><div id="asStdOut" style="margin-top:10px"></div>
+              <div style="background:#fff;border-radius:12px;margin-top:12px;display:flex;justify-content:center"><canvas id="asStdCv" role="img" aria-label="Standard curve"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="asP3" class="hidden">
+        <div class="grid gelgrid">
+          <div>
+            <div class="card">
+              <h3>OD readings</h3>
+              <p class="note" style="margin-top:6px">One line per reading: <span class="mono">time, OD</span>.</p>
+              <textarea class="in mono" id="asGrIn" rows="9" placeholder="0, 0.052&#10;1, 0.071&#10;2, 0.142"></textarea>
+              <div class="row" style="margin-top:10px"><button class="btn" id="asGrRun">Calculate</button><button class="btn line" id="asGrEx">Example</button></div>
+              <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+                <div><label class="l" for="asUnit">Time is in</label><select class="in" id="asUnit"><option value="h" selected>hours</option><option value="min">minutes</option></select></div>
+                <div><label class="l" for="asBlank">Blank (media only)</label><input class="in" id="asBlank" value="0" inputmode="decimal"></div>
+              </div>
+              <label class="chip" style="margin-top:12px;display:inline-block"><input type="checkbox" id="asLog"> Log scale, so exponential growth is a straight line</label>
+            </div>
+          </div>
+          <div>
+            <div class="card"><h3>Growth</h3><div id="asGrOut" style="margin-top:10px"></div>
+              <div style="background:#fff;border-radius:12px;margin-top:12px;display:flex;justify-content:center"><canvas id="asGrCv" role="img" aria-label="Growth curve"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section data-view="calc" class="hidden">
       <div class="head"><div class="ic c-ca">🧮</div><div><h1>Lab Calculators</h1><p>Everyday wet-lab maths with units: answers update as you type.</p></div></div>
       <div class="card" style="margin-bottom:16px"><input class="in" id="calcFind" placeholder="🔎 Find a calculator: dilution, primer, ligation, rpm…"></div>
@@ -344,6 +443,8 @@
           <details class="faq"><summary>How accurate is the plasmid map and the cloning check?</summary><p>The map is drawn from your own sequence: positions, GC content and open reading frames are counted directly, and the restriction sites come from the 20 common enzymes listed in the Workbench. The cloning check tells you whether each enzyme cuts the vector exactly once and whether it would also cut inside your insert, and works out the sizes you should see on a gel. It does not know about methylation (Dam/Dcm), star activity, or which buffer suits a double digest, so confirm those with your enzyme supplier's chart before you digest.</p></details>
           <details class="faq"><summary>Which statistical test does Stats &amp; Graphs use?</summary><p>Two groups give Welch's unpaired t-test, which does not assume both groups have the same spread; tick <b>paired</b> for before-and-after readings on the same samples. Three or more groups give a one-way ANOVA with pairwise comparisons, and the Bonferroni column is the p value to quote, because comparing many pairs at once raises the chance of a false positive. The p values are computed from the t and F distributions in your browser, not read from a printed table. For small or skewed data sets, ask your guide whether a non-parametric test suits better.</p></details>
           <details class="faq"><summary>How does Alignment &amp; Tree work, and can I trust the tree?</summary><p>It follows the same four steps as ClustalW and MUSCLE. First a fast k-mer comparison of every pair decides the order of work. Then neighbour joining (Saitou &amp; Nei 1987) builds a guide tree. Then the sequences are aligned progressively along that tree, profile against profile, with affine gap penalties (Gotoh 1982) and BLOSUM62 for protein. Finally the real distances are measured from the finished alignment and corrected for changes that happened twice at the same position (Jukes &amp; Cantor 1969 for DNA, Kimura's correction for protein), and the tree you see is built from those. The Example button makes five sequences in your browser from one ancestor down a known tree, so you can see for yourself that the method recovers it. For a published phylogeny you would still want bootstrap support values and a maximum-likelihood program such as RAxML or IQ-TREE; this bench is for seeing the relationships quickly and for teaching.</p></details>
+          <details class="faq"><summary>Why is the pI here slightly different from ExPASy?</summary><p>Because a pI depends on the table of pKa values used for the charged side chains, and different programs use different published tables. Koshika uses the standard set and names it on screen. A gap of a few tenths of a pH unit between tools is normal; what matters is that you quote which tool and table you used. The molecular weight and the extinction coefficient do not vary this way, and should match other programs exactly.</p></details>
+          <details class="faq"><summary>Which qPCR method does Assay Analysis use?</summary><p>The 2<sup>−ΔΔCt</sup> method of Livak and Schmittgen (2001). It assumes your target and your reference gene amplify at the same, near-perfect efficiency, which is why the Standard curve tab is there: run a dilution series for each primer pair and check both land between 90% and 110%. If they differ a lot, the fold change from this method will be wrong and you should use the Pfaffl method, which corrects for efficiency.</p></details>
           <details class="faq"><summary>Do I need an account?</summary><p>No. Every bench works without signing in. An account only keeps your saved sequences, primers and results across phone and PC.</p></details>
           <details class="faq"><summary>Can I use Koshika results in my project or thesis?</summary><p>Yes. Cite the original methods and databases listed under <a href="#/about">References</a>, and the accession numbers of the sequences you used.</p></details>
           <details class="faq"><summary>Literature shows "via PubMed". Why?</summary><p>Koshika searches Europe PMC first. If it is slow or unreachable on your network, PubMed at NCBI answers instead, so you always get papers.</p></details>
@@ -367,23 +468,25 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/config.js?v=20261210b"></script>
-<script src="js/seq.js?v=20261210b"></script>
-<script src="js/core.js?v=20261210b"></script>
-<script src="js/home.js?v=20261210b"></script>
-<script src="js/workbench.js?v=20261210b"></script>
-<script src="js/search.js?v=20261210b"></script>
-<script src="js/blast.js?v=20261210b"></script>
-<script src="js/literature.js?v=20261210b"></script>
-<script src="js/wiki.js?v=20261210b"></script>
-<script src="js/gel.js?v=20261210b"></script>
-<script src="js/calc.js?v=20261210b"></script>
-<script src="js/plasmid.js?v=20261210b"></script>
-<script src="js/stats.js?v=20261210b"></script>
-<script src="js/align.js?v=20261210b"></script>
-<script src="js/structure.js?v=20261210b"></script>
-<script src="js/primerview.js?v=20261210b"></script>
-<script src="js/account.js?v=20261210b"></script>
+<script src="js/config.js?v=20261210c"></script>
+<script src="js/seq.js?v=20261210c"></script>
+<script src="js/core.js?v=20261210c"></script>
+<script src="js/home.js?v=20261210c"></script>
+<script src="js/workbench.js?v=20261210c"></script>
+<script src="js/search.js?v=20261210c"></script>
+<script src="js/blast.js?v=20261210c"></script>
+<script src="js/literature.js?v=20261210c"></script>
+<script src="js/wiki.js?v=20261210c"></script>
+<script src="js/gel.js?v=20261210c"></script>
+<script src="js/calc.js?v=20261210c"></script>
+<script src="js/plasmid.js?v=20261210c"></script>
+<script src="js/stats.js?v=20261210c"></script>
+<script src="js/align.js?v=20261210c"></script>
+<script src="js/protein.js?v=20261210c"></script>
+<script src="js/assay.js?v=20261210c"></script>
+<script src="js/structure.js?v=20261210c"></script>
+<script src="js/primerview.js?v=20261210c"></script>
+<script src="js/account.js?v=20261210c"></script>
 <script>Koshika.start();</script>
 </body>
 </html>

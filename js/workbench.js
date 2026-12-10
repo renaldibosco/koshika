@@ -69,6 +69,7 @@
     };
     draw(); new ResizeObserver(draw).observe(sv);
   }
+  K.GFP = GFP;   // shared so other benches use exactly the same example sequence
   K.views.workbench = {
     init: function () {
       $("wbIn").addEventListener("input", info);
