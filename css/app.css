@@ -337,6 +337,7 @@ body[data-bench=sanger]{--bench:#be123c}
 body[data-bench=search]{--bench:#2563eb}
 body[data-bench=wiki]{--bench:#16a34a}
 body[data-bench=literature]{--bench:#9333ea}
+body[data-bench=teach]{--bench:#9a3412}
 
 ::selection{background:color-mix(in srgb,var(--bench) 22%,transparent)}
 :focus-visible{outline:2px solid var(--bench);outline-offset:2px;border-radius:8px}
