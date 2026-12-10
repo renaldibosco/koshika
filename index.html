@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210q">
+<link rel="stylesheet" href="css/app.css?v=20261210r">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,8 @@
       <a href="#/crispr"><span class="dot" data-ic="crispr"></span>CRISPR Designer</a>
       <a href="#/wiki"><span class="dot" data-ic="wiki"></span>Bacillus Wiki</a>
       <a href="#/literature"><span class="dot" data-ic="literature"></span>Literature</a>
+      <div class="sec">Teaching</div>
+      <a href="#/teach"><span class="dot" data-ic="teach"></span>Practicals</a>
       <div class="sec">You</div>
       <a href="#/account"><span class="dot" data-ic="account"></span>Account &amp; Saved</a>
       <a href="#/help"><span class="dot" data-ic="help"></span>Help &amp; FAQ</a>
@@ -127,8 +129,14 @@
       <div class="sechead" style="margin-top:38px"><h2>Who it is for</h2></div>
       <div class="grid g3">
         <div class="card"><h3>Students</h3><p>Do the computer half of your practical without a licence or a lab computer. Every bench explains what the number means, not just what it is.</p><p class="note" style="margin-top:8px">Start with the Sequence Workbench, then send the sequence to Primer Studio.</p></div>
-        <div class="card"><h3>Teachers</h3><p>Demonstrate a gel, a digest or a phylogenetic tree on a projector in seconds, and let a class repeat it on their own phones afterwards.</p><p class="note" style="margin-top:8px">The Gel Simulator and Alignment &amp; Tree are built for showing, not just doing.</p></div>
+        <div class="card"><h3>Teachers</h3><p>Demonstrate a gel, a digest or a phylogenetic tree on a projector in seconds, and let a class repeat it on their own phones afterwards.</p><p class="note" style="margin-top:8px">Ten ready-made <a href="#/teach">practicals</a>, with the answer each class should reach, free to print and adapt.</p></div>
         <div class="card"><h3>Working labs</h3><p>Check a cloning plan before you spend on enzymes, confirm a qPCR run's efficiency, or work out a buffer at the bench on a phone.</p><p class="note" style="margin-top:8px">Plasmid Studio, Assay Analysis and Buffers &amp; Media.</p></div>
+      </div>
+
+      <div class="card cta" style="margin-top:28px">
+        <div class="sechead" style="margin:0 0 6px"><h2 style="margin:0">Ten practicals, ready to run</h2></div>
+        <p style="margin:0 0 14px;max-width:60ch">Exercises built on these benches, each with the steps, the result the class should reach, and a question to argue about. No installation, no accounts, and they work on the phones the students already have.</p>
+        <div class="row"><a class="btn" href="#/teach">Open the practicals</a></div>
       </div>
 
       <div class="trust" style="margin-top:38px">
@@ -150,6 +158,25 @@
         <h2>Open it on the phone in your hand</h2>
         <p>No account, no install. Add it to your home screen and it opens like an app, even on a weak signal.</p>
         <div class="row"><a class="btn" href="#/workbench">Start with a sequence</a><a class="btn ghost" href="#/help">How to use it</a></div>
+      </div>
+    </section>
+
+    <!-- PRACTICALS -->
+    <section data-view="teach" class="hidden">
+      <div class="head"><div class="ic c-tc" data-ic="teach"></div><div><h1>Practicals</h1><p>Ten dry-lab exercises built on these benches, each with the answer a class should arrive at. Free to use, adapt or print for any course.</p></div></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="row" style="align-items:flex-start">
+          <div class="grow">
+            <h3 style="margin-top:0">For whoever is running the class</h3>
+            <p class="note" style="margin:6px 0 0">Nothing has to be installed and no account is needed. Every exercise works on a phone, so a class without a computer lab can still run it. Each expected result below was produced by running the exercise on this site, not estimated — if a figure on screen disagrees with one printed here, trust the screen and tell us.</p>
+          </div>
+          <button class="btn line" id="tcPrint"><span class="bi" data-ic="file"></span>Print</button>
+        </div>
+      </div>
+      <div id="tcList"></div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">Using these</h3>
+        <p class="note" style="margin:6px 0 0">These are released under the same licence as the rest of Koshika, so a department may copy them into its own manual, change the numbers, or translate them. If you do adapt them, please re-run the exercise and check the expected results still hold.</p>
       </div>
     </section>
 
@@ -701,13 +728,13 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/icons.js?v=20261210q"></script>
-<script src="js/lang.js?v=20261210q"></script>
-<script src="js/config.js?v=20261210q"></script>
-<script src="js/seq.js?v=20261210q"></script>
-<script src="js/core.js?v=20261210q"></script>
-<script src="js/home.js?v=20261210q"></script>
-<script src="js/account.js?v=20261210q"></script>
+<script src="js/icons.js?v=20261210r"></script>
+<script src="js/lang.js?v=20261210r"></script>
+<script src="js/config.js?v=20261210r"></script>
+<script src="js/seq.js?v=20261210r"></script>
+<script src="js/core.js?v=20261210r"></script>
+<script src="js/home.js?v=20261210r"></script>
+<script src="js/account.js?v=20261210r"></script>
 <script>Koshika.start();</script>
 <div id="liveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 </body>

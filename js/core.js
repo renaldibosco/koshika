@@ -83,7 +83,7 @@
   };
 
   // ---------- router ----------
-  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", buffer: "Buffers & Media", gene: "Gene Explorer", sanger: "Sanger Viewer", crispr: "CRISPR Designer", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
+  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", buffer: "Buffers & Media", gene: "Gene Explorer", sanger: "Sanger Viewer", crispr: "CRISPR Designer", teach: "Practicals", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
   // one line per bench, used as the page description so a search result or a shared link
   // says what that page does rather than repeating the site's tagline
   var DESC = {
@@ -106,6 +106,7 @@
     search: "Search NCBI nucleotide, protein, gene and PubMed from one box.",
     wiki: "Live gene pages for Bacillus subtilis 168, with sequence, protein and function from SubtiWiki.",
     literature: "Search 40 million papers through Europe PMC, with open-access full text where it exists.",
+    teach: "Ten ready-made dry-lab practicals for a biotechnology class, each with the steps, the expected answer and a question to discuss. Free to print and adapt.",
     account: "Your saved sequences, primers and results, available on any device.",
     about: "Who built Koshika, the methods it follows, and how to cite it.",
     help: "How to use each bench, and answers to common questions.",
@@ -120,7 +121,7 @@
     workbench: "workbench", primer: "primerview", search: "search", blast: "blast",
     literature: "literature", wiki: "wiki", structure: "structure", gel: "gel",
     calc: "calc", plasmid: "plasmid", stats: "stats", align: "align",
-    protein: "protein", assay: "assay", buffer: "buffer", gene: "gene", sanger: "sanger", crispr: "crispr"
+    protein: "protein", assay: "assay", buffer: "buffer", gene: "gene", sanger: "sanger", crispr: "crispr", teach: "teach"
   };
   var pending = {};
   function ensure(v) {
