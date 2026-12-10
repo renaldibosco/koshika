@@ -80,7 +80,31 @@
   };
 
   // ---------- router ----------
-  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
+  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", buffer: "Buffers & Media", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
+  // one line per bench, used as the page description so a search result or a shared link
+  // says what that page does rather than repeating the site's tagline
+  var DESC = {
+    home: "A complete dry laboratory in your browser: sequence analysis, PCR primer design, BLAST, plasmid maps, gels, statistics and more. Free, and it works on a phone.",
+    workbench: "Read a DNA, RNA or protein sequence: composition, GC content, reverse complement, translation, open reading frames and restriction sites.",
+    primer: "Design PCR primers by the published Primer3 method, with nearest-neighbour melting temperatures and a specificity check at NCBI.",
+    blast: "Run a BLAST search against NCBI's databases from your browser, and keep the result when you come back.",
+    structure: "Load any protein structure from the Protein Data Bank and turn it in 3D.",
+    gel: "Predict where DNA bands will run on an agarose gel before you pour one, for PCR products and restriction digests.",
+    calc: "Nine everyday laboratory calculations: molarity, dilution, primer resuspension, ligation ratio, annealing temperature, master mix and more.",
+    plasmid: "Draw a map of a plasmid, find the enzymes that cut it once, and check a cloning plan before you spend money on it.",
+    stats: "Mean, standard deviation, confidence interval, t-test and ANOVA from laboratory readings, with a chart to download.",
+    align: "Align several sequences, see what they share, and build a phylogenetic tree by neighbour joining.",
+    protein: "Molecular weight, isoelectric point, extinction coefficient and hydropathy for any protein sequence.",
+    assay: "qPCR relative expression by the 2^-ddCt method, amplification efficiency from a standard curve, and growth rate from OD readings.",
+    buffer: "What to weigh out for any buffer or medium, scaled to the volume you want, with standard recipes.",
+    search: "Search NCBI nucleotide, protein, gene and PubMed from one box.",
+    wiki: "Live gene pages for Bacillus subtilis 168, with sequence, protein and function from SubtiWiki.",
+    literature: "Search 40 million papers through Europe PMC, with open-access full text where it exists.",
+    account: "Your saved sequences, primers and results, available on any device.",
+    about: "Who built Koshika, the methods it follows, and how to cite it.",
+    help: "How to use each bench, and answers to common questions.",
+    privacy: "What Koshika stores, what it does not, and how to delete it."
+  };
   K.views = {};
   function route() {
     var parts = (location.hash.replace(/^#\/?/, "") || "home").split("/");
@@ -88,12 +112,24 @@
     document.querySelectorAll("[data-view]").forEach(function (s) { s.classList.toggle("hidden", s.getAttribute("data-view") !== v); });
     document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#/" + v); });
     K.$("crumb").textContent = "Koshika  ›  " + NAMES[v];
-    document.title = NAMES[v] + " · Koshika";
+    document.title = (v === "home" ? "Koshika · India's Dry Laboratory" : NAMES[v] + " · Koshika");
+    var md = document.querySelector('meta[name="description"]');
+    if (md && DESC[v]) md.setAttribute("content", DESC[v]);
+    if (K.fillIcons) K.fillIcons();
     K.$("rail").classList.remove("open"); var sc = document.querySelector(".scrim"); if (sc) sc.remove();
     if (K.views[v] && K.views[v].show) K.views[v].show(parts.slice(1));
     window.scrollTo(0, 0);
   }
+  // version, shown on the About page and in the footer so a figure can be traced to a build
+  K.version = (window.KOSHIKA_CONFIG && window.KOSHIKA_CONFIG.version) || "1.0";
+  K.built = (window.KOSHIKA_CONFIG && window.KOSHIKA_CONFIG.built) || "";
+  function stamp() {
+    ["abVer", "abVer2"].forEach(function (id) { var e = K.$(id); if (e) e.textContent = K.version; });
+    var d = K.$("abDate"); if (d) d.textContent = K.built;
+    var f = K.$("footVer"); if (f) f.textContent = "v" + K.version + (K.built ? " · " + K.built : "");
+  }
   K.start = function () {
+    stamp();
     if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
     window.addEventListener("hashchange", route); route();
@@ -115,8 +151,8 @@
     K.$("themeBtn").onclick = function () {
       var seg = function (key, opts) { return '<div class="seg" data-k="' + key + '">' + opts.map(function (o) { return '<button data-v="' + o[0] + '"' + (AP[key] === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>"; };
       var el = document.createElement("div"); el.className = "ap"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Appearance");
-      el.innerHTML = '<div class="panel"><h3>🎨 Appearance<button class="x" aria-label="Close">✕</button></h3>' +
-        '<div class="lab">Mode</div>' + seg("mode", [["light", "☀️ Light"], ["dark", "🌙 Dark"], ["system", "💻 Auto"]]) +
+      el.innerHTML = '<div class="panel"><h3>Appearance<button class="x" aria-label="Close">✕</button></h3>' +
+        '<div class="lab">Mode</div>' + seg("mode", [["light", "Light"], ["dark", "Dark"], ["system", "Auto"]]) +
         '<div class="lab">Accent colour</div><div class="sw">' + ACC.map(function (a) { return '<button data-a="' + a[0] + '" title="' + a[2] + '" aria-label="' + a[2] + '" style="background:' + a[1] + '"' + (AP.accent === a[0] ? ' class="on"' : "") + "></button>"; }).join("") + "</div>" +
         '<div class="lab">Text size</div>' + seg("size", [["s", "A−"], ["m", "A"], ["l", "A+"], ["xl", "A++"]]) +
         '<p class="hint">Saved on this device. Auto follows your phone or computer setting.</p></div>';

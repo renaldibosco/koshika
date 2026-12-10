@@ -83,8 +83,8 @@
       '<div class="kpi"><b>' + f(r.intercept, 2) + '</b><span>intercept (Ct at 1 copy)</span></div></div>' +
       '<p class="note" style="margin-top:10px">Efficiency = 10<sup>−1/slope</sup> − 1. A perfect reaction doubles every cycle: slope −3.32, efficiency 100%.</p>' +
       '<div class="callout" style="margin-top:12px">' +
-      (good ? "✅ Efficiency " + f(E * 100, 0) + "% is inside the accepted 90–110% band." : "⚠️ Efficiency " + f(E * 100, 0) + "% is outside 90–110%. " + (E > 1.1 ? "Above 110% usually means inhibitors in the sample or a pipetting error in the dilution series, not a better reaction." : "Below 90% points to a poor primer pair, degraded template or an inhibitor.")) + "<br>" +
-      (r2good ? "✅ R² " + f(r.r2, 4) + ": the points sit on a straight line." : "⚠️ R² " + f(r.r2, 4) + " is below 0.98, so the dilution series is not linear. Check the dilutions before trusting the efficiency.") + "</div>";
+      (good ? "Efficiency " + f(E * 100, 0) + "% is inside the accepted 90–110% band." : "Efficiency " + f(E * 100, 0) + "% is outside 90–110%. " + (E > 1.1 ? "Above 110% usually means inhibitors in the sample or a pipetting error in the dilution series, not a better reaction." : "Below 90% points to a poor primer pair, degraded template or an inhibitor.")) + "<br>" +
+      (r2good ? "R² " + f(r.r2, 4) + ": the points sit on a straight line." : "R² " + f(r.r2, 4) + " is below 0.98, so the dilution series is not linear. Check the dilutions before trusting the efficiency.") + "</div>";
     drawStd(pts, r);
   }
   function drawStd(pts, r) {

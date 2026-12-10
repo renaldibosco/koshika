@@ -2,26 +2,28 @@
   "use strict";
   var K = window.Koshika;
   var MODS = [
-    ["workbench", "🧪", "c-wb", "Sequence Workbench", "Composition, reverse complement, translation, ORFs, restriction sites and export."],
-    ["primer", "🧬", "c-pr", "Primer Studio", "Primer3-method design, universal primers, primer check and Primer-BLAST."],
-    ["blast", "🎯", "c-bl", "BLAST", "Find similar DNA or protein sequences in NCBI databases."],
-    ["structure", "🧊", "c-st", "3D Structures", "Load any PDB protein and rotate it in 3D."],
-    ["gel", "🧫", "c-ge", "Gel Simulator", "Predict band positions for PCR products and digests next to a ladder."],
-    ["calc", "🧮", "c-ca", "Lab Calculators", "Molarity, dilution, primers, ligation, annealing, master mix and more."],
-    ["plasmid", "🧷", "c-pl", "Plasmid Studio", "Circular plasmid maps, unique cut sites and a cloning plan that is checked for you."],
-    ["stats", "📊", "c-sg", "Stats & Graphs", "Mean, SD, SEM, t-test and ANOVA from your readings, with a chart to download."],
-    ["align", "🌳", "c-al", "Alignment & Tree", "Line sequences up, find what they share, and draw the tree their differences imply."],
-    ["protein", "🧶", "c-pt", "Protein Properties", "Weight, pI, charge, extinction coefficient and hydropathy for any protein."],
-    ["assay", "📈", "c-as", "Assay Analysis", "qPCR fold change, amplification efficiency, and growth rate from OD readings."],
-    ["search", "🔎", "c-se", "NCBI Search", "Nucleotide, Protein, Gene and PubMed in one search box."],
-    ["wiki", "🦠", "c-wk", "Bacillus Wiki", "Live gene pages for Bacillus subtilis 168."],
-    ["literature", "📚", "c-li", "Literature", "40M+ papers from Europe PMC with open-access full text."],
-    ["account", "👤", "c-ac", "Account & Saved", "Keep your work across phone and PC."]
+    ["workbench", "workbench", "c-wb", "Sequence Workbench", "Composition, reverse complement, translation, ORFs, restriction sites and export."],
+    ["primer", "primer", "c-pr", "Primer Studio", "Primer3-method design, universal primers, primer check and Primer-BLAST."],
+    ["blast", "blast", "c-bl", "BLAST", "Find similar DNA or protein sequences in NCBI databases."],
+    ["structure", "structure", "c-st", "3D Structures", "Load any PDB protein and rotate it in 3D."],
+    ["gel", "gel", "c-ge", "Gel Simulator", "Predict band positions for PCR products and digests next to a ladder."],
+    ["calc", "calc", "c-ca", "Lab Calculators", "Molarity, dilution, primers, ligation, annealing, master mix and more."],
+    ["plasmid", "plasmid", "c-pl", "Plasmid Studio", "Circular plasmid maps, unique cut sites and a cloning plan that is checked for you."],
+    ["stats", "stats", "c-sg", "Stats & Graphs", "Mean, SD, SEM, t-test and ANOVA from your readings, with a chart to download."],
+    ["align", "align", "c-al", "Alignment & Tree", "Line sequences up, find what they share, and draw the tree their differences imply."],
+    ["protein", "protein", "c-pt", "Protein Properties", "Weight, pI, charge, extinction coefficient and hydropathy for any protein."],
+    ["assay", "assay", "c-as", "Assay Analysis", "qPCR fold change, amplification efficiency, and growth rate from OD readings."],
+    ["buffer", "buffer", "c-bf", "Buffers & Media", "What to weigh out for any buffer or medium, scaled to your volume, with recipes."],
+    ["search", "search", "c-se", "NCBI Search", "Nucleotide, Protein, Gene and PubMed in one search box."],
+    ["wiki", "wiki", "c-wk", "Bacillus Wiki", "Live gene pages for Bacillus subtilis 168."],
+    ["literature", "literature", "c-li", "Literature", "40M+ papers from Europe PMC with open-access full text."],
+    ["account", "account", "c-ac", "Account & Saved", "Keep your work across phone and PC."]
   ];
   K.views.home = {
     init: function () {
+      if (K.fillIcons) setTimeout(function(){ K.fillIcons(K.$("modGrid")); }, 0);
       K.$("modGrid").innerHTML = MODS.map(function (m) {
-        return '<a class="mod" href="#/' + m[0] + '"><div class="ic ' + m[2] + '">' + m[1] + "</div><h3>" + m[3] + "</h3><p>" + m[4] + '</p><span class="go">Open →</span></a>';
+        return '<a class="mod" href="#/' + m[0] + '"><div class="ic ' + m[2] + '" data-ic="' + m[1] + '"></div><h3>' + m[3] + "</h3><p>" + m[4] + '</p><span class="go">Open</span></a>';
       }).join("");
       helix();
     }

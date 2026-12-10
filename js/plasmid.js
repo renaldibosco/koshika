@@ -214,7 +214,7 @@
     $("plPlan").innerHTML = '<ul class="chk">' + out.join("") + "</ul>" + html +
       '<p class="note" style="margin-top:10px">' + (ok ? "This plan looks workable." : "Fix the ⚠️ points before ordering primers or enzymes.") +
       " Also check the buffer and temperature of both enzymes before a double digest; some pairs need separate digests.</p>" +
-      (lastPlan ? '<div class="row" style="margin-top:12px"><button class="btn sm alt" id="plToGel">🧫 Run this digest on a gel</button><button class="btn sm line" id="plSave">💾 Save plan</button></div>' : "");
+      (lastPlan ? '<div class="row" style="margin-top:12px"><button class="btn sm alt" id="plToGel">Run this digest on a gel</button><button class="btn sm line" id="plSave">Save plan</button></div>' : "");
 
     if (lastPlan) {
       $("plToGel").onclick = function () {

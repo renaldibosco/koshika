@@ -84,7 +84,7 @@
     var tbl = '<div class="scroll"><table class="t"><tr><th>Group</th><th>n</th><th>Mean</th><th>SD</th><th>SEM</th><th>Median</th><th>Range</th><th>CV</th><th>95% CI of mean</th></tr>' + rows + "</table></div>";
 
     $("sgOut").innerHTML = tbl + test(stats) + outliers(stats) +
-      '<div class="row" style="margin-top:14px"><button class="btn sm" id="sgPng">⬇ Download chart</button><button class="btn sm line" id="sgCsv">⬇ Download table (CSV)</button><button class="btn sm alt" id="sgSave">💾 Save</button></div>';
+      '<div class="row" style="margin-top:14px"><button class="btn sm" id="sgPng">Download chart</button><button class="btn sm line" id="sgCsv">Download table (CSV)</button><button class="btn sm alt" id="sgSave">Save</button></div>';
 
     $("sgPng").onclick = function () { $("sgCanvas").toBlob(function (b) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "koshika-chart.png"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }); };
     $("sgCsv").onclick = function () {

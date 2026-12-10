@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210c">
+<link rel="stylesheet" href="css/app.css?v=20261210d">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -32,34 +32,35 @@
       <span><b>Koshika</b><small>India's Dry Laboratory</small></span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#/home"><span class="dot">🏠</span>Home</a>
+      <a href="#/home"><span class="dot" data-ic="home"></span>Home</a>
       <div class="sec">Benches</div>
-      <a href="#/workbench"><span class="dot">🧪</span>Sequence Workbench</a>
-      <a href="#/primer"><span class="dot">🧬</span>Primer Studio</a>
-      <a href="#/blast"><span class="dot">🎯</span>BLAST</a>
-      <a href="#/structure"><span class="dot">🧊</span>3D Structures</a>
-      <a href="#/gel"><span class="dot">🧫</span>Gel Simulator</a>
-      <a href="#/calc"><span class="dot">🧮</span>Lab Calculators</a>
-      <a href="#/plasmid"><span class="dot">🧷</span>Plasmid Studio</a>
-      <a href="#/stats"><span class="dot">📊</span>Stats &amp; Graphs</a>
-      <a href="#/align"><span class="dot">🧬</span>Alignment &amp; Tree</a>
-      <a href="#/protein"><span class="dot">🧶</span>Protein Properties</a>
-      <a href="#/assay"><span class="dot">📈</span>Assay Analysis</a>
+      <a href="#/workbench"><span class="dot" data-ic="workbench"></span>Sequence Workbench</a>
+      <a href="#/primer"><span class="dot" data-ic="primer"></span>Primer Studio</a>
+      <a href="#/blast"><span class="dot" data-ic="blast"></span>BLAST</a>
+      <a href="#/structure"><span class="dot" data-ic="structure"></span>3D Structures</a>
+      <a href="#/gel"><span class="dot" data-ic="gel"></span>Gel Simulator</a>
+      <a href="#/calc"><span class="dot" data-ic="calc"></span>Lab Calculators</a>
+      <a href="#/plasmid"><span class="dot" data-ic="plasmid"></span>Plasmid Studio</a>
+      <a href="#/stats"><span class="dot" data-ic="stats"></span>Stats &amp; Graphs</a>
+      <a href="#/align"><span class="dot" data-ic="align"></span>Alignment &amp; Tree</a>
+      <a href="#/protein"><span class="dot" data-ic="protein"></span>Protein Properties</a>
+      <a href="#/assay"><span class="dot" data-ic="assay"></span>Assay Analysis</a>
+      <a href="#/buffer"><span class="dot" data-ic="buffer"></span>Buffers &amp; Media</a>
       <div class="sec">Knowledge</div>
-      <a href="#/search"><span class="dot">🔎</span>NCBI Search</a>
-      <a href="#/wiki"><span class="dot">🦠</span>Bacillus Wiki</a>
-      <a href="#/literature"><span class="dot">📚</span>Literature</a>
+      <a href="#/search"><span class="dot" data-ic="search"></span>NCBI Search</a>
+      <a href="#/wiki"><span class="dot" data-ic="wiki"></span>Bacillus Wiki</a>
+      <a href="#/literature"><span class="dot" data-ic="literature"></span>Literature</a>
       <div class="sec">You</div>
-      <a href="#/account"><span class="dot">👤</span>Account &amp; Saved</a>
-      <a href="#/help"><span class="dot">❓</span>Help &amp; FAQ</a>
-      <a href="#/about"><span class="dot">ℹ️</span>About Koshika</a>
+      <a href="#/account"><span class="dot" data-ic="account"></span>Account &amp; Saved</a>
+      <a href="#/help"><span class="dot" data-ic="help"></span>Help &amp; FAQ</a>
+      <a href="#/about"><span class="dot" data-ic="about"></span>About Koshika</a>
     </nav>
     <div class="foot">Built by <b>Paul Renaldi</b><br>Dept. of Biotechnology, Arignar Anna College (Arts &amp; Science), Krishnagiri</div>
   </aside>
   <main class="main" id="main">
     <div class="bar"><span class="crumb" id="crumb">Koshika</span><span class="sp"></span>
-      <button class="pill" id="themeBtn" title="Appearance: mode, colour and text size">🎨 Appearance</button>
-      <a class="pill" href="#/account" id="userPill">👤 Sign in</a>
+      <button class="pill" id="themeBtn" title="Appearance: mode, colour and text size"><span class="bi" data-ic="palette"></span>Appearance</button>
+      <a class="pill" href="#/account" id="userPill"><span class="bi" data-ic="account"></span>Sign in</a>
     </div>
 
     <!-- HOME -->
@@ -69,32 +70,32 @@
         <div class="tri"><i style="background:#f59e0b"></i><i style="background:#fff"></i><i style="background:#16a34a"></i></div>
         <h1>A complete <span>dry lab</span> in your browser, built in India.</h1>
         <p>Read sequences, design PCR primers, search NCBI, run BLAST, find papers, explore Bacillus genes and view 3D proteins. Free, and it works on your phone.</p>
-        <div class="row"><a class="btn" href="#/workbench">🧪 Open the Workbench</a><a class="btn ghost" href="#/primer">🧬 Design primers</a></div>
+        <div class="row"><a class="btn" href="#/workbench">Open the Workbench</a><a class="btn ghost" href="#/primer">Design primers</a></div>
       </div>
       <div class="grid g4" style="margin-top:22px">
-        <div class="stat"><b>14</b><span>lab benches in one place</span></div>
+        <div class="stat"><b>15</b><span>lab benches in one place</span></div>
         <div class="stat"><b>₹0</b><span>free for every student</span></div>
         <div class="stat"><b>NCBI · EBI · PDB</b><span>live public data</span></div>
-        <div class="stat"><b>📱 + 💻</b><span>phone and PC</span></div>
+        <div class="stat"><b>Offline-ready</b><span>works on a weak connection</span></div>
       </div>
       <div class="grid g4 mods" id="modGrid"></div>
     </section>
 
     <!-- WORKBENCH -->
     <section data-view="workbench" class="hidden">
-      <div class="head"><div class="ic c-wb">🧪</div><div><h1>Sequence Workbench</h1><p>Paste DNA or protein, or open a FASTA / GenBank file. Get composition, reverse complement, translation, ORFs and restriction sites, then export.</p></div></div>
+      <div class="head"><div class="ic c-wb" data-ic="workbench"></div><div><h1>Sequence Workbench</h1><p>Paste DNA or protein, or open a FASTA / GenBank file. Get composition, reverse complement, translation, ORFs and restriction sites, then export.</p></div></div>
       <div class="card">
         <div class="row" style="margin-bottom:10px"><label class="l grow" for="wbIn" style="margin:0">Your sequence</label>
           <button class="btn sm line" id="wbExample">Example: GFP</button>
-          <label class="btn sm line" style="cursor:pointer">📂 Open file<input type="file" id="wbFile" accept=".fa,.fasta,.fna,.faa,.gb,.gbk,.genbank,.txt,.seq" hidden></label>
+          <label class="btn sm line" style="cursor:pointer">Open file<input type="file" id="wbFile" accept=".fa,.fasta,.fna,.faa,.gb,.gbk,.genbank,.txt,.seq" hidden></label>
           <button class="btn sm line" id="wbClear">Clear</button></div>
         <textarea class="in" id="wbIn" placeholder=">my_gene&#10;ATGGTGAGCAAGGGCGAGGAG..."></textarea>
         <div class="row" style="margin-top:12px">
           <button class="btn" id="wbRun">Analyse</button>
-          <button class="btn alt" id="wbToPrimer">🧬 Send to Primer Studio</button>
-          <button class="btn alt" id="wbToBlast">🎯 Send to BLAST</button>
-          <button class="btn alt" id="wbToGel">🧫 Send to Gel</button>
-          <button class="btn line" id="wbSave">💾 Save</button>
+          <button class="btn alt" id="wbToPrimer">Send to Primer Studio</button>
+          <button class="btn alt" id="wbToBlast">Send to BLAST</button>
+          <button class="btn alt" id="wbToGel">Send to Gel</button>
+          <button class="btn line" id="wbSave">Save</button>
           <span class="note" id="wbInfo"></span>
         </div>
       </div>
@@ -103,13 +104,13 @@
 
     <!-- PRIMER -->
     <section data-view="primer" class="hidden">
-      <div class="head"><div class="ic c-pr">🧬</div><div><h1>Primer Studio</h1><p>Primer3 method with Primer-BLAST settings: design pairs, universal primers, check any primer, and verify specificity at NCBI. Any product size, including long-range.</p></div></div>
+      <div class="head"><div class="ic c-pr" data-ic="primer"></div><div><h1>Primer Studio</h1><p>Primer3 method with Primer-BLAST settings: design pairs, universal primers, check any primer, and verify specificity at NCBI. Any product size, including long-range.</p></div></div>
       <div class="card" style="padding:0;overflow:hidden"><iframe id="primerFrame" title="Primer Studio" src="about:blank" style="width:100%;height:720px;border:0;display:block"></iframe></div>
     </section>
 
     <!-- SEARCH -->
     <section data-view="search" class="hidden">
-      <div class="head"><div class="ic c-se">🔎</div><div><h1>NCBI Search</h1><p>Search nucleotide sequences, proteins, genes and PubMed in one place. Open any sequence in the Workbench with one tap.</p></div></div>
+      <div class="head"><div class="ic c-se" data-ic="search"></div><div><h1>NCBI Search</h1><p>Search nucleotide sequences, proteins, genes and PubMed in one place. Open any sequence in the Workbench with one tap.</p></div></div>
       <div class="card">
         <div class="tabs" id="seTabs"><button data-db="nuccore" class="on">Nucleotide</button><button data-db="protein">Protein</button><button data-db="gene">Gene</button><button data-db="pubmed">PubMed</button></div>
         <div class="row"><input class="in grow" id="seQ" placeholder="e.g. 16S rRNA Bacillus subtilis, GAPDH Homo sapiens, NM_002046"><button class="btn" id="seGo">Search</button></div>
@@ -120,11 +121,11 @@
 
     <!-- BLAST -->
     <section data-view="blast" class="hidden">
-      <div class="head"><div class="ic c-bl">🎯</div><div><h1>BLAST</h1><p>Find similar sequences in NCBI databases. Your query runs on NCBI's BLAST servers, which usually takes 30 seconds to a few minutes.</p></div></div>
+      <div class="head"><div class="ic c-bl" data-ic="blast"></div><div><h1>BLAST</h1><p>Find similar sequences in NCBI databases. Your query runs on NCBI's BLAST servers, which usually takes 30 seconds to a few minutes.</p></div></div>
       <div class="card">
         <div class="grid g3">
           <div><label class="l" for="blProg">Program</label><select class="in" id="blProg"><option value="blastn">blastn: DNA vs DNA</option><option value="blastp">blastp: protein vs protein</option><option value="blastx">blastx: DNA (translated) vs protein</option><option value="tblastn">tblastn: protein vs DNA (translated)</option></select></div>
-          <div><label class="l" for="blDb">Database</label><select class="in" id="blDb"></select><p class="note" style="margin-top:6px">⚡ Faster: pick 16S rRNA, RefSeq RNA or Swiss-Prot, or add an organism. core_nt and nr are the biggest and slowest.</p></div>
+          <div><label class="l" for="blDb">Database</label><select class="in" id="blDb"></select><p class="note" style="margin-top:6px">Faster: pick 16S rRNA, RefSeq RNA or Swiss-Prot, or add an organism. core_nt and nr are the biggest and slowest.</p></div>
           <div><label class="l" for="blOrg">Limit to organism (optional)</label><input class="in" id="blOrg" placeholder="e.g. Bacillus subtilis"></div>
         </div>
         <label class="l" for="blIn" style="margin-top:14px">Query sequence</label>
@@ -136,7 +137,7 @@
 
     <!-- LITERATURE -->
     <section data-view="literature" class="hidden">
-      <div class="head"><div class="ic c-li">📚</div><div><h1>Literature</h1><p>Search over 40 million life-science papers through Europe PMC, including all of PubMed. Filter to open-access papers you can read in full.</p></div></div>
+      <div class="head"><div class="ic c-li" data-ic="literature"></div><div><h1>Literature</h1><p>Search over 40 million life-science papers through Europe PMC, including all of PubMed. Filter to open-access papers you can read in full.</p></div></div>
       <div class="card">
         <div class="row"><input class="in grow" id="liQ" placeholder="e.g. Bacillus subtilis biofilm, PCR primer design, Indian rice blast"><button class="btn" id="liGo">Search</button></div>
         <div class="row" style="margin-top:12px"><label class="chip"><input type="checkbox" id="liOA"> Open access only</label><label class="chip"><input type="checkbox" id="liIN"> Indian authors</label><select class="in" id="liSort" style="width:auto"><option value="">Most relevant</option><option value="P_PDATE_D desc">Newest first</option><option value="CITED desc">Most cited</option></select></div>
@@ -146,7 +147,7 @@
 
     <!-- WIKI -->
     <section data-view="wiki" class="hidden">
-      <div class="head"><div class="ic c-wk">🦠</div><div><h1>Bacillus Wiki</h1><p>Gene pages for <i>Bacillus subtilis</i> 168, the model Gram-positive bacterium, built live from NCBI: function, location, DNA, protein, papers and ready primers.</p></div></div>
+      <div class="head"><div class="ic c-wk" data-ic="wiki"></div><div><h1>Bacillus Wiki</h1><p>Gene pages for <i>Bacillus subtilis</i> 168, the model Gram-positive bacterium, built live from NCBI: function, location, DNA, protein, papers and ready primers.</p></div></div>
       <div class="card">
         <div class="row"><input class="in grow" id="wkQ" placeholder="Gene name or keyword, e.g. spo0A, sporulation, amylase"><button class="btn" id="wkGo">Find gene</button></div>
         <div class="note" style="margin:12px 0 6px">Popular genes</div>
@@ -157,12 +158,12 @@
 
     <!-- STRUCTURE -->
     <section data-view="structure" class="hidden">
-      <div class="head"><div class="ic c-st">🧊</div><div><h1>3D Structures</h1><p>Load any protein from the Protein Data Bank by its ID, or open your own .pdb file, and rotate it in 3D.</p></div></div>
+      <div class="head"><div class="ic c-st" data-ic="structure"></div><div><h1>3D Structures</h1><p>Load any protein from the Protein Data Bank by its ID, or open your own .pdb file, and rotate it in 3D.</p></div></div>
       <div class="card">
         <div class="row"><input class="in" id="stQ" placeholder="PDB ID, e.g. 1GFL" style="max-width:220px;text-transform:uppercase"><button class="btn" id="stGo">Load</button>
-          <label class="btn line" style="cursor:pointer">📂 Open .pdb<input type="file" id="stFile" accept=".pdb,.ent,.txt" hidden></label>
+          <label class="btn line" style="cursor:pointer">Open .pdb<input type="file" id="stFile" accept=".pdb,.ent,.txt" hidden></label>
           <select class="in" id="stStyle" style="width:auto"><option value="cartoon">Cartoon</option><option value="stick">Sticks</option><option value="sphere">Spheres</option><option value="surface">Surface</option></select>
-          <button class="btn line" id="stSpin">↻ Spin</button></div>
+          <button class="btn line" id="stSpin">Spin</button></div>
         <div class="chips" style="margin-top:12px" id="stEx"></div>
       </div>
       <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:18px" id="stGrid">
@@ -173,7 +174,7 @@
 
     <!-- ACCOUNT -->
     <section data-view="account" class="hidden">
-      <div class="head"><div class="ic c-ac">👤</div><div><h1>Account &amp; Saved</h1><p>Sign in to keep your sequences, primers and searches across your phone and PC.</p></div></div>
+      <div class="head"><div class="ic c-ac" data-ic="account"></div><div><h1>Account &amp; Saved</h1><p>Sign in to keep your sequences, primers and searches across your phone and PC.</p></div></div>
       <div class="grid g2">
         <div class="card" id="acAuth"></div>
         <div class="card"><h3>Saved items</h3><div id="acList"></div></div>
@@ -182,17 +183,28 @@
 
     <!-- ABOUT -->
     <section data-view="about" class="hidden">
-      <div class="head"><div class="ic c-ac">ℹ️</div><div><h1>About Koshika</h1><p>कोशिका (koshika) means "cell". Koshika is a free dry laboratory for Indian students, teachers and small labs.</p></div></div>
+      <div class="head"><div class="ic c-ac" data-ic="about"></div><div><h1>About Koshika</h1><p>कोशिका (koshika) means "cell". Koshika is a free dry laboratory for Indian students, teachers and small labs.</p></div></div>
       <div class="grid g2">
         <div class="card"><h3>Why Koshika</h3><p>Most Indian colleges have few wet-lab resources, but almost every student has a phone. Koshika brings the core computer tools of molecular biology into one simple, free place, connected live to the world's public databases.</p><p>Data comes from NCBI (GenBank, Gene, Protein, PubMed, BLAST), Europe PMC and the RCSB Protein Data Bank. Koshika stores only what you save.</p></div>
-        <div class="card"><h3>Roadmap</h3><ul><li>Lab-tested primer database from Indian labs</li><li>More organism wikis: fungi, algae, Indian crops and pathogens</li><li>Multiple alignment and phylogenetic trees</li><li>Thesis library for Indian colleges</li><li>Partnership with IBDC for Indian data</li></ul></div>
+        <div class="card"><h3>Roadmap</h3><ul><li>A CRISPR guide designer</li><li>More organism wikis: fungi, algae, Indian crops and pathogens</li><li>A local BLAST server, so a search returns in seconds rather than minutes</li><li>Teaching material, so a lecturer can take a class straight from the site</li></ul><p class="note">Multiple sequence alignment, phylogenetic trees, plasmid maps, statistics, protein properties and assay analysis were on this list and are now built.</p></div>
         <div class="card"><h3>Credits</h3><p>Built by <b>Paul Renaldi</b>, B.Sc. Biotechnology, Arignar Anna College (Arts &amp; Science), Krishnagiri. Primer engine follows the Primer3 method; Tm by the nearest-neighbour model (SantaLucia).</p><p class="note">Data © their providers. NCBI data is public; please cite the original sources in your work.</p></div>
         <div class="card"><h3>Open source</h3><p>Koshika is MIT-licensed. Code: <a href="https://github.com/renaldibosco/koshika">github.com/renaldibosco/koshika</a></p></div>
+        <div class="card span2"><h3>How to cite Koshika</h3>
+          <p>If a figure, primer or calculation from Koshika appears in a report, a dissertation or a paper, cite the method it follows as well as this site. The methods are listed under References below, and each bench names the one it uses.</p>
+          <p class="note" style="margin-top:10px">Suggested form:</p>
+          <p class="mono" style="background:var(--soft);padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.55">Renaldi, P. (2026). <i>Koshika: India's Dry Laboratory</i> (Version <span id="abVer">1.0</span>) [Web application]. https://koshika-dun.vercel.app</p>
+          <p class="note" style="margin-top:10px">For a primer pair, also cite Untergasser et al. (2012) for Primer3 and Ye et al. (2012) for Primer-BLAST. For a tree, cite Saitou &amp; Nei (1987). For a BLAST result, cite Altschul et al. (1990) and state the database and the date you searched, because those databases change.</p>
+        </div>
+        <div class="card"><h3>Version and status</h3>
+          <p class="note">This page records what is live right now, so a reader can tell whether a figure was made with this version.</p>
+          <table class="t" style="margin-top:10px"><tr><td>Version</td><td class="mono" id="abVer2">1.0</td></tr><tr><td>Last updated</td><td class="mono" id="abDate">—</td></tr><tr><td>Benches</td><td class="mono">15</td></tr><tr><td>Licence</td><td class="mono">MIT</td></tr></table>
+          <p class="note" style="margin-top:10px">Koshika is maintained by one student. If something is wrong, saying so on GitHub is the fastest way to get it fixed.</p>
+        </div>
         <div class="card span2" id="references"><h3>References</h3><p class="note">Koshika is built on these published methods and databases. Please cite them, along with the original data sources, in your work.</p><ol class="refs"><li><span class="ref-tag">Primer design method</span> Untergasser A, Cutcutache I, Koressaar T, Ye J, Faircloth BC, Remm M, Rozen SG (2012). Primer3—new capabilities and interfaces. <i>Nucleic Acids Research</i> 40(15): e115. <a href="https://doi.org/10.1093/nar/gks596" target="_blank" rel="noopener">doi:10.1093/nar/gks596</a></li><li><span class="ref-tag">Primer specificity check</span> Ye J, Coulouris G, Zaretskaya I, Cutcutache I, Rozen S, Madden TL (2012). Primer-BLAST: a tool to design target-specific primers for polymerase chain reaction. <i>BMC Bioinformatics</i> 13: 134. <a href="https://doi.org/10.1186/1471-2105-13-134" target="_blank" rel="noopener">doi:10.1186/1471-2105-13-134</a></li><li><span class="ref-tag">Melting temperature (Tm)</span> SantaLucia J Jr (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <i>PNAS</i> 95(4): 1460–1465. <a href="https://doi.org/10.1073/pnas.95.4.1460" target="_blank" rel="noopener">doi:10.1073/pnas.95.4.1460</a></li><li><span class="ref-tag">BLAST</span> Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ (1990). Basic local alignment search tool. <i>Journal of Molecular Biology</i> 215(3): 403–410. <a href="https://doi.org/10.1016/S0022-2836(05)80360-2" target="_blank" rel="noopener">doi:10.1016/S0022-2836(05)80360-2</a></li><li><span class="ref-tag">Bacillus subtilis genome</span> Kunst F, Ogasawara N, Moszer I, et al. (1997). The complete genome sequence of the Gram-positive bacterium <i>Bacillus subtilis</i>. <i>Nature</i> 390(6657): 249–256. <a href="https://doi.org/10.1038/36786" target="_blank" rel="noopener">doi:10.1038/36786</a></li><li><span class="ref-tag">Bacillus gene annotation</span> Pedreira T, Elfmann C, Stülke J (2022). The current state of SubtiWiki, the database for the model organism <i>Bacillus subtilis</i>. <i>Nucleic Acids Research</i> 50(D1): D875–D882. <a href="https://doi.org/10.1093/nar/gkab943" target="_blank" rel="noopener">doi:10.1093/nar/gkab943</a></li><li><span class="ref-tag">SubtiWiki data (live)</span> Elfmann C, Dumann V, van den Berg T, Stülke J (2025). A new framework for <i>SubtiWiki</i>, the database for the model organism <i>Bacillus subtilis</i>. <i>Nucleic Acids Research</i> 53(D1): D864–D870. <a href="https://doi.org/10.1093/nar/gkae957" target="_blank" rel="noopener">doi:10.1093/nar/gkae957</a></li><li><span class="ref-tag">3D structure viewer</span> Rego N, Koes D (2015). 3Dmol.js: molecular visualization with WebGL. <i>Bioinformatics</i> 31(8): 1322–1324. <a href="https://doi.org/10.1093/bioinformatics/btu829" target="_blank" rel="noopener">doi:10.1093/bioinformatics/btu829</a></li></ol></div>
       </div>
     </section>
     <section data-view="gel" class="hidden">
-      <div class="head"><div class="ic c-ge">🧫</div><div><h1>Gel Simulator</h1><p>See where your DNA bands will run before you pour the gel: PCR products, plasmid digests or any sizes, next to a ladder.</p></div></div>
+      <div class="head"><div class="ic c-ge" data-ic="gel"></div><div><h1>Gel Simulator</h1><p>See where your DNA bands will run before you pour the gel: PCR products, plasmid digests or any sizes, next to a ladder.</p></div></div>
       <div class="grid gelgrid">
         <div>
           <div class="card">
@@ -202,7 +214,7 @@
               <div><label class="l" for="gelAg">Agarose</label><select class="in" id="gelAg"><option value="0.7">0.7%</option><option value="0.8">0.8%</option><option value="1" selected>1%</option><option value="1.2">1.2%</option><option value="1.5">1.5%</option><option value="2">2%</option><option value="2.5">2.5%</option><option value="3">3%</option></select></div>
               <div style="grid-column:1/-1"><label class="l" for="gelStain">Stain / view</label><select class="in" id="gelStain"><option value="etbr">Ethidium bromide (UV, orange)</option><option value="sybr">SYBR Safe / Green</option><option value="white">Printable (dark bands on white)</option></select></div>
             </div>
-            <div class="row" style="margin-top:12px"><button class="btn sm alt" id="gelAuto">✨ Best ladder &amp; %</button><button class="btn sm line" id="gelEx">Example</button><button class="btn sm line" id="gelClear">Clear lanes</button></div>
+            <div class="row" style="margin-top:12px"><button class="btn sm alt" id="gelAuto">Best ladder &amp; %</button><button class="btn sm line" id="gelEx">Example</button><button class="btn sm line" id="gelClear">Clear lanes</button></div>
           </div>
           <div class="card" style="margin-top:16px">
             <h3>Add a lane: band sizes</h3>
@@ -215,20 +227,20 @@
             <label class="l" for="gelSeq" style="margin-top:10px">DNA sequence or FASTA</label><textarea class="in mono" id="gelSeq" rows="4" placeholder="Paste a plasmid or PCR product"></textarea>
             <label class="l" style="margin-top:10px">Restriction enzymes</label><div class="chips" id="gelEnz"></div>
             <label class="chip" style="margin-top:10px;display:inline-block"><input type="checkbox" id="gelCirc"> Circular (plasmid)</label>
-            <div class="row" style="margin-top:10px"><button class="btn" id="gelDigest">✂️ Digest &amp; add lane</button><button class="btn line" id="gelUncut">Add uncut</button></div>
+            <div class="row" style="margin-top:10px"><button class="btn" id="gelDigest">Digest &amp; add lane</button><button class="btn line" id="gelUncut">Add uncut</button></div>
           </div>
         </div>
         <div>
           <div class="card" style="padding:14px">
             <div style="background:#0b1020;border-radius:14px;padding:6px;display:flex;justify-content:center"><canvas id="gelCanvas" role="img" aria-label="Simulated agarose gel"></canvas></div>
-            <div class="row" style="margin-top:12px"><button class="btn sm" id="gelPng">⬇ Download PNG</button><button class="btn sm alt" id="gelSave">💾 Save</button><span class="note" style="margin-left:auto">Simulated: real gels vary with voltage, time and buffer.</span></div>
+            <div class="row" style="margin-top:12px"><button class="btn sm" id="gelPng">Download PNG</button><button class="btn sm alt" id="gelSave">Save</button><span class="note" style="margin-left:auto">Simulated: real gels vary with voltage, time and buffer.</span></div>
           </div>
           <div class="card" style="margin-top:16px"><h3>Lanes</h3><div id="gelTable" style="margin-top:8px"></div></div>
         </div>
       </div>
     </section>
     <section data-view="plasmid" class="hidden">
-      <div class="head"><div class="ic c-pl">🧷</div><div><h1>Plasmid Studio</h1><p>Draw a map of your plasmid, see which enzymes cut it once, and check a cloning plan before you spend on primers and enzymes.</p></div></div>
+      <div class="head"><div class="ic c-pl" data-ic="plasmid"></div><div><h1>Plasmid Studio</h1><p>Draw a map of your plasmid, see which enzymes cut it once, and check a cloning plan before you spend on primers and enzymes.</p></div></div>
       <div class="grid gelgrid">
         <div>
           <div class="card">
@@ -255,14 +267,14 @@
               <div><label class="l" for="plE1">Enzyme 1</label><select class="in" id="plE1"></select></div>
               <div><label class="l" for="plE2">Enzyme 2</label><select class="in" id="plE2"></select></div>
             </div>
-            <div class="row" style="margin-top:12px"><button class="btn" id="plPlanBtn">Check this plan</button><button class="btn alt" id="plSuggest">✨ Pick enzymes for me</button></div>
+            <div class="row" style="margin-top:12px"><button class="btn" id="plPlanBtn">Check this plan</button><button class="btn alt" id="plSuggest">Pick enzymes for me</button></div>
             <div id="plPlan" style="margin-top:12px"></div>
           </div>
         </div>
         <div>
           <div class="card" style="padding:14px">
             <div style="border-radius:14px;overflow:hidden;display:flex;justify-content:center"><canvas id="plCanvas" role="img" aria-label="Plasmid map"></canvas></div>
-            <div class="row" style="margin-top:12px"><button class="btn sm" id="plPng">⬇ Download map</button><button class="btn sm line" id="plGb">⬇ GenBank file</button><button class="btn sm line" id="plToWb">Open in Workbench</button></div>
+            <div class="row" style="margin-top:12px"><button class="btn sm" id="plPng">Download map</button><button class="btn sm line" id="plGb">GenBank file</button><button class="btn sm line" id="plToWb">Open in Workbench</button></div>
           </div>
           <div class="card" style="margin-top:16px"><h3>At a glance</h3><div id="plStat" style="margin-top:10px"></div></div>
           <div class="card" style="margin-top:16px"><h3>Restriction sites</h3><div id="plSites" style="margin-top:10px"></div></div>
@@ -271,7 +283,7 @@
       </div>
     </section>
     <section data-view="stats" class="hidden">
-      <div class="head"><div class="ic c-sg">📊</div><div><h1>Stats &amp; Graphs</h1><p>Paste your readings and get mean, SD, SEM, 95% confidence interval, a t-test or ANOVA, and a chart you can put straight into a record book or report.</p></div></div>
+      <div class="head"><div class="ic c-sg" data-ic="stats"></div><div><h1>Stats &amp; Graphs</h1><p>Paste your readings and get mean, SD, SEM, 95% confidence interval, a t-test or ANOVA, and a chart you can put straight into a record book or report.</p></div></div>
       <div class="grid gelgrid">
         <div>
           <div class="card">
@@ -301,7 +313,7 @@
       </div>
     </section>
     <section data-view="align" class="hidden">
-      <div class="head"><div class="ic c-al">🌳</div><div><h1>Alignment &amp; Tree</h1><p>Line several sequences up against each other, see which letters every one of them shares, and draw the family tree those differences imply.</p></div></div>
+      <div class="head"><div class="ic c-al" data-ic="align"></div><div><h1>Alignment &amp; Tree</h1><p>Line several sequences up against each other, see which letters every one of them shares, and draw the family tree those differences imply.</p></div></div>
       <div class="grid gelgrid">
         <div>
           <div class="card">
@@ -319,7 +331,7 @@
           <div class="card" style="margin-top:16px">
             <h3>Family tree</h3>
             <div style="background:#fff;border-radius:12px;margin-top:10px;display:flex;justify-content:center"><canvas id="alTreeCv" role="img" aria-label="Phylogenetic tree"></canvas></div>
-            <div class="row" style="margin-top:12px"><button class="btn sm" id="alPng">⬇ Tree PNG</button><button class="btn sm line" id="alNwk">⬇ Newick</button><button class="btn sm line" id="alFasta">⬇ Aligned FASTA</button><button class="btn sm alt" id="alSave">💾 Save</button></div>
+            <div class="row" style="margin-top:12px"><button class="btn sm" id="alPng">Tree PNG</button><button class="btn sm line" id="alNwk">Newick</button><button class="btn sm line" id="alFasta">Aligned FASTA</button><button class="btn sm alt" id="alSave">Save</button></div>
             <p class="note" style="margin-top:10px">Branch length is the estimated number of changes per letter, corrected for changes that happened twice at the same position.</p>
           </div>
         </div>
@@ -331,7 +343,7 @@
       </div>
     </section>
     <section data-view="protein" class="hidden">
-      <div class="head"><div class="ic c-pt">🧶</div><div><h1>Protein Properties</h1><p>The numbers you need before you order, express or purify a protein: weight, charge, how to measure its concentration, and where it is water-hating.</p></div></div>
+      <div class="head"><div class="ic c-pt" data-ic="protein"></div><div><h1>Protein Properties</h1><p>The numbers you need before you order, express or purify a protein: weight, charge, how to measure its concentration, and where it is water-hating.</p></div></div>
       <div class="grid gelgrid">
         <div>
           <div class="card">
@@ -339,7 +351,7 @@
             <label class="l" for="ptIn" style="margin-top:10px">Protein sequence or FASTA</label>
             <textarea class="in mono" id="ptIn" rows="7" placeholder="Paste a protein sequence. A DNA sequence is translated first."></textarea>
             <div class="row" style="margin-top:10px"><button class="btn" id="ptGo">Analyse</button><button class="btn line" id="ptEx">Example: GFP</button><button class="btn line" id="ptClear">Clear</button></div>
-            <div class="row" style="margin-top:10px"><button class="btn sm alt" id="ptSave">💾 Save</button><button class="btn sm line" id="ptToWb">Open in Workbench</button></div>
+            <div class="row" style="margin-top:10px"><button class="btn sm alt" id="ptSave">Save</button><button class="btn sm line" id="ptToWb">Open in Workbench</button></div>
           </div>
           <div class="card" style="margin-top:16px">
             <h3>What these numbers mean</h3>
@@ -364,9 +376,9 @@
       </div>
     </section>
     <section data-view="assay" class="hidden">
-      <div class="head"><div class="ic c-as">📈</div><div><h1>Assay Analysis</h1><p>Turn raw instrument readings into a result: relative expression from qPCR, amplification efficiency, and growth rate from OD readings.</p></div></div>
+      <div class="head"><div class="ic c-as" data-ic="assay"></div><div><h1>Assay Analysis</h1><p>Turn raw instrument readings into a result: relative expression from qPCR, amplification efficiency, and growth rate from OD readings.</p></div></div>
       <div class="card" style="margin-bottom:16px">
-        <div class="chips"><button class="chip on" id="asT1">🧪 qPCR: ΔΔCt</button><button class="chip" id="asT2">📉 Standard curve</button><button class="chip" id="asT3">🦠 Growth curve</button></div>
+        <div class="chips"><button class="chip on" id="asT1">qPCR: ΔΔCt</button><button class="chip" id="asT2">Standard curve</button><button class="chip" id="asT3">Growth curve</button></div>
       </div>
       <div id="asP1">
         <div class="grid gelgrid">
@@ -382,7 +394,7 @@
           </div>
           <div>
             <div class="card"><h3>Relative expression</h3><div id="asCtOut" style="margin-top:10px"></div>
-              <div class="row" style="margin-top:12px"><button class="btn sm alt" id="asCtToStats">📊 Test these in Stats &amp; Graphs</button></div>
+              <div class="row" style="margin-top:12px"><button class="btn sm alt" id="asCtToStats">Test these in Stats &amp; Graphs</button></div>
             </div>
           </div>
         </div>
@@ -427,13 +439,73 @@
         </div>
       </div>
     </section>
+    <section data-view="buffer" class="hidden">
+      <div class="head"><div class="ic c-bf" data-ic="buffer"></div><div><h1>Buffers &amp; Media</h1><p>What to weigh out, scaled to the volume you actually want, with the standard recipes and the pH arithmetic done for you.</p></div></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="chips"><button class="chip on" id="bfT1">Weigh out &amp; dilute</button><button class="chip" id="bfT2">Standard recipes</button><button class="chip" id="bfT3">Antibiotics</button></div>
+      </div>
+      <div id="bfP1">
+        <div class="grid g2">
+          <div class="card">
+            <h3>How much do I weigh out?</h3>
+            <label class="l" for="bfChem" style="margin-top:10px">Chemical</label><select class="in" id="bfChem"></select>
+            <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+              <div><label class="l" for="bfMw">Molar mass (g/mol)</label><input class="in" id="bfMw" value="58.44" inputmode="decimal"></div>
+              <div><label class="l" for="bfConc">Concentration</label><div class="unit"><input class="in" id="bfConc" value="150" inputmode="decimal"><select class="in" id="bfConcU"><option value="M">M</option><option value="mM" selected>mM</option><option value="uM">µM</option><option value="pct">% w/v</option></select></div></div>
+              <div style="grid-column:1/-1"><label class="l" for="bfVol">Final volume</label><div class="unit"><input class="in" id="bfVol" value="500" inputmode="decimal"><select class="in" id="bfVolU"><option value="L">L</option><option value="mL" selected>mL</option><option value="uL">µL</option></select></div></div>
+            </div>
+            <div id="bfOut1" style="margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <h3>Diluting a stock</h3>
+            <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+              <div><label class="l" for="bfC1">Stock strength</label><input class="in" id="bfC1" value="50" inputmode="decimal"></div>
+              <div><label class="l" for="bfC2">Strength you want</label><input class="in" id="bfC2" value="1" inputmode="decimal"></div>
+              <div style="grid-column:1/-1"><label class="l" for="bfV2">Final volume (mL)</label><input class="in" id="bfV2" value="1000" inputmode="decimal"></div>
+            </div>
+            <div id="bfOut2" style="margin-top:12px"></div>
+            <p class="note" style="margin-top:10px">Both strengths must be in the same units. A 50× stock and 1× working buffer is the usual TAE case.</p>
+          </div>
+          <div class="card" style="grid-column:1/-1">
+            <h3>Buffer at a chosen pH</h3>
+            <div class="f2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px">
+              <div style="grid-column:1/-1"><label class="l" for="bfSys">Buffer system</label><select class="in" id="bfSys"></select></div>
+              <div><label class="l" for="bfPh">Target pH</label><input class="in" id="bfPh" value="8.0" inputmode="decimal"></div>
+              <div><label class="l" for="bfBc">Total concentration (mM)</label><input class="in" id="bfBc" value="50" inputmode="decimal"></div>
+              <div><label class="l" for="bfBv">Volume (mL)</label><input class="in" id="bfBv" value="500" inputmode="decimal"></div>
+            </div>
+            <div id="bfOut3" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+      <div id="bfP2" class="hidden">
+        <div class="card">
+          <h3>Scale a standard recipe</h3>
+          <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;max-width:420px">
+            <div><label class="l" for="bfRv">I want to make</label><input class="in" id="bfRv" value="500" inputmode="decimal"></div>
+            <div><label class="l" for="bfRu">Unit</label><select class="in" id="bfRu"><option value="mL" selected>mL</option><option value="L">L</option></select></div>
+          </div>
+        </div>
+        <div id="bfRecipes"></div>
+      </div>
+      <div id="bfP3" class="hidden">
+        <div class="card">
+          <h3>Antibiotics in plates and broth</h3>
+          <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;max-width:420px">
+            <div><label class="l" for="bfAv">Volume of medium</label><input class="in" id="bfAv" value="500" inputmode="decimal"></div>
+            <div><label class="l" for="bfAu">Unit</label><select class="in" id="bfAu"><option value="mL" selected>mL</option><option value="L">L</option></select></div>
+          </div>
+          <div id="bfAnti" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
     <section data-view="calc" class="hidden">
-      <div class="head"><div class="ic c-ca">🧮</div><div><h1>Lab Calculators</h1><p>Everyday wet-lab maths with units: answers update as you type.</p></div></div>
-      <div class="card" style="margin-bottom:16px"><input class="in" id="calcFind" placeholder="🔎 Find a calculator: dilution, primer, ligation, rpm…"></div>
+      <div class="head"><div class="ic c-ca" data-ic="calc"></div><div><h1>Lab Calculators</h1><p>Everyday wet-lab maths with units: answers update as you type.</p></div></div>
+      <div class="card" style="margin-bottom:16px"><input class="in" id="calcFind" placeholder="Find a calculator: dilution, primer, ligation, rpm…"></div>
       <div class="grid g2" id="calcGrid"></div>
     </section>
     <section data-view="help" class="hidden">
-      <div class="head"><div class="ic c-ac">❓</div><div><h1>Help &amp; FAQ</h1><p>Quick answers for students and teachers. New here? Start with the Workbench example, then send it to Primer Studio.</p></div></div>
+      <div class="head"><div class="ic c-ac" data-ic="help"></div><div><h1>Help &amp; FAQ</h1><p>Quick answers for students and teachers. New here? Start with the Workbench example, then send it to Primer Studio.</p></div></div>
       <div class="grid g2">
         <div class="card"><h3>A first 5-minute tour</h3><ol class="steps"><li>Open <a href="#/workbench">Sequence Workbench</a> and tap <b>Example: GFP</b>, then <b>Analyse</b>.</li><li>Tap <b>Send to Primer Studio</b> and press <b>Get primers</b>.</li><li>Open <a href="#/wiki">Bacillus Wiki</a> and pick <b>spo0A</b> to see a full gene page.</li><li>Load <b>1GFL</b> in <a href="#/structure">3D Structures</a> and spin it.</li><li>Sign in under <a href="#/account">Account</a> to keep what you save.</li></ol></div>
         <div class="card"><h3>Frequently asked</h3>
@@ -450,12 +522,12 @@
           <details class="faq"><summary>Literature shows "via PubMed". Why?</summary><p>Koshika searches Europe PMC first. If it is slow or unreachable on your network, PubMed at NCBI answers instead, so you always get papers.</p></details>
           <details class="faq"><summary>I forgot my password.</summary><p>Go to <a href="#/account">Account</a>, type your email and tap <b>Forgot password?</b>. A reset link will be emailed to you.</p></details>
         </div>
-        <div class="card"><h3>Works on any phone</h3><p>Add Koshika to your home screen: in Chrome tap <b>⋮ → Add to Home screen</b>; on iPhone tap <b>Share → Add to Home Screen</b>. Use <b>🎨 Appearance</b> (top right) for dark mode, colours and bigger text.</p></div>
+        <div class="card"><h3>Works on any phone</h3><p>Add Koshika to your home screen: in Chrome tap <b>⋮ → Add to Home screen</b>; on iPhone tap <b>Share → Add to Home Screen</b>. Use <b><span class="bi" data-ic="palette"></span>Appearance</b> (top right) for dark mode, colours and bigger text.</p></div>
         <div class="card"><h3>Report a problem or idea</h3><p>Open an issue on <a href="https://github.com/renaldibosco/koshika/issues" target="_blank" rel="noopener">GitHub</a>, or tell the Department of Biotechnology team. Screenshots help.</p></div>
       </div>
     </section>
     <section data-view="privacy" class="hidden">
-      <div class="head"><div class="ic c-ac">🔒</div><div><h1>Privacy &amp; Terms</h1><p>Plain-language summary. Last updated 8 December 2026.</p></div></div>
+      <div class="head"><div class="ic c-ac" data-ic="privacy"></div><div><h1>Privacy &amp; Terms</h1><p>Plain-language summary. Last updated 8 December 2026.</p></div></div>
       <div class="grid g2">
         <div class="card"><h3>What Koshika stores</h3><ul><li><b>Without an account:</b> nothing on our servers. Your saved items, recent BLAST results and appearance settings stay in your own browser.</li><li><b>With an account:</b> your email address, an encrypted password (handled by Supabase), and the items you choose to save.</li><li>No ads, no tracking scripts, no selling of data.</li></ul></div>
         <div class="card"><h3>Who else sees your searches</h3><p>The sequences and words you search are sent to the public services that answer them: NCBI (USA), Europe PMC (UK), RCSB PDB (USA) and SubtiWiki (Germany). Do not paste confidential or unpublished patient data.</p></div>
@@ -463,30 +535,32 @@
         <div class="card"><h3>Terms of use</h3><ul><li>Koshika is provided free, as is, for learning and research. Check important results with the original tools before lab work or publication.</li><li>Please do not overload the service with automated scripts.</li><li>Data belongs to its original providers; cite them.</li><li>Code is MIT-licensed: <a href="https://github.com/renaldibosco/koshika" target="_blank" rel="noopener">github.com/renaldibosco/koshika</a>.</li></ul></div>
       </div>
     </section>
-    <footer class="site-foot"><span>© 2026 Koshika · Free &amp; open source</span><span class="sp"></span><a href="#/help">Help</a><a href="#/privacy">Privacy &amp; Terms</a><a href="#/about">References</a><a href="https://github.com/renaldibosco/koshika" target="_blank" rel="noopener">GitHub</a></footer>
+    <footer class="site-foot"><span>© 2026 Koshika · MIT licence · <span id="footVer"></span></span><span class="sp"></span><a href="#/help">Help</a><a href="#/privacy">Privacy &amp; Terms</a><a href="#/about">References &amp; citation</a><a href="https://github.com/renaldibosco/koshika" target="_blank" rel="noopener">Source code</a></footer>
   </main>
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/config.js?v=20261210c"></script>
-<script src="js/seq.js?v=20261210c"></script>
-<script src="js/core.js?v=20261210c"></script>
-<script src="js/home.js?v=20261210c"></script>
-<script src="js/workbench.js?v=20261210c"></script>
-<script src="js/search.js?v=20261210c"></script>
-<script src="js/blast.js?v=20261210c"></script>
-<script src="js/literature.js?v=20261210c"></script>
-<script src="js/wiki.js?v=20261210c"></script>
-<script src="js/gel.js?v=20261210c"></script>
-<script src="js/calc.js?v=20261210c"></script>
-<script src="js/plasmid.js?v=20261210c"></script>
-<script src="js/stats.js?v=20261210c"></script>
-<script src="js/align.js?v=20261210c"></script>
-<script src="js/protein.js?v=20261210c"></script>
-<script src="js/assay.js?v=20261210c"></script>
-<script src="js/structure.js?v=20261210c"></script>
-<script src="js/primerview.js?v=20261210c"></script>
-<script src="js/account.js?v=20261210c"></script>
+<script src="js/icons.js?v=20261210d"></script>
+<script src="js/config.js?v=20261210d"></script>
+<script src="js/seq.js?v=20261210d"></script>
+<script src="js/core.js?v=20261210d"></script>
+<script src="js/home.js?v=20261210d"></script>
+<script src="js/workbench.js?v=20261210d"></script>
+<script src="js/search.js?v=20261210d"></script>
+<script src="js/blast.js?v=20261210d"></script>
+<script src="js/literature.js?v=20261210d"></script>
+<script src="js/wiki.js?v=20261210d"></script>
+<script src="js/gel.js?v=20261210d"></script>
+<script src="js/calc.js?v=20261210d"></script>
+<script src="js/plasmid.js?v=20261210d"></script>
+<script src="js/stats.js?v=20261210d"></script>
+<script src="js/align.js?v=20261210d"></script>
+<script src="js/protein.js?v=20261210d"></script>
+<script src="js/assay.js?v=20261210d"></script>
+<script src="js/buffer.js?v=20261210d"></script>
+<script src="js/structure.js?v=20261210d"></script>
+<script src="js/primerview.js?v=20261210d"></script>
+<script src="js/account.js?v=20261210d"></script>
 <script>Koshika.start();</script>
 </body>
 </html>
