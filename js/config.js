@@ -1,4 +1,4 @@
-window.KOSHIKA_V = "20261210x";   // cache tag for lazily loaded benches
+window.KOSHIKA_V = "20261210y";   // cache tag for lazily loaded benches
 // Koshika settings.
 // To turn on accounts, create a free Supabase project and paste its URL and anon (public) key below.
 // The anon key is safe to publish: database Row Level Security keeps each user's data private.
