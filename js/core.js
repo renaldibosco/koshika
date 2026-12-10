@@ -176,6 +176,41 @@
       };
       el.querySelector(".x").focus();
     };
+    // Quick switch: press / or Ctrl-K anywhere and type a few letters of a bench name.
+    function quick() {
+      if (document.querySelector(".qs")) return;
+      var el = document.createElement("div"); el.className = "qs"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Go to a bench");
+      var keys = Object.keys(NAMES);
+      el.innerHTML = '<div class="qsbox"><input class="in" id="qsIn" placeholder="Go to a bench…" autocomplete="off"><div class="qslist" id="qsList"></div><p class="hint">Enter to open · Esc to close</p></div>';
+      document.body.appendChild(el);
+      var sel = 0, shown = keys;
+      function draw() {
+        var q = K.$("qsIn").value.trim().toLowerCase();
+        shown = keys.filter(function (k) { return !q || NAMES[k].toLowerCase().indexOf(q) >= 0 || k.indexOf(q) >= 0; });
+        if (sel >= shown.length) sel = 0;
+        K.$("qsList").innerHTML = shown.map(function (k, i) {
+          return '<button class="qsrow' + (i === sel ? " on" : "") + '" data-go="' + k + '"><span class="dot" data-ic="' + k + '"></span>' + K.esc(NAMES[k]) + "</button>";
+        }).join("") || '<p class="hint" style="padding:10px 4px">Nothing matches that.</p>';
+        if (K.fillIcons) K.fillIcons(K.$("qsList"));
+      }
+      function close() { el.remove(); document.removeEventListener("keydown", nav); }
+      function go(k) { close(); location.hash = "#/" + k; }
+      function nav(e) {
+        if (e.key === "Escape") return close();
+        if (e.key === "ArrowDown") { sel = Math.min(shown.length - 1, sel + 1); draw(); e.preventDefault(); }
+        if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); }
+        if (e.key === "Enter" && shown[sel]) { go(shown[sel]); e.preventDefault(); }
+      }
+      document.addEventListener("keydown", nav);
+      el.onclick = function (e) { if (e.target === el) return close(); var b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); };
+      K.$("qsIn").oninput = function () { sel = 0; draw(); };
+      draw(); K.$("qsIn").focus();
+    }
+    document.addEventListener("keydown", function (e) {
+      var t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+      if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); return quick(); }
+      if (e.key === "/" && !typing) { e.preventDefault(); quick(); }
+    });
     K.$("menuBtn").onclick = function () {
       K.$("rail").classList.add("open"); var s = document.createElement("div"); s.className = "scrim"; document.body.appendChild(s);
       s.onclick = function () { K.$("rail").classList.remove("open"); s.remove(); };

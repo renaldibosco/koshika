@@ -1,0 +1,6 @@
+# Koshika — India's Dry Laboratory
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://koshika-dun.vercel.app/sitemap.xml

@@ -264,3 +264,23 @@ ul.chk li.no{color:var(--ink)}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;vertical-align:middle;margin-left:6px}
 .tag.pred{background:#fef3c7;color:#92400e}
 [data-theme=dark] .tag.pred{background:#78350f;color:#fde68a}
+
+/* quick switch */
+.qs{position:fixed;inset:0;background:rgba(8,11,25,.5);backdrop-filter:blur(3px);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px}
+.qsbox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(8,11,25,.35);width:min(520px,100%);padding:14px}
+.qslist{max-height:46vh;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.qsrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:11px;padding:9px 10px;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.qsrow:hover,.qsrow.on{background:var(--soft)}
+.qsrow .dot{color:var(--brand)}
+.qsbox .hint{margin-top:10px;font-size:12px;color:var(--mute)}
+
+/* printing a bench for a record book */
+@media print{
+  #rail,.topbar,.site-foot,.ap,.qs,#heroHelix,.cta,.trust,.steps,.sechead{display:none!important}
+  .main{padding:0!important}
+  body{background:#fff}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #d7dbe8}
+  canvas{max-width:100%!important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#666}
+  .head h1{font-size:20px}
+}

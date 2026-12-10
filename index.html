@@ -21,7 +21,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210f">
+<link rel="stylesheet" href="css/app.css?v=20261210g">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Koshika",
+  "alternateName": "Koshika: India's Dry Laboratory",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Bioinformatics",
+  "operatingSystem": "Any, in a web browser",
+  "url": "https://koshika-dun.vercel.app/",
+  "description": "A free dry laboratory in the browser: DNA and protein sequence analysis, PCR primer design, BLAST, plasmid maps, gel simulation, phylogenetic trees, statistics and laboratory calculators. Built in India, works on a phone.",
+  "inLanguage": ["en", "ta", "hi"],
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "author": { "@type": "Person", "name": "Paul Renaldi" },
+  "softwareVersion": "1.0",
+  "codeRepository": "https://github.com/renaldibosco/koshika",
+  "featureList": [
+    "DNA, RNA and protein sequence analysis",
+    "PCR primer design by the Primer3 method",
+    "BLAST search against NCBI",
+    "Plasmid maps and cloning plan checking",
+    "Agarose gel simulation",
+    "Multiple sequence alignment and phylogenetic trees",
+    "Protein molecular weight, isoelectric point and hydropathy",
+    "qPCR relative expression and growth curve analysis",
+    "Buffer and media recipes",
+    "Statistics with t-test and ANOVA"
+  ]
+}
+</script>
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -557,6 +589,8 @@
           <details class="faq"><summary>Why is the pI here slightly different from ExPASy?</summary><p>Because a pI depends on the table of pKa values used for the charged side chains, and different programs use different published tables. Koshika uses the standard set and names it on screen. A gap of a few tenths of a pH unit between tools is normal; what matters is that you quote which tool and table you used. The molecular weight and the extinction coefficient do not vary this way, and should match other programs exactly.</p></details>
           <details class="faq"><summary>Which qPCR method does Assay Analysis use?</summary><p>The 2<sup>−ΔΔCt</sup> method of Livak and Schmittgen (2001). It assumes your target and your reference gene amplify at the same, near-perfect efficiency, which is why the Standard curve tab is there: run a dilution series for each primer pair and check both land between 90% and 110%. If they differ a lot, the fold change from this method will be wrong and you should use the Pfaffl method, which corrects for efficiency.</p></details>
           <details class="faq"><summary>Can I use Koshika in Tamil or Hindi?</summary><p>Yes, partly. Open <b>Appearance</b> at the top of the page and choose தமிழ் or हिन्दी. The navigation, the home page and the common buttons change language. The benches themselves stay in English on purpose: gene names, enzyme names, GC content, Tm and the rest are the same words in every laboratory in the world, and a student who learns them in English can read a paper, a kit insert or a supplier's catalogue. Translating them would make the site harder to use later, not easier.</p></details>
+          <details class="faq"><summary>Is there a faster way to move between benches?</summary><p>Press <b>/</b> anywhere on the page, or <b>Ctrl+K</b>, and type a few letters of the bench you want. Arrow keys move, Enter opens, Escape closes. On a phone, use the menu.</p></details>
+          <details class="faq"><summary>Can I print a result for my record book?</summary><p>Yes. Use your browser's print or "Save as PDF". The navigation, the footer and the decoration are left out automatically, so what prints is the bench and its results, and any web address in the text is printed in full so it can be followed on paper.</p></details>
           <details class="faq"><summary>Do I need an account?</summary><p>No. Every bench works without signing in. An account only keeps your saved sequences, primers and results across phone and PC.</p></details>
           <details class="faq"><summary>Can I use Koshika results in my project or thesis?</summary><p>Yes. Cite the original methods and databases listed under <a href="#/about">References</a>, and the accession numbers of the sequences you used.</p></details>
           <details class="faq"><summary>Literature shows "via PubMed". Why?</summary><p>Koshika searches Europe PMC first. If it is slow or unreachable on your network, PubMed at NCBI answers instead, so you always get papers.</p></details>
@@ -580,28 +614,28 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/icons.js?v=20261210f"></script>
-<script src="js/lang.js?v=20261210f"></script>
-<script src="js/config.js?v=20261210f"></script>
-<script src="js/seq.js?v=20261210f"></script>
-<script src="js/core.js?v=20261210f"></script>
-<script src="js/home.js?v=20261210f"></script>
-<script src="js/workbench.js?v=20261210f"></script>
-<script src="js/search.js?v=20261210f"></script>
-<script src="js/blast.js?v=20261210f"></script>
-<script src="js/literature.js?v=20261210f"></script>
-<script src="js/wiki.js?v=20261210f"></script>
-<script src="js/gel.js?v=20261210f"></script>
-<script src="js/calc.js?v=20261210f"></script>
-<script src="js/plasmid.js?v=20261210f"></script>
-<script src="js/stats.js?v=20261210f"></script>
-<script src="js/align.js?v=20261210f"></script>
-<script src="js/protein.js?v=20261210f"></script>
-<script src="js/assay.js?v=20261210f"></script>
-<script src="js/buffer.js?v=20261210f"></script>
-<script src="js/structure.js?v=20261210f"></script>
-<script src="js/primerview.js?v=20261210f"></script>
-<script src="js/account.js?v=20261210f"></script>
+<script src="js/icons.js?v=20261210g"></script>
+<script src="js/lang.js?v=20261210g"></script>
+<script src="js/config.js?v=20261210g"></script>
+<script src="js/seq.js?v=20261210g"></script>
+<script src="js/core.js?v=20261210g"></script>
+<script src="js/home.js?v=20261210g"></script>
+<script src="js/workbench.js?v=20261210g"></script>
+<script src="js/search.js?v=20261210g"></script>
+<script src="js/blast.js?v=20261210g"></script>
+<script src="js/literature.js?v=20261210g"></script>
+<script src="js/wiki.js?v=20261210g"></script>
+<script src="js/gel.js?v=20261210g"></script>
+<script src="js/calc.js?v=20261210g"></script>
+<script src="js/plasmid.js?v=20261210g"></script>
+<script src="js/stats.js?v=20261210g"></script>
+<script src="js/align.js?v=20261210g"></script>
+<script src="js/protein.js?v=20261210g"></script>
+<script src="js/assay.js?v=20261210g"></script>
+<script src="js/buffer.js?v=20261210g"></script>
+<script src="js/structure.js?v=20261210g"></script>
+<script src="js/primerview.js?v=20261210g"></script>
+<script src="js/account.js?v=20261210g"></script>
 <script>Koshika.start();</script>
 </body>
 </html>
