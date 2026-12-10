@@ -156,11 +156,14 @@
   function links() {
     var name = (R.sample || R.file || "read").replace(/\.ab1$/i, "");
     $("sgqOut").innerHTML =
-      '<div class="row"><button class="btn sm" id="sgqWb">Send to Workbench</button><button class="btn sm line" id="sgqBl">Send to BLAST</button><button class="btn sm line" id="sgqFa">Download FASTA</button><button class="btn sm alt" id="sgqSave">Save</button></div>' +
+      '<div class="row"><button class="btn sm" id="sgqMb">Identify the organism</button><button class="btn sm line" id="sgqWb">Send to Workbench</button><button class="btn sm line" id="sgqBl">Send to BLAST</button><button class="btn sm line" id="sgqFa">Download FASTA</button><button class="btn sm alt" id="sgqSave">Save</button></div>' +
       '<label class="chip" style="margin-top:12px;display:inline-block"><input type="checkbox" id="sgqTrimmed" checked> Use the trimmed sequence</label>' +
       '<textarea class="in mono" id="sgqSeq" rows="5" readonly style="margin-top:10px"></textarea>';
     var fill = function () { $("sgqSeq").value = Seq.fasta(name, seqOut($("sgqTrimmed").checked)); };
     $("sgqTrimmed").onchange = fill; fill();
+    // The commonest reason a department sends a sample out at all is to name the organism,
+    // so that route is the first button rather than something to be assembled by hand.
+    $("sgqMb").onclick = function () { K.handoff("microbe", { seq: $("sgqSeq").value }); };
     $("sgqWb").onclick = function () { K.handoff("workbench", { seq: $("sgqSeq").value }); };
     $("sgqBl").onclick = function () { K.handoff("blast", { seq: $("sgqSeq").value }); };
     $("sgqFa").onclick = function () { K.download(name + ".fasta", $("sgqSeq").value); };
