@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261209e">
+<link rel="stylesheet" href="css/app.css?v=20261210a">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -40,6 +40,8 @@
       <a href="#/structure"><span class="dot">🧊</span>3D Structures</a>
       <a href="#/gel"><span class="dot">🧫</span>Gel Simulator</a>
       <a href="#/calc"><span class="dot">🧮</span>Lab Calculators</a>
+      <a href="#/plasmid"><span class="dot">🧷</span>Plasmid Studio</a>
+      <a href="#/stats"><span class="dot">📊</span>Stats &amp; Graphs</a>
       <div class="sec">Knowledge</div>
       <a href="#/search"><span class="dot">🔎</span>NCBI Search</a>
       <a href="#/wiki"><span class="dot">🦠</span>Bacillus Wiki</a>
@@ -67,7 +69,7 @@
         <div class="row"><a class="btn" href="#/workbench">🧪 Open the Workbench</a><a class="btn ghost" href="#/primer">🧬 Design primers</a></div>
       </div>
       <div class="grid g4" style="margin-top:22px">
-        <div class="stat"><b>9</b><span>lab benches in one place</span></div>
+        <div class="stat"><b>11</b><span>lab benches in one place</span></div>
         <div class="stat"><b>₹0</b><span>free for every student</span></div>
         <div class="stat"><b>NCBI · EBI · PDB</b><span>live public data</span></div>
         <div class="stat"><b>📱 + 💻</b><span>phone and PC</span></div>
@@ -222,6 +224,79 @@
         </div>
       </div>
     </section>
+    <section data-view="plasmid" class="hidden">
+      <div class="head"><div class="ic c-pl">🧷</div><div><h1>Plasmid Studio</h1><p>Draw a map of your plasmid, see which enzymes cut it once, and check a cloning plan before you spend on primers and enzymes.</p></div></div>
+      <div class="grid gelgrid">
+        <div>
+          <div class="card">
+            <h3>1. Your plasmid or vector</h3>
+            <label class="l" for="plSeq" style="margin-top:10px">DNA sequence, FASTA or GenBank</label>
+            <textarea class="in mono" id="plSeq" rows="5" placeholder="Paste the full plasmid sequence here"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn" id="plLoad">Draw map</button><button class="btn line" id="plEx">Example</button></div>
+            <label class="chip" style="margin-top:10px;display:inline-block"><input type="checkbox" id="plCirc" checked> Circular plasmid</label>
+            <label class="chip" style="margin-top:10px;display:inline-block"><input type="checkbox" id="plPrint"> Printable (white)</label>
+            <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+              <div><label class="l" for="plOrf">Show ORFs of at least</label><select class="in" id="plOrf"><option value="30">30 aa</option><option value="60" selected>60 aa</option><option value="100">100 aa</option><option value="200">200 aa</option></select></div>
+              <div><label class="l" for="plRot">Rotate map</label><input class="in" type="range" id="plRot" min="0" max="359" value="0"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>2. Your insert (the gene going in)</h3>
+            <label class="l" for="plIns" style="margin-top:10px">Insert sequence or FASTA</label>
+            <textarea class="in mono" id="plIns" rows="4" placeholder="Paste the PCR product or gene you want to clone"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn" id="plInsLoad">Load insert</button></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>3. Cloning plan</h3>
+            <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+              <div><label class="l" for="plE1">Enzyme 1</label><select class="in" id="plE1"></select></div>
+              <div><label class="l" for="plE2">Enzyme 2</label><select class="in" id="plE2"></select></div>
+            </div>
+            <div class="row" style="margin-top:12px"><button class="btn" id="plPlanBtn">Check this plan</button><button class="btn alt" id="plSuggest">✨ Pick enzymes for me</button></div>
+            <div id="plPlan" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="padding:14px">
+            <div style="border-radius:14px;overflow:hidden;display:flex;justify-content:center"><canvas id="plCanvas" role="img" aria-label="Plasmid map"></canvas></div>
+            <div class="row" style="margin-top:12px"><button class="btn sm" id="plPng">⬇ Download map</button><button class="btn sm line" id="plGb">⬇ GenBank file</button><button class="btn sm line" id="plToWb">Open in Workbench</button></div>
+          </div>
+          <div class="card" style="margin-top:16px"><h3>At a glance</h3><div id="plStat" style="margin-top:10px"></div></div>
+          <div class="card" style="margin-top:16px"><h3>Restriction sites</h3><div id="plSites" style="margin-top:10px"></div></div>
+          <div class="card" style="margin-top:16px"><h3>Open reading frames</h3><div id="plFeat" style="margin-top:10px"></div></div>
+        </div>
+      </div>
+    </section>
+    <section data-view="stats" class="hidden">
+      <div class="head"><div class="ic c-sg">📊</div><div><h1>Stats &amp; Graphs</h1><p>Paste your readings and get mean, SD, SEM, 95% confidence interval, a t-test or ANOVA, and a chart you can put straight into a record book or report.</p></div></div>
+      <div class="grid gelgrid">
+        <div>
+          <div class="card">
+            <h3>Your readings</h3>
+            <p class="note" style="margin-top:6px">One group per line. Put the group name first, then a colon. For example:<br><span class="mono">Control: 12.1, 11.8, 12.6</span></p>
+            <textarea class="in mono" id="sgIn" rows="7" placeholder="Control: 12.1, 11.8, 12.6, 12.0&#10;Treated: 15.2, 14.8, 16.1, 15.5"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn" id="sgRun">Calculate</button><button class="btn line" id="sgEx">Example</button><button class="btn line" id="sgClear">Clear</button></div>
+            <label class="chip" style="margin-top:12px;display:inline-block"><input type="checkbox" id="sgPaired"> Paired (same samples measured twice: before/after)</label>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Chart</h3>
+            <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+              <div><label class="l" for="sgKind">Chart type</label><select class="in" id="sgKind"><option value="bar">Bar with error bars</option><option value="dot">Dot plot (every reading)</option><option value="line">Line through means</option></select></div>
+              <div><label class="l" for="sgErr">Error bars show</label><select class="in" id="sgErr"><option value="sem">SEM</option><option value="sd">SD</option><option value="ci">95% CI</option></select></div>
+              <div><label class="l" for="sgTitle">Chart title</label><input class="in" id="sgTitle" placeholder="e.g. Growth after 24 h"></div>
+              <div><label class="l" for="sgY">Y axis label</label><input class="in" id="sgY" placeholder="e.g. OD at 600 nm"></div>
+            </div>
+            <label class="chip" style="margin-top:12px;display:inline-block"><input type="checkbox" id="sgDots" checked> Show every reading as a dot</label>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="padding:14px">
+            <div style="background:#fff;border-radius:14px;display:flex;justify-content:center"><canvas id="sgCanvas" role="img" aria-label="Chart of your readings"></canvas></div>
+          </div>
+          <div class="card" style="margin-top:16px"><h3>Results</h3><div id="sgOut" style="margin-top:10px"></div></div>
+        </div>
+      </div>
+    </section>
     <section data-view="calc" class="hidden">
       <div class="head"><div class="ic c-ca">🧮</div><div><h1>Lab Calculators</h1><p>Everyday wet-lab maths with units: answers update as you type.</p></div></div>
       <div class="card" style="margin-bottom:16px"><input class="in" id="calcFind" placeholder="🔎 Find a calculator: dilution, primer, ligation, rpm…"></div>
@@ -235,6 +310,8 @@
           <details class="faq"><summary>Is Koshika free?</summary><p>Yes. Koshika is free and open source (MIT licence). The public databases it reads, NCBI, Europe PMC, RCSB PDB and SubtiWiki, are free too.</p></details>
           <details class="faq"><summary>Why does BLAST take minutes?</summary><p>BLAST runs on NCBI's own servers in the USA, shared by researchers worldwide, and NCBI asks sites to check a search at most once a minute. Use the 16S rRNA, RefSeq RNA or Swiss-Prot databases, or add an organism, for faster results. A running search survives closing the page, and repeat searches are instant.</p></details>
           <details class="faq"><summary>Are the primers the same as Primer3 / Primer-BLAST?</summary><p>Koshika follows Primer3's published method with Primer-BLAST's default settings: nearest-neighbour Tm (SantaLucia 1998), the same complementarity and penalty rules. Use <b>Specificity check</b> to confirm a pair against a genome at NCBI before ordering.</p></details>
+          <details class="faq"><summary>How accurate is the plasmid map and the cloning check?</summary><p>The map is drawn from your own sequence: positions, GC content and open reading frames are counted directly, and the restriction sites come from the 20 common enzymes listed in the Workbench. The cloning check tells you whether each enzyme cuts the vector exactly once and whether it would also cut inside your insert, and works out the sizes you should see on a gel. It does not know about methylation (Dam/Dcm), star activity, or which buffer suits a double digest, so confirm those with your enzyme supplier's chart before you digest.</p></details>
+          <details class="faq"><summary>Which statistical test does Stats &amp; Graphs use?</summary><p>Two groups give Welch's unpaired t-test, which does not assume both groups have the same spread; tick <b>paired</b> for before-and-after readings on the same samples. Three or more groups give a one-way ANOVA with pairwise comparisons, and the Bonferroni column is the p value to quote, because comparing many pairs at once raises the chance of a false positive. The p values are computed from the t and F distributions in your browser, not read from a printed table. For small or skewed data sets, ask your guide whether a non-parametric test suits better.</p></details>
           <details class="faq"><summary>Do I need an account?</summary><p>No. Every bench works without signing in. An account only keeps your saved sequences, primers and results across phone and PC.</p></details>
           <details class="faq"><summary>Can I use Koshika results in my project or thesis?</summary><p>Yes. Cite the original methods and databases listed under <a href="#/about">References</a>, and the accession numbers of the sequences you used.</p></details>
           <details class="faq"><summary>Literature shows "via PubMed". Why?</summary><p>Koshika searches Europe PMC first. If it is slow or unreachable on your network, PubMed at NCBI answers instead, so you always get papers.</p></details>
@@ -258,20 +335,22 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/config.js?v=20261209e"></script>
-<script src="js/seq.js?v=20261209e"></script>
-<script src="js/core.js?v=20261209e"></script>
-<script src="js/home.js?v=20261209e"></script>
-<script src="js/workbench.js?v=20261209e"></script>
-<script src="js/search.js?v=20261209e"></script>
-<script src="js/blast.js?v=20261209e"></script>
-<script src="js/literature.js?v=20261209e"></script>
-<script src="js/wiki.js?v=20261209e"></script>
-<script src="js/gel.js?v=20261209e"></script>
-<script src="js/calc.js?v=20261209e"></script>
-<script src="js/structure.js?v=20261209e"></script>
-<script src="js/primerview.js?v=20261209e"></script>
-<script src="js/account.js?v=20261209e"></script>
+<script src="js/config.js?v=20261210a"></script>
+<script src="js/seq.js?v=20261210a"></script>
+<script src="js/core.js?v=20261210a"></script>
+<script src="js/home.js?v=20261210a"></script>
+<script src="js/workbench.js?v=20261210a"></script>
+<script src="js/search.js?v=20261210a"></script>
+<script src="js/blast.js?v=20261210a"></script>
+<script src="js/literature.js?v=20261210a"></script>
+<script src="js/wiki.js?v=20261210a"></script>
+<script src="js/gel.js?v=20261210a"></script>
+<script src="js/calc.js?v=20261210a"></script>
+<script src="js/plasmid.js?v=20261210a"></script>
+<script src="js/stats.js?v=20261210a"></script>
+<script src="js/structure.js?v=20261210a"></script>
+<script src="js/primerview.js?v=20261210a"></script>
+<script src="js/account.js?v=20261210a"></script>
 <script>Koshika.start();</script>
 </body>
 </html>
