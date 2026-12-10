@@ -227,3 +227,36 @@ ul.chk li.no{color:var(--ink)}
 .bi svg{width:16px;height:16px;display:block}
 .mod .go{font-weight:600}
 .mod .go::after{content:" →";opacity:.6}
+
+/* landing page sections */
+.sechead{margin-bottom:14px}
+.sechead h2{font:800 25px/1.25 "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:var(--ink)}
+.sechead p{color:var(--mute);font-size:15px;margin-top:5px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.grid.g3{grid-template-columns:1fr}}
+.step{position:relative;padding-top:22px}
+.step .n{position:absolute;top:-14px;left:20px;width:34px;height:34px;border-radius:11px;background:var(--brand);color:var(--onbrand);display:flex;align-items:center;justify-content:center;font:800 16px/1 "Plus Jakarta Sans",Inter,sans-serif;box-shadow:0 6px 16px rgba(79,70,229,.3)}
+.trust{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:center}
+.trust h3{font-size:19px}
+.trust p{color:var(--ink2);font-size:14.5px;margin-top:6px}
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.src{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.src b{font-size:15px;color:var(--ink);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+@media(max-width:900px){.trust{grid-template-columns:1fr}.srcs{grid-template-columns:1fr}}
+.cta{background:linear-gradient(135deg,#1e1b4b,#0f766e);border-radius:20px;padding:34px 28px;color:#fff;text-align:center}
+.cta h2{font:800 27px/1.25 "Plus Jakarta Sans",Inter,system-ui,sans-serif}
+.cta p{color:#c7cdea;margin:8px auto 18px;max-width:560px;font-size:15px}
+.cta .row{justify-content:center}
+.cta .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+@media(max-width:700px){.cta{padding:26px 18px}.cta h2{font-size:22px}}
+
+/* page transitions */
+@media(prefers-reduced-motion:no-preference){
+  section[data-view]:not(.hidden){animation:viewin .26s ease both}
+  @keyframes viewin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .mod,.card{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+  .mod:hover{transform:translateY(-3px)}
+  #nav a{transition:background .15s ease,color .15s ease}
+  .btn{transition:transform .12s ease, box-shadow .15s ease, background .15s ease}
+  .btn:active{transform:translateY(1px)}
+}
