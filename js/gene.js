@@ -19,7 +19,18 @@
     ["gallus_gallus", "Chicken", "9031"],
     ["bos_taurus", "Cattle", "9913"],
     ["arabidopsis_thaliana", "Thale cress (Arabidopsis)", "3702"],
-    ["oryza_sativa", "Rice", "39947"]
+    ["oryza_sativa", "Rice", "39947"],
+    // Crops that matter here. Reactome has pathways only for the model species above, so the
+    // taxid is left empty for the rest and the pathway panel simply reports none, rather than
+    // asking Reactome a question it cannot answer.
+    ["triticum_aestivum", "Bread wheat", ""],
+    ["zea_mays", "Maize", ""],
+    ["sorghum_bicolor", "Sorghum (jowar)", ""],
+    ["setaria_italica", "Foxtail millet", ""],
+    ["vigna_radiata", "Mung bean (moong)", ""],
+    ["cajanus_cajan_gca000340665v2gb", "Pigeonpea (tur)", ""],
+    ["solanum_lycopersicum_gca000188115v5cm", "Tomato", ""],
+    ["musa_acuminata", "Banana", ""]
   ];
 
   var G = null;   // the gene currently shown
@@ -37,10 +48,13 @@
     G = null;
     K.loading($("gnOut"), "Looking up " + esc(sym) + " in Ensembl…");
     $("gnPath").innerHTML = "";
+    // Most crop genomes have gene IDs but no curated gene symbols, so Sobic.001G000100 or
+    // Os01g0100100 is what a reader actually has. Try the symbol first, then the ID.
     j(ENS + "/lookup/symbol/" + encodeURIComponent(sp) + "/" + encodeURIComponent(sym) + "?expand=1")
+      .catch(function () { return j(ENS + "/lookup/id/" + encodeURIComponent(sym) + "?expand=1"); })
       .then(function (g) {
         if (!g || !g.id) throw new Error("not found");
-        G = g; G.species = sp;
+        G = g; G.species = g.species || sp;
         show(g);
         return xrefs(g);
       })
@@ -48,7 +62,8 @@
         // Two very different causes look the same from here, so say both rather than guess.
         $("gnOut").innerHTML = '<div class="callout"><b>' + esc(sym) + "</b> did not come back from Ensembl for " + esc(name(sp)) + ".<br>" +
           "Either Ensembl has no gene by that name in this species, or the lookup could not reach Ensembl just now.<br>" +
-          "The same gene is often spelled differently per species: human <span class=\"mono\">TP53</span> is mouse <span class=\"mono\">Trp53</span>, and yeast genes look like <span class=\"mono\">ACT1</span>. If the spelling is right, try again in a moment.</div>";
+          "The same gene is often spelled differently per species: human <span class=\"mono\">TP53</span> is mouse <span class=\"mono\">Trp53</span>, and yeast genes look like <span class=\"mono\">ACT1</span>.<br>" +
+          "Most crop genomes have no gene names at all, only identifiers \u2014 for those, paste the identifier instead: <span class=\"mono\">Os01g0100100</span> for rice, <span class=\"mono\">AT3G52430</span> for Arabidopsis, <span class=\"mono\">Sobic.001G000100</span> for sorghum. An identifier is looked up whichever species is selected.</div>";
       });
   }
   function name(sp) { var m = SPECIES.filter(function (s) { return s[0] === sp; })[0]; return m ? m[1] : sp; }

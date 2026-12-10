@@ -124,7 +124,7 @@
     buffer: "What to weigh out for any buffer or medium, scaled to the volume you want, with standard recipes.",
     crispr: "Find CRISPR guide RNAs in a gene for SpCas9, SaCas9 or Cas12a, ranked on published rules, with the sequence to order.",
     sanger: "Open the .ab1 file a sequencing service sends back: chromatogram peaks, quality scores, end trimming and a clean sequence, all inside your browser.",
-    gene: "Look a gene up by name in human, mouse, zebrafish, yeast, Arabidopsis and more: location, transcripts, sequences and pathways.",
+    gene: "Look a gene up in nineteen species including wheat, maize, sorghum, millet and pulses: location, transcripts, sequences and pathways. Crop genomes can be searched by identifier.",
     search: "Search NCBI nucleotide, protein, gene and PubMed from one box.",
     wiki: "Live gene pages for Bacillus subtilis 168, with sequence, protein and function from SubtiWiki.",
     literature: "Search 40 million papers through Europe PMC, with open-access full text where it exists.",

@@ -27,7 +27,7 @@ Most of these work out the answer on your own device, which means they work with
 | ✂️ CRISPR Designer | Guide RNAs for SpCas9, SaCas9 or Cas12a, scored only on rules you can check, with every point explained | your device |
 | 📉 Sanger Viewer | Opens the `.ab1` a sequencing service emails back: chromatogram, quality scores, end trimming, clean sequence | your device |
 | 🧊 3D Structures | Any PDB ID or your own `.pdb`, cartoon/stick/sphere/surface, spin | RCSB PDB + 3Dmol.js |
-| 🧭 Gene Explorer | Genes in 11 species: location, transcripts, sequences, then the UniProt protein and its Reactome pathways | Ensembl, UniProt, Reactome |
+| 🧭 Gene Explorer | Genes in 19 species — model organisms plus wheat, maize, sorghum, foxtail millet, mung bean, pigeonpea, tomato and banana — by name or by identifier; location, transcripts, sequences, then the UniProt protein and its Reactome pathways | Ensembl, UniProt, Reactome |
 | 🔎 NCBI Search | Nucleotide, Protein, Gene, PubMed; open results in the Workbench or Primer Studio | NCBI E-utilities |
 | 🧬 Bacillus Wiki | Live gene pages for *B. subtilis* 168: function, regulation, sequence, papers | SubtiWiki (Göttingen) |
 | 📚 Literature | 40M+ papers, open-access filter, abstracts, full text where it exists | Europe PMC, PubMed fallback |
@@ -100,7 +100,7 @@ tools/bump.sh 20261211c
 ## Roadmap
 
 - A permanent DOI, so a figure made here can be cited properly
-- Indian crop and pathogen genomes beyond the eleven species in Gene Explorer
+- Chickpea, pearl millet and finger millet, once Ensembl Plants carries them (checked: it does not yet)
 - Practicals in Tamil
 - Lab-tested primer database from Indian labs
 - Thesis library for Indian colleges
