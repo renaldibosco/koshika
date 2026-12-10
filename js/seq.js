@@ -104,5 +104,9 @@
   function colour(seq) {
     return seq.replace(/[ACGT]/g, function (b) { return '<span class="s' + b + '">' + b + "</span>"; });
   }
-  window.Seq = { parse: parse, clean: clean, kind: kind, complement: complement, revcomp: revcomp, translate: translate, counts: counts, gc: gc, dnaMass: dnaMass, proteinMass: proteinMass, gcWindow: gcWindow, orfs: orfs, sites: sites, fasta: fasta, genbank: genbank, colour: colour, ENZ: ENZ };
+  // One shared example, so the Workbench, Primer Studio and Protein Properties all
+  // analyse exactly the same sequence and can be checked against each other.
+  var GFP = ">GFP Aequorea victoria green fluorescent protein\nATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCCTGACCTACGGCGTGCAGTGCTTCAGCCGCTACCCCGACCACATGAAGCAGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCAACTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTACAACAGCCACAACGTCTATATCATGGCCGACAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCCGCCACAACATCGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCACCCAGTCCGCCCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCGTGACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAGTAA";
+
+  window.Seq = { GFP: GFP, parse: parse, clean: clean, kind: kind, complement: complement, revcomp: revcomp, translate: translate, counts: counts, gc: gc, dnaMass: dnaMass, proteinMass: proteinMass, gcWindow: gcWindow, orfs: orfs, sites: sites, fasta: fasta, genbank: genbank, colour: colour, ENZ: ENZ };
 })();

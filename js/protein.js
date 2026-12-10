@@ -157,7 +157,7 @@
 
   // The same GFP the Workbench uses, so the two benches can be checked against each other.
   // Pasting DNA is fine: it is translated before the protein numbers are worked out.
-  function example() { return K.GFP || ""; }
+  function example() { return Seq.GFP || ""; }
 
   function load(text) {
     var r = Seq.parse(text)[0];

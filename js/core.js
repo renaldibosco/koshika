@@ -107,6 +107,32 @@
     privacy: "What Koshika stores, what it does not, and how to delete it."
   };
   K.views = {};
+
+  // Benches load the first time you open them. The home page then needs about a quarter
+  // of the javascript it used to, which is the difference between opening and not opening
+  // on a weak mobile connection.
+  var LAZY = {
+    workbench: "workbench", primer: "primerview", search: "search", blast: "blast",
+    literature: "literature", wiki: "wiki", structure: "structure", gel: "gel",
+    calc: "calc", plasmid: "plasmid", stats: "stats", align: "align",
+    protein: "protein", assay: "assay", buffer: "buffer", gene: "gene"
+  };
+  var pending = {};
+  function ensure(v) {
+    if (K.views[v] || !LAZY[v]) return Promise.resolve();
+    if (pending[v]) return pending[v];
+    pending[v] = new Promise(function (ok, fail) {
+      var s = document.createElement("script");
+      s.src = "js/" + LAZY[v] + ".js?v=" + (window.KOSHIKA_V || "1");
+      s.onload = function () {
+        try { if (K.views[v] && K.views[v].init) K.views[v].init(); } catch (e) { console.error(v, e); }
+        ok();
+      };
+      s.onerror = function () { pending[v] = null; fail(new Error("offline")); };
+      document.head.appendChild(s);
+    });
+    return pending[v];
+  }
   function route() {
     var parts = (location.hash.replace(/^#\/?/, "") || "home").split("/");
     var v = NAMES[parts[0]] ? parts[0] : "home";
@@ -121,8 +147,20 @@
     if (K.fillIcons) K.fillIcons();
     if (K.lang && v === "home") try { K.lang.apply(K.lang.get()); } catch (e) {}
     K.$("rail").classList.remove("open"); var sc = document.querySelector(".scrim"); if (sc) sc.remove();
-    if (K.views[v] && K.views[v].show) K.views[v].show(parts.slice(1));
     window.scrollTo(0, 0);
+    var sec = document.querySelector('[data-view="' + v + '"]');
+    if (!K.views[v] && LAZY[v] && sec) sec.classList.add("loadingview");
+    ensure(v).then(function () {
+      if (sec) sec.classList.remove("loadingview");
+      if (K.views[v] && K.views[v].show) K.views[v].show(parts.slice(1));
+      if (K.fillIcons) K.fillIcons(sec || document);
+    }).catch(function () {
+      if (sec) {
+        sec.classList.remove("loadingview");
+        var box = sec.querySelector(".card");
+        if (box) K.error(box, "This bench could not be downloaded. You may be offline: the pages you have already opened still work, and this one will load when the connection returns.");
+      }
+    });
   }
   // version, shown on the About page and in the footer so a figure can be traced to a build
   K.version = (window.KOSHIKA_CONFIG && window.KOSHIKA_CONFIG.version) || "1.0";

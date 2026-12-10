@@ -2,6 +2,16 @@
   "use strict";
   var K = window.Koshika, $ = K.$, esc = K.esc, CFG = K.cfg;
   var sb = null, libP = null;
+  // true when Supabase has a saved session on this device, so the library is worth loading
+  function hasSession() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("sb-") === 0 && localStorage.getItem(k)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
   var A = K.account = { user: null };
   var ICON = { sequence: "🧪", nuccore: "🧬", protein: "🔷", gene: "🦠", paper: "📄", blast: "🎯", structure: "🧊", primer: "🧬" };
 
@@ -182,7 +192,21 @@
       var toAccount = function () { if (A.fromLink) { A.fromLink = false; history.replaceState(null, "", location.pathname + "#/account"); window.dispatchEvent(new HashChangeEvent("hashchange")); } };
       if (!enabled()) return toAccount();
       var boot = function () { client().then(function (c) { return c.auth.getSession(); }).then(function (r) { setUser(r.data.session && r.data.session.user); }).catch(function () {}).then(toAccount); };
-      if (A.fromLink || !window.requestIdleCallback) boot(); else requestIdleCallback(boot, { timeout: 2500 });
+      // The sign-in library is 108 KB. Somebody who has never signed in does not need it,
+      // and on slow mobile data that is most of the wait. So it loads only when there is a
+      // saved session to restore, when a reset or confirmation link brought them here, or
+      // when they actually open the Account page.
+      if (A.fromLink || hasSession()) { if (!window.requestIdleCallback) boot(); else requestIdleCallback(boot, { timeout: 2500 }); }
+      else {
+        var once = function () {
+          if (location.hash.indexOf("#/account") !== 0) return;
+          window.removeEventListener("hashchange", once);
+          boot();
+        };
+        window.addEventListener("hashchange", once);
+        A.bootIfNeeded = function () { window.removeEventListener("hashchange", once); boot(); };
+        once();
+      }
     },
     show: render
   };

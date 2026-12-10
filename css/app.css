@@ -2,13 +2,13 @@
    VOICE: a premium, calm scientific instrument; generous and readable
    IDEA: every module is a "bench" in one well-lit lab, each with its own colour
    COLOUR: paper #f6f7fb, ink #0f172a, indigo→teal brand, saffron accent (India)
-   TYPE: Plus Jakarta Sans (headings), Inter (body), JetBrains Mono (sequences)
+   TYPE: Plus Jakarta Sans (headings), Inter (body), the system monospace (sequences)
    LAYOUT: left bench rail on desktop, top bar + drawer on phones */
 :root{
   --bg:#f5f6fb;--card:#ffffff;--ink:#0f172a;--ink2:#334155;--mute:#64748b;--line:#e3e7f0;--line2:#eef1f7;
   --brand:#4338ca;--brandrgb:67,56,202;--onbrand:#fff;--r1:#1e1b4b;--r2:#312e81;--r3:#134e4a;--brand2:#0d9488;--saffron:#f59e0b;--rose:#e11d48;--green:#16a34a;--blue:#2563eb;--violet:#7c3aed;--amber:#d97706;
   --soft:#eef2ff;--shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
-  --r:18px;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:18px;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --A:#16a34a;--T:#e11d48;--G:#d97706;--C:#2563eb;
 }
 :root[data-theme=dark]{--bg:#0b1020;--card:#121933;--ink:#e8ecf8;--ink2:#c7cfe4;--mute:#93a0bd;--line:#26304f;--line2:#1b2340;--soft:#1e2450;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}
@@ -284,3 +284,9 @@ ul.chk li.no{color:var(--ink)}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;color:#666}
   .head h1{font-size:20px}
 }
+
+.loadingview{opacity:.45}
+.loadingview::after{content:"";position:fixed;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--brand),transparent);animation:bar 1s linear infinite}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+.empty .big svg{width:40px;height:40px;color:var(--mute);margin:0 auto 8px}
