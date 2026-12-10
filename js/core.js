@@ -107,7 +107,7 @@
     wiki: "Live gene pages for Bacillus subtilis 168, with sequence, protein and function from SubtiWiki.",
     literature: "Search 40 million papers through Europe PMC, with open-access full text where it exists.",
     microbe: "Identify a bacterium from its 16S rRNA sequence against NCBI type strains, with the published identity thresholds and an honest account of what 16S cannot settle.",
-    teach: "Ten ready-made dry-lab practicals for a biotechnology class, each with the steps, the expected answer and a question to discuss. Free to print and adapt.",
+    teach: "Eleven ready-made dry-lab practicals for a biotechnology class, each with the steps, the expected answer and a question to discuss. Free to print and adapt.",
     account: "Your saved sequences, primers and results, available on any device.",
     about: "Who built Koshika, the methods it follows, and how to cite it.",
     help: "How to use each bench, and answers to common questions.",

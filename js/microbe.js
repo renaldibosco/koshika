@@ -123,6 +123,9 @@
         var rid = (html.match(/RID = (\S+)/) || [])[1];
         if (!rid) throw new Error("NCBI did not accept the search");
         status("Running at NCBI · request " + rid, true);
+        // NCBI can take a quarter of an hour at its busiest. Remember the request so that
+        // closing the page, or coming back tomorrow, picks it up instead of starting again.
+        K.store.set("microbePending", { rid: rid, ck: ck, t: Date.now(), q: $("mbIn").value.slice(0, 20000) });
         wait(rid, ck, 20, Date.now());
       })
       .catch(fail);
@@ -142,10 +145,7 @@
       if (left-- > 0) { timer = setTimeout(tick, 1000); return; }
       K.net(URL_ + "?" + form({ CMD: "Get", FORMAT_OBJECT: "SearchInfo", RID: rid }), { proxy: true }).then(function (t) {
         var st = (t.match(/Status=(\w+)/) || [])[1];
-        if (st === "WAITING") {
-          if (Date.now() - t0 > 12e5) return fail(new Error("NCBI has been running this for twenty minutes. Try again when it is less busy."));
-          return wait(rid, ck, 60, t0);
-        }
+        if (st === "WAITING") return wait(rid, ck, 60, t0);
         if (st === "READY") {
           if (/ThereAreHits=no/.test(t)) { done(); return K.error($("mbOut"), "No match in the 16S type-strain database. Check that the sequence really is 16S, and that it is the right way round."); }
           status("Downloading results…", true);
@@ -157,7 +157,7 @@
       }).catch(fail);
     })();
   }
-  function done() { $("mbGo").disabled = false; status(""); }
+  function done() { $("mbGo").disabled = false; status(""); K.store.set("microbePending", null); }
   function fail(e) { done(); clearTimeout(timer); K.error($("mbOut"), (e && e.message) || "The search could not be completed."); }
 
   // ---------- reading the result like a microbiologist, not like a table ----------
@@ -268,6 +268,12 @@
           .then(function () { b.disabled = false; b.textContent = "Example"; });
       };
       $("mbClear").onclick = function () { $("mbIn").value = ""; SEQ = null; $("mbChecks").innerHTML = ""; $("mbOut").innerHTML = ""; };
+      var pend = K.store.get("microbePending", null);
+      if (pend && pend.rid && Date.now() - pend.t < 864e5) {
+        $("mbIn").value = pend.q || ""; check(); $("mbGo").disabled = true;
+        K.loading($("mbOut"), "Picking up the search you left running at NCBI…");
+        wait(pend.rid, pend.ck, 20, pend.t);
+      }
     },
     show: function () {
       var h = K.takeHandoff("microbe");

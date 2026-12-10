@@ -187,7 +187,29 @@
       discuss: "This tree is built by neighbour joining from a distance matrix. It will always draw a tree, even from sequences that are not related at all. How would you tell the difference?"
     },
     {
-      n: 10, title: "Plan a cloning job and check it before spending money", bench: "plasmid", benchName: "Plasmid Studio", mins: 60,
+      n: 10, title: "Name the bacterium you isolated", bench: "microbe", benchName: "Microbe ID", mins: 45,
+      level: "Second or third year",
+      aim: "Take the 16S sequence back from the sequencing service and work out how far it identifies the isolate, and where it stops.",
+      steps: [
+        "Open Microbe ID and press Example. It downloads a real 16S reference sequence from NCBI.",
+        "Read the checks above the button before you search: length, ambiguous bases, and whether the conserved 16S regions are there. Say what each one is for.",
+        "Press Identify. The search runs on NCBI's servers against the 16S of <b>type strains</b> — the one named reference culture for each species. It takes a few minutes, and longer when NCBI is busy.",
+        "When it returns, do not read the top line first. Read the list of everything within half a per cent of it, and decide for yourself whether the species is settled.",
+        "Read the ladder of thresholds and find where your number sits.",
+        "Read \u201cWhat this does not tell you\u201d, and write down which of those limits applies to your own isolate.",
+        "If you have a real .ab1 from a service, open it in the Sanger Viewer first, trim it, and press <b>Identify the organism</b>. That is the whole route, from the file in the email to a name you can defend."
+      ],
+      expect: [
+        "The checks pass before anything is sent, and the sequence is recognised as 16S",
+        "A table of type strains with identity and coverage, highest first",
+        "Where several species sit within half a per cent, the bench names the <i>genus</i> and refuses the species",
+        "Your identity placed on the Yarza 2014 ladder: 98.7% species, 94.5% genus, down to 75% phylum"
+      ],
+      record: "The top matches with their identities, the rank the number supports, and the name you are prepared to defend \u2014 with the reason you stopped at that rank.",
+      discuss: "Suppose your isolate comes back at 99.6% to <i>Bacillus subtilis</i>, and three other <i>Bacillus</i> species are within 0.2% of that. Your partner writes <i>Bacillus subtilis</i> in the report. What is wrong with that, and what would you have to do to earn the species name?"
+    },
+    {
+      n: 11, title: "Plan a cloning job and check it before spending money", bench: "plasmid", benchName: "Plasmid Studio", mins: 60,
       level: "Third year",
       aim: "Go from a plasmid map to a cloning plan, and catch the mistakes on screen instead of at the bench.",
       steps: [
