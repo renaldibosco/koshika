@@ -40,7 +40,10 @@
   // The example is fetched live from NCBI rather than kept here. Koshika does not hold its
   // own copy of biology anywhere else, and a reference sequence typed into a source file is
   // exactly the kind of thing that goes quietly wrong. NR_112116 is the 16S rRNA of
-  // Bacillus subtilis subsp. subtilis str. 168, the type strain of the species.
+  // Bacillus subtilis strain IAM 12118, which is the type strain of the species. (Strain
+  // 168, the laboratory workhorse, is a derivative of it and is not the type strain — worth
+  // getting right in a bench whose whole premise is comparing against type strains. I had
+  // written 168 here from memory; the record itself says otherwise.)
   var EX_ACC = "NR_112116.2";
 
   function form(o) { return Object.keys(o).map(function (k) { return k + "=" + encodeURIComponent(o[k]); }).join("&"); }
@@ -262,7 +265,7 @@
         K.eutils("efetch", { db: "nuccore", id: EX_ACC, rettype: "fasta", retmode: "text" })
           .then(function (fa) {
             $("mbIn").value = fa; check();
-            K.toast("Loaded " + EX_ACC + ", the Bacillus subtilis 168 type strain, from NCBI");
+            K.toast("Loaded " + EX_ACC + " from NCBI: the 16S of the Bacillus subtilis type strain");
           })
           .catch(function () { K.toast("Could not reach NCBI for the example sequence. Paste your own read instead."); })
           .then(function () { b.disabled = false; b.textContent = "Example"; });
