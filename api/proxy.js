@@ -11,7 +11,9 @@ const ALLOWED = [
   "https://subtiwiki.uni-goettingen.de/v5/api/",
   "https://rest.uniprot.org/",
   "https://alphafold.ebi.ac.uk/files/",
-  "https://alphafold.ebi.ac.uk/api/"
+  "https://alphafold.ebi.ac.uk/api/",
+  "https://rest.ensembl.org/",
+  "https://reactome.org/ContentService/"
 ];
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");

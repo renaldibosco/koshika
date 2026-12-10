@@ -80,7 +80,7 @@
   };
 
   // ---------- router ----------
-  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", buffer: "Buffers & Media", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
+  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", buffer: "Buffers & Media", gene: "Gene Explorer", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
   // one line per bench, used as the page description so a search result or a shared link
   // says what that page does rather than repeating the site's tagline
   var DESC = {
@@ -97,6 +97,7 @@
     protein: "Molecular weight, isoelectric point, extinction coefficient and hydropathy for any protein sequence.",
     assay: "qPCR relative expression by the 2^-ddCt method, amplification efficiency from a standard curve, and growth rate from OD readings.",
     buffer: "What to weigh out for any buffer or medium, scaled to the volume you want, with standard recipes.",
+    gene: "Look a gene up by name in human, mouse, zebrafish, yeast, Arabidopsis and more: location, transcripts, sequences and pathways.",
     search: "Search NCBI nucleotide, protein, gene and PubMed from one box.",
     wiki: "Live gene pages for Bacillus subtilis 168, with sequence, protein and function from SubtiWiki.",
     literature: "Search 40 million papers through Europe PMC, with open-access full text where it exists.",
