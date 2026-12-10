@@ -14,6 +14,7 @@
     ["protein", "protein", "c-pt", "Protein Properties", "Weight, pI, charge, extinction coefficient and hydropathy for any protein."],
     ["assay", "assay", "c-as", "Assay Analysis", "qPCR fold change, amplification efficiency, and growth rate from OD readings."],
     ["buffer", "buffer", "c-bf", "Buffers & Media", "What to weigh out for any buffer or medium, scaled to your volume, with recipes."],
+    ["sanger", "sanger", "c-sq", "Sanger Viewer", "Open the .ab1 from your sequencing service: peaks, quality, trimming, clean sequence."],
     ["gene", "gene", "c-gn", "Gene Explorer", "Find a gene in human, mouse, yeast or Arabidopsis: location, transcripts, pathways."],
     ["search", "search", "c-se", "NCBI Search", "Nucleotide, Protein, Gene and PubMed in one search box."],
     ["wiki", "wiki", "c-wk", "Bacillus Wiki", "Live gene pages for Bacillus subtilis 168."],
