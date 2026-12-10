@@ -123,27 +123,39 @@
         var rid = (html.match(/RID = (\S+)/) || [])[1];
         if (!rid) throw new Error("NCBI did not accept the search");
         status("Running at NCBI · request " + rid, true);
-        wait(rid, ck, Date.now());
+        wait(rid, ck, 20, Date.now());
       })
       .catch(fail);
   }
   function hash(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-  function wait(rid, ck, t0) {
-    clearTimeout(timer);
-    timer = setTimeout(function () {
+  // NCBI's developer guidelines ask for no more than one contact every ten seconds, and no
+  // more than one check per minute on any single request. The countdown below ticks locally;
+  // only the check at the end of it goes over the network. Breaking this gets a site's
+  // requests put in a slower queue, or blocked, which would take BLAST down for everybody.
+  function wait(rid, ck, secs, t0) {
+    var left = secs;
+    (function tick() {
+      var el = Math.round((Date.now() - t0) / 1000);
+      var elapsed = el >= 60 ? Math.floor(el / 60) + " min " + (el % 60) + "s" : el + "s";
+      status("Running at NCBI · request " + rid + " · next check in " + left + "s · " + elapsed + " elapsed"
+        + (el > 300 ? " · NCBI is busy. You can leave this page and come back: the result is kept for 24 hours." : ""), true);
+      if (left-- > 0) { timer = setTimeout(tick, 1000); return; }
       K.net(URL_ + "?" + form({ CMD: "Get", FORMAT_OBJECT: "SearchInfo", RID: rid }), { proxy: true }).then(function (t) {
-        if (/Status=WAITING/.test(t)) {
-          if (Date.now() - t0 > 9e5) return fail(new Error("NCBI is taking longer than fifteen minutes. Try again later."));
-          status("Running at NCBI · " + Math.round((Date.now() - t0) / 1000) + "s · request " + rid, true);
-          return wait(rid, ck, t0);
+        var st = (t.match(/Status=(\w+)/) || [])[1];
+        if (st === "WAITING") {
+          if (Date.now() - t0 > 12e5) return fail(new Error("NCBI has been running this for twenty minutes. Try again when it is less busy."));
+          return wait(rid, ck, 60, t0);
         }
-        if (/Status=FAILED/.test(t)) return fail(new Error("NCBI reported the search failed"));
-        if (/ThereAreHits=no/.test(t)) { done(); return K.error($("mbOut"), "No match in the 16S type-strain database. Check the sequence really is 16S, and that it is the right way round."); }
-        return K.net(URL_ + "?" + form({ CMD: "Get", RID: rid, FORMAT_TYPE: "JSON2_S" }), { proxy: true }).then(function (j) {
-          j = JSON.parse(j); K.store.set(ck, { j: j, rid: rid, t: Date.now() }); show(j, rid); K.toast("Identification ready");
-        });
+        if (st === "READY") {
+          if (/ThereAreHits=no/.test(t)) { done(); return K.error($("mbOut"), "No match in the 16S type-strain database. Check that the sequence really is 16S, and that it is the right way round."); }
+          status("Downloading results…", true);
+          return K.net(URL_ + "?" + form({ CMD: "Get", RID: rid, FORMAT_TYPE: "JSON2_S" }), { proxy: true }).then(function (j) {
+            j = JSON.parse(j); K.store.set(ck, { j: j, rid: rid, t: Date.now() }); show(j, rid); K.toast("Identification ready");
+          });
+        }
+        throw new Error(st === "FAILED" ? "NCBI reported the search failed" : "The request expired at NCBI");
       }).catch(fail);
-    }, 8000);
+    })();
   }
   function done() { $("mbGo").disabled = false; status(""); }
   function fail(e) { done(); clearTimeout(timer); K.error($("mbOut"), (e && e.message) || "The search could not be completed."); }
