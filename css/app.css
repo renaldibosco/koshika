@@ -187,7 +187,7 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .pwbox{margin-top:16px;padding:16px;border:1.5px solid var(--brand);border-radius:14px;background:var(--soft)}
 .callout{border-left:4px solid var(--saffron);background:rgba(245,158,11,.1);padding:10px 14px;border-radius:10px;font-size:14.5px;color:var(--ink2)}
 .chip input{accent-color:var(--brand);margin:0 4px 0 0;vertical-align:-1px}
-.c-ge{background:linear-gradient(135deg,#0f766e,#22d3ee)}.c-pl{background:linear-gradient(135deg,#4338ca,#a78bfa)}.c-sg{background:linear-gradient(135deg,#0369a1,#38bdf8)}.c-al{background:linear-gradient(135deg,#15803d,#86efac)}.c-pt{background:linear-gradient(135deg,#9333ea,#f0abfc)}.c-as{background:linear-gradient(135deg,#0e7490,#67e8f9)}.c-bf{background:linear-gradient(135deg,#b45309,#fcd34d)}.c-gn{background:linear-gradient(135deg,#1d4ed8,#93c5fd)}.c-sq{background:linear-gradient(135deg,#be123c,#fda4af)}.c-cr{background:linear-gradient(135deg,#065f46,#5eead4)}.c-ca{background:linear-gradient(135deg,#c2410c,#fb923c)}.c-tc{background:linear-gradient(135deg,#7c2d12,#fdba74)}
+.c-ge{background:linear-gradient(135deg,#0f766e,#22d3ee)}.c-pl{background:linear-gradient(135deg,#4338ca,#a78bfa)}.c-sg{background:linear-gradient(135deg,#0369a1,#38bdf8)}.c-al{background:linear-gradient(135deg,#15803d,#86efac)}.c-pt{background:linear-gradient(135deg,#9333ea,#f0abfc)}.c-as{background:linear-gradient(135deg,#0e7490,#67e8f9)}.c-bf{background:linear-gradient(135deg,#b45309,#fcd34d)}.c-gn{background:linear-gradient(135deg,#1d4ed8,#93c5fd)}.c-sq{background:linear-gradient(135deg,#be123c,#fda4af)}.c-cr{background:linear-gradient(135deg,#065f46,#5eead4)}.c-ca{background:linear-gradient(135deg,#c2410c,#fb923c)}.c-tc{background:linear-gradient(135deg,#9a3412,#fdba74)}
 .calc h3{display:flex;align-items:center;gap:8px}.calc .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
 .calc .ans{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600;min-height:46px}
 .calc .ans small{display:block;font-weight:500;color:var(--mute);margin-top:4px}
@@ -337,7 +337,7 @@ body[data-bench=sanger]{--bench:#be123c}
 body[data-bench=search]{--bench:#2563eb}
 body[data-bench=wiki]{--bench:#16a34a}
 body[data-bench=literature]{--bench:#9333ea}
-body[data-bench=teach]{--bench:#9a3412}
+body[data-bench=teach]{--bench:#c2410c}
 
 ::selection{background:color-mix(in srgb,var(--bench) 22%,transparent)}
 :focus-visible{outline:2px solid var(--bench);outline-offset:2px;border-radius:8px}
@@ -502,6 +502,9 @@ ul.chk .si[data-ic=pin]{color:var(--mute)}
 .pracrec,.pracq{margin:14px 0 0;padding:11px 13px;border-radius:9px;font-size:14px;line-height:1.6}
 .pracrec{background:var(--soft);border:1px solid var(--line)}
 .pracq{background:color-mix(in srgb,var(--bench,var(--brand)) 7%,transparent);border:1px solid color-mix(in srgb,var(--bench,var(--brand)) 20%,transparent)}
+/* the bench colour is chosen to sit on white; on a dark card a number in it
+   falls to about 3.4:1, so lift it toward the foreground where text has to be read */
+[data-theme=dark] .pracno{color:color-mix(in srgb,var(--bench) 55%,#fff)}
 @media(max-width:560px){.prac{padding:16px}.prachead{gap:10px}}
 
 /* ---------- PRINT ----------
