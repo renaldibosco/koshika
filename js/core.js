@@ -7,8 +7,11 @@
   K.$ = function (id) { return document.getElementById(id); };
   K.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   K.fmt = function (n, d) { return Number(n).toLocaleString("en-IN", { maximumFractionDigits: d == null ? 1 : d }); };
+  function announce(msg) { var el = K.$("liveRegion"); if (el) { el.textContent = ""; setTimeout(function () { el.textContent = msg; }, 60); } }
+  K.announce = announce;
   K.toast = function (msg) {
     var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+    announce(msg);   // a toast that only appears is invisible to a screen reader
     setTimeout(function () { t.remove(); }, 2600);
   };
   K.loading = function (el, msg) { el.innerHTML = '<div class="empty"><span class="spin"></span> ' + K.esc(msg || "Loading…") + "</div>"; };
@@ -146,7 +149,12 @@
     document.title = (v === "home" ? "Koshika · India's Dry Laboratory" : NAMES[v] + " · Koshika");
     var md = document.querySelector('meta[name="description"]');
     if (md && DESC[v]) md.setAttribute("content", DESC[v]);
-    document.body.setAttribute("data-bench", v);   // the page takes on that bench's colour
+    document.body.setAttribute("data-bench", v);
+    K.$("nav").querySelectorAll("a").forEach(function (a) {
+      var on = a.getAttribute("href") === "#/" + v;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });   // the page takes on that bench's colour
     if (K.fillIcons) K.fillIcons();
     if (K.lang && v === "home") try { K.lang.apply(K.lang.get()); } catch (e) {}
     K.$("rail").classList.remove("open"); var sc = document.querySelector(".scrim"); if (sc) sc.remove();
@@ -202,9 +210,14 @@
     if (mq && mq.addEventListener) mq.addEventListener("change", function () { if (AP.mode === "system") apply(); });
     if (window.matchMedia) { var mqw = matchMedia("(max-width:760px)"); if (mqw.addEventListener) mqw.addEventListener("change", function () { if ((AP.icons || "auto") === "auto") apply(); }); }
     apply();
+    K.$("themeBtn").setAttribute("aria-expanded", "false");
     K.$("themeBtn").onclick = function () {
       var seg = function (key, opts) { return '<div class="seg" data-k="' + key + '">' + opts.map(function (o) { return '<button data-v="' + o[0] + '"' + (AP[key] === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("") + "</div>"; };
-      var el = document.createElement("div"); el.className = "ap"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Appearance");
+      var el = document.createElement("div"); el.className = "ap"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Appearance");
+      K.$("themeBtn").setAttribute("aria-expanded", "true");
+      var shut = function () { el.remove(); K.$("themeBtn").setAttribute("aria-expanded", "false"); K.$("themeBtn").focus(); document.removeEventListener("keydown", esckey); };
+      var esckey = function (ev) { if (ev.key === "Escape") shut(); };
+      document.addEventListener("keydown", esckey);
       el.innerHTML = '<div class="panel"><h3>Appearance<button class="x" aria-label="Close">✕</button></h3>' +
         '<div class="preview" id="apPrev"><div class="pv-rail"></div><div class="pv-body"><span class="pv-h"></span><span class="pv-l"></span><span class="pv-l short"></span><div class="pv-kpi"><i></i><i></i><i></i></div></div></div>' +
         '<div class="lab">Mode</div>' + seg("mode", [["light", "Light"], ["dark", "Dark"], ["system", "Auto"]]) +
@@ -220,7 +233,7 @@
         }).join("") + '</div><p class="hint" id="langNote"></p>' : "") +
         '<p class="hint">Saved on this device. Auto follows your phone or computer setting.</p></div>';
       document.body.appendChild(el);
-      var close = function () { el.remove(); document.removeEventListener("keydown", esc_); };
+      var close = function () { shut(); document.removeEventListener("keydown", esc_); };
       var esc_ = function (e) { if (e.key === "Escape") close(); };
       document.addEventListener("keydown", esc_);
       el.onclick = function (e) {

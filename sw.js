@@ -1,7 +1,7 @@
 // Koshika service worker: keeps the app's own files on the device so it opens fast on slow or patchy mobile data.
 // Pages: network first (fresh), falling back to the saved copy. Styles, scripts, icons: saved copy first, refreshed in the background.
 // Data from NCBI, Europe PMC, RCSB, SubtiWiki, Supabase and /api is never cached here.
-var CACHE = "koshika-v20261210p";
+var CACHE = "koshika-v20261210q";
 
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
