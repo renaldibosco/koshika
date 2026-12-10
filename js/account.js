@@ -157,6 +157,7 @@
     var d = x.data || {};
     if (d.fasta) return '<button class="btn sm alt" data-fa="' + esc(x.id) + '">Open in Workbench</button>';
     if (d.geneId) return '<a class="btn sm alt" href="#/wiki/' + esc(d.geneId) + '">Open gene page</a>';
+    if (d.af) return '<a class="btn sm alt" target="_blank" rel="noopener" href="https://alphafold.ebi.ac.uk/entry/' + esc(d.af) + '">Open in AlphaFold ↗</a>';
     if (d.pdb) return '<a class="btn sm alt" target="_blank" rel="noopener" href="https://www.rcsb.org/structure/' + esc(d.pdb) + '">Open ' + esc(d.pdb) + " ↗</a>";
     if (d.db && d.id) return '<a class="btn sm alt" target="_blank" rel="noopener" href="https://' + (d.db === "pubmed" ? "pubmed.ncbi.nlm.nih.gov/" + esc(d.id) + "/" : "www.ncbi.nlm.nih.gov/" + esc(d.db) + "/" + esc(d.accession || d.id)) + '">Open ↗</a>';
     if (d.doi) return '<a class="btn sm alt" target="_blank" rel="noopener" href="https://doi.org/' + esc(d.doi) + '">Open ↗</a>';

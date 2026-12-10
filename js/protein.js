@@ -175,8 +175,27 @@
     render();
   }
 
+  var UNIPROT = /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/;
+  function fetchUniprot() {
+    var acc = String($("ptAcc").value || "").trim().toUpperCase();
+    if (!acc) return K.toast("Type a UniProt accession, such as P42212");
+    if (!UNIPROT.test(acc)) return K.toast(acc + " is not a UniProt accession. They look like P42212 or A0A0B4J2F0.");
+    K.toast("Fetching " + acc + " from UniProt…");
+    K.net("https://rest.uniprot.org/uniprotkb/" + acc + ".fasta")
+      .then(function (t) {
+        if (!t || t[0] !== ">") throw new Error("not found");
+        $("ptIn").value = t;
+        load(t);
+        var r = Seq.parse(t)[0];
+        if (r) K.toast("Loaded " + acc + ": " + (r.desc || r.name).slice(0, 60));
+      })
+      .catch(function () { K.toast("Could not fetch " + acc + " from UniProt. Check the accession, or paste the sequence."); });
+  }
+
   K.views.protein = {
     init: function () {
+      $("ptFetch").onclick = fetchUniprot;
+      $("ptAcc").addEventListener("keydown", function (e) { if (e.key === "Enter") fetchUniprot(); });
       $("ptGo").onclick = function () { load($("ptIn").value); };
       $("ptEx").onclick = function () { var e = example(); if (!e) return K.toast("Example not available"); $("ptIn").value = e; load(e); };
       $("ptClear").onclick = function () { $("ptIn").value = ""; P = null; ["ptStat", "ptSays", "ptComp"].forEach(function (id) { $(id).innerHTML = ""; }); $("ptHydroNote").innerHTML = ""; };

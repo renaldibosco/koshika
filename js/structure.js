@@ -14,7 +14,8 @@
     if (st === "cartoon") viewer.setStyle({}, { cartoon: { color: "spectrum" } });
     if (st === "stick") viewer.setStyle({}, { stick: { colorscheme: "Jmol" } });
     if (st === "sphere") viewer.setStyle({}, { sphere: { colorscheme: "Jmol" } });
-    if (st === "surface") { viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.6 } }); viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.75, color: "white" }); }
+    if (st === "plddt") { viewer.setStyle({}, { cartoon: { colorfunc: plddt } }); }
+    else if (st === "surface") { viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.6 } }); viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.75, color: "white" }); }
     viewer.setStyle({ hetflag: true }, { stick: { colorscheme: "greenCarbon" } });
     viewer.zoomTo(); viewer.render();
   }
@@ -28,8 +29,50 @@
       return { label: label, atoms: atoms.length, chains: Object.keys(chains).length, residues: Object.keys(res).length };
     });
   }
+  // A UniProt accession, as UniProt itself defines the pattern.
+  var UNIPROT = /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/;
+
+  // AlphaFold: a predicted structure, not an experiment. The per-atom B-factor column holds
+  // pLDDT, the model's confidence in that residue, which is why it can be coloured by it.
+  function loadAF(acc) {
+    $("stQ").value = acc;
+    K.loading($("stInfo"), "Asking AlphaFold for a predicted structure of " + acc + "…");
+    K.json("https://alphafold.ebi.ac.uk/api/prediction/" + acc)
+      .then(function (r) {
+        var m = r && r[0];
+        if (!m || !m.pdbUrl) throw new Error("AlphaFold has no model for " + acc);
+        return K.net(m.pdbUrl).then(function (text) { return { text: text, m: m }; });
+      })
+      .then(function (d) {
+        isAF = true;
+        return showPdb(d.text, acc).then(function (c) {
+          var m = d.m;
+          $("stInfo").innerHTML = '<h3>' + esc(acc) + ' <span class="tag pred">predicted</span></h3>' +
+            "<p>" + esc(m.uniprotDescription || "") + "</p>" +
+            '<dl class="kv"><dt>Organism</dt><dd>' + esc(m.organismScientificName || "–") + "</dd>" +
+            "<dt>Gene</dt><dd>" + esc(m.gene || "–") + "</dd>" +
+            "<dt>Residues</dt><dd>" + K.fmt(c.residues, 0) + "</dd>" +
+            "<dt>Atoms</dt><dd>" + K.fmt(c.atoms, 0) + "</dd>" +
+            "<dt>Model</dt><dd>AlphaFold " + esc(m.latestVersion ? "v" + m.latestVersion : "") + "</dd></dl>" +
+            '<div class="callout" style="margin-top:12px">This is a <b>prediction</b>, not an experimental structure. Choose <b>Confidence (pLDDT)</b> in the style box to see which parts the model is sure about: dark blue is very high, yellow and orange are low and often mean a floppy region with no fixed shape at all.</div>' +
+            '<div class="row" style="margin-top:12px"><a class="btn sm line" target="_blank" rel="noopener" href="https://alphafold.ebi.ac.uk/entry/' + esc(acc) + '">AlphaFold ↗</a><a class="btn sm line" target="_blank" rel="noopener" href="https://www.uniprot.org/uniprotkb/' + esc(acc) + '">UniProt ↗</a><button class="btn sm line" id="stSave">Save</button></div>';
+          $("stSave").onclick = function () { K.saved.add("structure", acc + " · " + (m.uniprotDescription || "").slice(0, 90) + " (AlphaFold)", { af: acc }); };
+        });
+      })
+      .catch(function (e) { K.error($("stInfo"), "Could not load " + acc + " from AlphaFold (" + e.message + ")."); });
+  }
+
+  var isAF = false;
+  // AlphaFold's own confidence bands, so the colours mean the same thing they do on their site
+  function plddt(atom) {
+    var b = atom.b;
+    return b > 90 ? "#0053D6" : b > 70 ? "#65CBF3" : b > 50 ? "#FFDB13" : "#FF7D45";
+  }
   function load(id) {
-    id = (id || $("stQ").value).trim().toUpperCase(); if (!/^[0-9][A-Z0-9]{3}$/.test(id)) return K.toast("A PDB ID has 4 characters, like 1GFL");
+    id = (id || $("stQ").value).trim().toUpperCase();
+    if (UNIPROT.test(id)) return loadAF(id);
+    if (!/^[0-9][A-Z0-9]{3}$/.test(id)) return K.toast("Type a 4-character PDB ID such as 1GFL, or a UniProt accession such as P42212 for a predicted structure");
+    isAF = false;
     $("stQ").value = id; K.loading($("stInfo"), "Downloading " + id + " from RCSB PDB…");
     Promise.all([K.net("https://files.rcsb.org/download/" + id + ".pdb"), K.json("https://data.rcsb.org/rest/v1/core/entry/" + id).catch(function () { return null; })])
       .then(function (r) {

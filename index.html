@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210d">
+<link rel="stylesheet" href="css/app.css?v=20261210e">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -196,9 +196,9 @@
     <section data-view="structure" class="hidden">
       <div class="head"><div class="ic c-st" data-ic="structure"></div><div><h1>3D Structures</h1><p>Load any protein from the Protein Data Bank by its ID, or open your own .pdb file, and rotate it in 3D.</p></div></div>
       <div class="card">
-        <div class="row"><input class="in" id="stQ" placeholder="PDB ID, e.g. 1GFL" style="max-width:220px;text-transform:uppercase"><button class="btn" id="stGo">Load</button>
+        <div class="row"><input class="in" id="stQ" placeholder="PDB ID (1GFL) or UniProt accession (P42212)"><button class="btn" id="stGo">Load</button>
           <label class="btn line" style="cursor:pointer">Open .pdb<input type="file" id="stFile" accept=".pdb,.ent,.txt" hidden></label>
-          <select class="in" id="stStyle" style="width:auto"><option value="cartoon">Cartoon</option><option value="stick">Sticks</option><option value="sphere">Spheres</option><option value="surface">Surface</option></select>
+          <select class="in" id="stStyle" style="width:auto"><option value="cartoon">Cartoon</option><option value="stick">Sticks</option><option value="sphere">Spheres</option><option value="surface">Surface</option><option value="plddt">Confidence (pLDDT)</option></select>
           <button class="btn line" id="stSpin">Spin</button></div>
         <div class="chips" style="margin-top:12px" id="stEx"></div>
       </div>
@@ -387,6 +387,9 @@
             <label class="l" for="ptIn" style="margin-top:10px">Protein sequence or FASTA</label>
             <textarea class="in mono" id="ptIn" rows="7" placeholder="Paste a protein sequence. A DNA sequence is translated first."></textarea>
             <div class="row" style="margin-top:10px"><button class="btn" id="ptGo">Analyse</button><button class="btn line" id="ptEx">Example: GFP</button><button class="btn line" id="ptClear">Clear</button></div>
+            <label class="l" for="ptAcc" style="margin-top:14px">Or fetch it from UniProt</label>
+            <div class="row"><input class="in" id="ptAcc" placeholder="Accession, e.g. P42212" style="flex:1;min-width:150px"><button class="btn line" id="ptFetch">Fetch</button></div>
+            <p class="note" style="margin-top:8px">UniProt is the reference database of protein sequences. The accession is on every UniProt page, and in most papers' methods sections.</p>
             <div class="row" style="margin-top:10px"><button class="btn sm alt" id="ptSave">Save</button><button class="btn sm line" id="ptToWb">Open in Workbench</button></div>
           </div>
           <div class="card" style="margin-top:16px">
@@ -576,27 +579,27 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/icons.js?v=20261210d"></script>
-<script src="js/config.js?v=20261210d"></script>
-<script src="js/seq.js?v=20261210d"></script>
-<script src="js/core.js?v=20261210d"></script>
-<script src="js/home.js?v=20261210d"></script>
-<script src="js/workbench.js?v=20261210d"></script>
-<script src="js/search.js?v=20261210d"></script>
-<script src="js/blast.js?v=20261210d"></script>
-<script src="js/literature.js?v=20261210d"></script>
-<script src="js/wiki.js?v=20261210d"></script>
-<script src="js/gel.js?v=20261210d"></script>
-<script src="js/calc.js?v=20261210d"></script>
-<script src="js/plasmid.js?v=20261210d"></script>
-<script src="js/stats.js?v=20261210d"></script>
-<script src="js/align.js?v=20261210d"></script>
-<script src="js/protein.js?v=20261210d"></script>
-<script src="js/assay.js?v=20261210d"></script>
-<script src="js/buffer.js?v=20261210d"></script>
-<script src="js/structure.js?v=20261210d"></script>
-<script src="js/primerview.js?v=20261210d"></script>
-<script src="js/account.js?v=20261210d"></script>
+<script src="js/icons.js?v=20261210e"></script>
+<script src="js/config.js?v=20261210e"></script>
+<script src="js/seq.js?v=20261210e"></script>
+<script src="js/core.js?v=20261210e"></script>
+<script src="js/home.js?v=20261210e"></script>
+<script src="js/workbench.js?v=20261210e"></script>
+<script src="js/search.js?v=20261210e"></script>
+<script src="js/blast.js?v=20261210e"></script>
+<script src="js/literature.js?v=20261210e"></script>
+<script src="js/wiki.js?v=20261210e"></script>
+<script src="js/gel.js?v=20261210e"></script>
+<script src="js/calc.js?v=20261210e"></script>
+<script src="js/plasmid.js?v=20261210e"></script>
+<script src="js/stats.js?v=20261210e"></script>
+<script src="js/align.js?v=20261210e"></script>
+<script src="js/protein.js?v=20261210e"></script>
+<script src="js/assay.js?v=20261210e"></script>
+<script src="js/buffer.js?v=20261210e"></script>
+<script src="js/structure.js?v=20261210e"></script>
+<script src="js/primerview.js?v=20261210e"></script>
+<script src="js/account.js?v=20261210e"></script>
 <script>Koshika.start();</script>
 </body>
 </html>

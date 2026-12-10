@@ -8,7 +8,10 @@ const ALLOWED = [
   "https://www.ebi.ac.uk/europepmc/webservices/rest/",
   "https://files.rcsb.org/download/",
   "https://data.rcsb.org/rest/v1/",
-  "https://subtiwiki.uni-goettingen.de/v5/api/"
+  "https://subtiwiki.uni-goettingen.de/v5/api/",
+  "https://rest.uniprot.org/",
+  "https://alphafold.ebi.ac.uk/files/",
+  "https://alphafold.ebi.ac.uk/api/"
 ];
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
