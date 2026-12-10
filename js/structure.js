@@ -98,6 +98,6 @@
       var mq = window.matchMedia("(max-width: 900px)"), fit = function () { $("stGrid").style.gridTemplateColumns = mq.matches ? "1fr" : "minmax(0,2fr) minmax(0,1fr)"; $("stView").style.height = mq.matches ? "420px" : "560px"; };
       fit(); mq.addEventListener("change", fit);
     },
-    show: function () { if (!viewer) $("stView").innerHTML = '<div class="empty" style="padding-top:200px"><span class="big">🧊</span>Pick an example or type a PDB ID.</div>'; }
+    show: function () { if (!viewer) $("stView").innerHTML = '<div class="empty" style="padding-top:200px"><span class="big" data-ic="structure"></span>Pick an example or type a PDB ID.</div>'; }
   };
 })();

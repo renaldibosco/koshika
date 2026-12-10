@@ -12,7 +12,7 @@
     setTimeout(function () { t.remove(); }, 2600);
   };
   K.loading = function (el, msg) { el.innerHTML = '<div class="empty"><span class="spin"></span> ' + K.esc(msg || "Loading…") + "</div>"; };
-  K.error = function (el, msg) { el.innerHTML = '<div class="empty"><span class="big">⚠️</span>' + K.esc(msg) + "</div>"; };
+  K.error = function (el, msg) { el.innerHTML = '<div class="empty"><span class="big" data-ic="warn"></span>' + K.esc(msg) + "</div>"; };
 
   // ---------- local storage (one browser only) ----------
   K.store = {

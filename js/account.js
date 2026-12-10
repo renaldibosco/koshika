@@ -13,7 +13,7 @@
     return false;
   }
   var A = K.account = { user: null };
-  var ICON = { sequence: "🧪", nuccore: "🧬", protein: "🔷", gene: "🦠", paper: "📄", blast: "🎯", structure: "🧊", primer: "🧬" };
+  var ICON = { sequence: "workbench", nuccore: "helix", protein: "protein", gene: "wiki", paper: "file", blast: "blast", structure: "structure", primer: "primer", gel: "gel", plasmid: "plasmid", stats: "stats", align: "align", sanger: "sanger", assay: "assay" };
 
   function enabled() { return !!(CFG.supabaseUrl && CFG.supabaseAnonKey); }
   function lib() {
@@ -27,8 +27,8 @@
   }
   function setUser(u) {
     var was = A.user && A.user.id; A.user = u || null;
-    if (was === (A.user && A.user.id) && $("acAuth").innerHTML) { $("userPill").textContent = u ? "👤 " + (u.email || "Account").split("@")[0] : "Sign in"; return; }
-    $("userPill").textContent = u ? "👤 " + (u.email || "Account").split("@")[0] : "Sign in";
+    if (was === (A.user && A.user.id) && $("acAuth").innerHTML) { $("userPill").textContent = u ? (u.email || "Account").split("@")[0] : "Sign in"; return; }
+    $("userPill").textContent = u ? (u.email || "Account").split("@")[0] : "Sign in";
     if (!$("acAuth").closest("section").classList.contains("hidden")) render();
   }
   A.list = function () { return client().then(function (c) { return c.from("saved_items").select("*").order("created_at", { ascending: false }).limit(200); }).then(function (r) { if (r.error) throw r.error; return r.data; }); };
@@ -37,14 +37,14 @@
 
   function authCard() {
     if (!enabled()) return '<h3>Accounts are not switched on yet</h3><p>Koshika keeps your saved items <b>on this device</b> for now. To turn on sign-in, the site owner adds a free Supabase project (see <span class="mono">README.md</span>).</p>';
-    if (A.link && A.link.type === "recovery") return '<h3>Choose a new password</h3><p class="note">You opened a Koshika password-reset link. Type your new password and press Save.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acLinkGo">Save new password</button><button class="btn line" id="acLinkX">Cancel</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
+    if (A.link && A.link.type === "recovery") return '<h3>Choose a new password</h3><p class="note">You opened a Koshika password-reset link. Type your new password and press Save.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">' + K.icon("eye") + '</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acLinkGo">Save new password</button><button class="btn line" id="acLinkX">Cancel</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
     if (A.link) return '<h3>Confirm your email</h3><p class="note">One tap to finish creating your Koshika account.</p><div class="row" style="margin-top:16px"><button class="btn" id="acLinkGo">Confirm my email</button><button class="btn line" id="acLinkX">Cancel</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
-    if (A.user && A.recovery) return '<h3>Set a new password</h3><p class="note">You opened a password-reset link. Choose a new password for ' + esc(A.user.email) + '.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acSetPw">Save new password</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
+    if (A.user && A.recovery) return '<h3>Set a new password</h3><p class="note">You opened a password-reset link. Choose a new password for ' + esc(A.user.email) + '.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">' + K.icon("eye") + '</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acSetPw">Save new password</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p>';
     if (A.user) return '<h3>Signed in</h3><dl class="kv"><dt>Email</dt><dd>' + esc(A.user.email) + '</dd><dt>Since</dt><dd>' + esc((A.user.created_at || "").slice(0, 10)) + '</dd></dl><div class="row" style="margin-top:16px"><button class="btn line" id="acOut">Sign out</button><button class="btn line" id="acExport">Export my data</button><button class="btn line" id="acPwBtn">Change password</button></div>' +
-      '<div id="acPwBox" class="hidden pwbox"><b>Choose a new password</b><p class="note" style="margin:4px 0 10px">At least 8 characters, with letters and numbers.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">👁</button></div><div class="row" style="margin-top:12px"><button class="btn" id="acSetPw">Save new password</button></div></div>' +
+      '<div id="acPwBox" class="hidden pwbox"><b>Choose a new password</b><p class="note" style="margin:4px 0 10px">At least 8 characters, with letters and numbers.</p><label class="l" for="acNew">New password</label><div class="pw"><input class="in" id="acNew" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" data-eye="acNew" aria-label="Show password">' + K.icon("eye") + '</button></div><div class="row" style="margin-top:12px"><button class="btn" id="acSetPw">Save new password</button></div></div>' +
       (K.store.get("saved", []).length ? '<p class="note" style="margin-top:14px">You also have items saved on this device.</p><button class="btn sm alt" id="acMove">Move them to my account</button>' : "") +
       '<p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><details class="faq" style="margin-top:10px"><summary>Delete account</summary><p>This permanently deletes your account and everything saved in it. It cannot be undone.</p><p style="margin-left:22px"><button class="btn sm line danger" id="acDel">Delete my account</button></p></details>';
-    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><div class="pw"><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" id="acEye" data-eye="acPass" aria-label="Show password" title="Show password">👁</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button><span style="flex:1"></span><button type="button" class="linkbtn" id="acForgot">Forgot password?</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><button class="btn sm line hidden" id="acResend" style="margin-top:8px">Resend confirmation email</button>';
+    return '<h3>Sign in or create an account</h3><label class="l" for="acEmail">Email</label><input class="in" id="acEmail" type="email" autocomplete="email" placeholder="you@college.ac.in"><label class="l" for="acPass" style="margin-top:12px">Password</label><div class="pw"><input class="in" id="acPass" type="password" autocomplete="current-password" placeholder="8+ characters, letters and numbers"><button type="button" class="pw-eye" id="acEye" data-eye="acPass" aria-label="Show password" title="Show password">' + K.icon("eye") + '</button></div><div class="row" style="margin-top:16px"><button class="btn" id="acIn">Sign in</button><button class="btn alt" id="acUp">Create account</button><span style="flex:1"></span><button type="button" class="linkbtn" id="acForgot">Forgot password?</button></div><p class="note" id="acMsg" role="status" aria-live="polite" style="margin-top:12px"></p><button class="btn sm line hidden" id="acResend" style="margin-top:8px">Resend confirmation email</button>';
   }
   function render() {
     $("acAuth").innerHTML = authCard();
@@ -74,7 +74,7 @@
     $("acAuth").querySelectorAll("[data-eye]").forEach(function (b) { b.onclick = function () {
       var i = $(b.dataset.eye), show = i.type === "password";
       i.type = show ? "text" : "password";
-      b.textContent = show ? "🙈" : "👁"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.title = b.getAttribute("aria-label"); i.focus();
+      b.innerHTML = K.icon(show ? "eyeOff" : "eye"); b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.title = b.getAttribute("aria-label"); i.focus();
     }; });
     if ($("acPass")) $("acPass").onkeydown = function (e) { if (e.key === "Enter") $("acIn").click(); };
     if ($("acIn")) $("acIn").onclick = function () {
@@ -154,9 +154,9 @@
   function list() {
     $("acList").innerHTML = '<span class="spin"></span>';
     K.saved.list().then(function (items) {
-      if (!items.length) { $("acList").innerHTML = '<div class="empty"><span class="big">💾</span>Nothing saved yet. Use the 💾 Save buttons on any bench.</div>'; return; }
+      if (!items.length) { $("acList").innerHTML = '<div class="empty"><span class="big" data-ic="save"></span>Nothing saved yet. Use the Save buttons on any bench.</div>'; return; }
       $("acList").innerHTML = items.map(function (x) {
-        return '<div class="res"><h4>' + (ICON[x.kind] || "📌") + " " + esc(x.title) + '</h4><div class="meta">' + esc(x.kind) + " · " + esc((x.created_at || "").slice(0, 10)) + '</div><div class="row">' + open(x) + '<button class="btn sm line" data-del="' + esc(x.id) + '">Delete</button></div></div>';
+        return '<div class="res"><h4><span class="ri" data-ic="' + (ICON[x.kind] || "pin") + '"></span>' + esc(x.title) + '</h4><div class="meta">' + esc(x.kind) + " · " + esc((x.created_at || "").slice(0, 10)) + '</div><div class="row">' + open(x) + '<button class="btn sm line" data-del="' + esc(x.id) + '">Delete</button></div></div>';
       }).join("");
       $("acList").querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { K.saved.remove(b.dataset.del).then(list); }; });
       $("acList").querySelectorAll("[data-gel]").forEach(function (b) { b.onclick = function () { var it = items.filter(function (x) { return String(x.id) === b.dataset.gel; })[0]; K.handoff("gel", { lanes: it.data.lanes }); }; });

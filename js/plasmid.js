@@ -186,7 +186,7 @@
     var vc1 = cutsIn(vec.seq, e1), vc2 = cutsIn(vec.seq, e2);
     var ic1 = cutsIn(ins.seq, e1), ic2 = cutsIn(ins.seq, e2);
 
-    function line(good, text) { out.push('<li class="' + (good ? "yes" : "no") + '">' + (good ? "✅ " : "⚠️ ") + text + "</li>"); if (!good) ok = false; }
+    function line(good, text) { out.push('<li class="' + (good ? "yes" : "no") + '">' + (good ? '<span class="si ok" data-ic="check"></span>' : '<span class="si no" data-ic="warn"></span>') + text + "</li>"); if (!good) ok = false; }
 
     line(vc1.length === 1, "Vector: " + e1 + " cuts " + vc1.length + " time" + (vc1.length === 1 ? " (at " + vc1[0] + ")" : "s") + (vc1.length === 1 ? "" : " — you need exactly one cut, or the vector falls apart"));
     line(vc2.length === 1, "Vector: " + e2 + " cuts " + vc2.length + " time" + (vc2.length === 1 ? " (at " + vc2[0] + ")" : "s") + (vc2.length === 1 ? "" : " — you need exactly one cut"));
@@ -211,6 +211,7 @@
       lastPlan = { backbone: backbone, dropped: dropped, insert: insertKept, final: final, e1: e1, e2: e2 };
     } else lastPlan = null;
 
+    if (K.fillIcons) setTimeout(function () { K.fillIcons($("plPlan")); }, 0);
     $("plPlan").innerHTML = '<ul class="chk">' + out.join("") + "</ul>" + html +
       '<p class="note" style="margin-top:10px">' + (ok ? "This plan looks workable." : "Fix the ⚠️ points before ordering primers or enzymes.") +
       " Also check the buffer and temperature of both enzymes before a double digest; some pairs need separate digests.</p>" +

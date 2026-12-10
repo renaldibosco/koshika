@@ -10,7 +10,7 @@
   }
   function run() {
     var recs = Seq.parse($("wbIn").value);
-    if (!recs.length) { $("wbOut").innerHTML = '<div class="card"><div class="empty"><span class="big">🧪</span>Paste a sequence or open a file first.</div></div>'; return; }
+    if (!recs.length) { $("wbOut").innerHTML = '<div class="card"><div class="empty"><span class="big" data-ic="workbench"></span>Paste a sequence or open a file first.</div></div>'; return; }
     cur = recs[0]; var s = cur.seq, k = Seq.kind(s);
     var html = recs.length > 1 ? '<div class="card"><div class="note">Showing the first of ' + recs.length + " sequences. Pick another:</div><div class=\"chips\" style=\"margin-top:8px\">" + recs.map(function (r, i) { return '<button class="chip" data-i="' + i + '">' + esc(r.name) + "</button>"; }).join("") + "</div></div>" : "";
     html += k === "protein" ? protein(s) : dna(s);

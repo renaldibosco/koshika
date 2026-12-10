@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210k">
+<link rel="stylesheet" href="css/app.css?v=20261210l">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,7 +56,7 @@
 </script>
 </head>
 <body>
-<div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
+<div class="top"><button id="menuBtn" aria-label="Open menu"><span class="bi" data-ic="menu"></span></button><b>Koshika</b></div>
 <div class="shell">
   <aside class="rail" id="rail">
     <a class="logo" href="#/home">
@@ -186,7 +186,7 @@
         <div class="row"><input class="in grow" id="seQ" placeholder="e.g. 16S rRNA Bacillus subtilis, GAPDH Homo sapiens, NM_002046"><button class="btn" id="seGo">Search</button></div>
         <div class="chips" style="margin-top:12px" id="seEx"></div>
       </div>
-      <div class="card" id="seOut"><div class="empty"><span class="big">🔎</span>Results from NCBI will appear here.</div></div>
+      <div class="card" id="seOut"><div class="empty"><span class="big" data-ic="search"></span>Results from NCBI will appear here.</div></div>
     </section>
 
     <!-- BLAST -->
@@ -202,7 +202,7 @@
         <textarea class="in" id="blIn" placeholder=">query&#10;AGAGTTTGATCCTGGCTCAGGACGAACGCTGGCGGCGTGCCTAATACATGCAAGTCG..."></textarea>
         <div class="row" style="margin-top:12px"><button class="btn" id="blGo">Run BLAST</button><button class="btn line" id="blEx">Example: 16S fragment</button><span class="note" id="blStatus"></span></div>
       </div>
-      <div class="card" id="blOut"><div class="empty"><span class="big">🎯</span>Top hits will appear here with identity, coverage and E-value.</div></div>
+      <div class="card" id="blOut"><div class="empty"><span class="big" data-ic="blast"></span>Top hits will appear here with identity, coverage and E-value.</div></div>
     </section>
 
     <!-- LITERATURE -->
@@ -212,7 +212,7 @@
         <div class="row"><input class="in grow" id="liQ" placeholder="e.g. Bacillus subtilis biofilm, PCR primer design, Indian rice blast"><button class="btn" id="liGo">Search</button></div>
         <div class="row" style="margin-top:12px"><label class="chip"><input type="checkbox" id="liOA"> Open access only</label><label class="chip"><input type="checkbox" id="liIN"> Indian authors</label><select class="in" id="liSort" style="width:auto"><option value="">Most relevant</option><option value="P_PDATE_D desc">Newest first</option><option value="CITED desc">Most cited</option></select></div>
       </div>
-      <div class="card" id="liOut"><div class="empty"><span class="big">📚</span>Search to see papers, abstracts and full-text links.</div></div>
+      <div class="card" id="liOut"><div class="empty"><span class="big" data-ic="literature"></span>Search to see papers, abstracts and full-text links.</div></div>
     </section>
 
     <!-- WIKI -->
@@ -238,7 +238,7 @@
       </div>
       <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:18px" id="stGrid">
         <div class="card" style="padding:0;overflow:hidden"><div id="stView" style="width:100%;height:560px;position:relative"></div></div>
-        <div class="card" id="stInfo"><div class="empty"><span class="big">🧊</span>Structure details appear here.</div></div>
+        <div class="card" id="stInfo"><div class="empty"><span class="big" data-ic="structure"></span>Structure details appear here.</div></div>
       </div>
     </section>
 
@@ -676,13 +676,13 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/icons.js?v=20261210k"></script>
-<script src="js/lang.js?v=20261210k"></script>
-<script src="js/config.js?v=20261210k"></script>
-<script src="js/seq.js?v=20261210k"></script>
-<script src="js/core.js?v=20261210k"></script>
-<script src="js/home.js?v=20261210k"></script>
-<script src="js/account.js?v=20261210k"></script>
+<script src="js/icons.js?v=20261210l"></script>
+<script src="js/lang.js?v=20261210l"></script>
+<script src="js/config.js?v=20261210l"></script>
+<script src="js/seq.js?v=20261210l"></script>
+<script src="js/core.js?v=20261210l"></script>
+<script src="js/home.js?v=20261210l"></script>
+<script src="js/account.js?v=20261210l"></script>
 <script>Koshika.start();</script>
 </body>
 </html>

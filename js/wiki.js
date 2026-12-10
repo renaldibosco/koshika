@@ -99,7 +99,7 @@
       $("wkPop").querySelectorAll(".chip").forEach(function (c) { c.onclick = function () { find(c.textContent); }; });
       $("wkGo").onclick = function () { find(); };
       $("wkQ").addEventListener("keydown", function (e) { if (e.key === "Enter") find(); });
-      if (!$("wkOut").innerHTML) $("wkOut").innerHTML = '<div class="card"><div class="empty"><span class="big">🦠</span>Pick a popular gene or search by name. Pages are built live from NCBI Gene and PubMed.</div></div>';
+      if (!$("wkOut").innerHTML) $("wkOut").innerHTML = '<div class="card"><div class="empty"><span class="big" data-ic="wiki"></span>Pick a popular gene or search by name. Pages are built live from NCBI Gene and PubMed.</div></div>';
     },
     show: function (args) { var a = args && args[0] && decodeURIComponent(args[0]); if (!a) return; if (/^\d+$/.test(a)) page(a); else find(a); }
   };
