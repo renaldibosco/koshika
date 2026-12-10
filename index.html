@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210n">
+<link rel="stylesheet" href="css/app.css?v=20261210p">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,6 +82,7 @@
       <a href="#/search"><span class="dot" data-ic="search"></span>NCBI Search</a>
       <a href="#/gene"><span class="dot" data-ic="gene"></span>Gene Explorer</a>
       <a href="#/sanger"><span class="dot" data-ic="sanger"></span>Sanger Viewer</a>
+      <a href="#/crispr"><span class="dot" data-ic="crispr"></span>CRISPR Designer</a>
       <a href="#/wiki"><span class="dot" data-ic="wiki"></span>Bacillus Wiki</a>
       <a href="#/literature"><span class="dot" data-ic="literature"></span>Literature</a>
       <div class="sec">You</div>
@@ -107,7 +108,7 @@
         <div class="row"><a class="btn" href="#/workbench">Open the Workbench</a><a class="btn ghost" href="#/primer">Design primers</a></div>
       </div>
       <div class="grid g4" style="margin-top:22px">
-        <div class="stat"><b>17</b><span>lab benches in one place</span></div>
+        <div class="stat"><b>18</b><span>lab benches in one place</span></div>
         <div class="stat"><b>₹0</b><span>free for every student</span></div>
         <div class="stat"><b>NCBI · EBI · PDB</b><span>live public data</span></div>
         <div class="stat"><b>Offline-ready</b><span>works on a weak connection</span></div>
@@ -119,7 +120,7 @@
         <div class="card step"><span class="n">3</span><h3>Take the result with you</h3><p>Download the figure, the table or the file. Sign in only if you want your work waiting on another device.</p></div>
       </div>
 
-      <div class="sechead" style="margin-top:38px"><h2>All seventeen benches</h2><p>Each one does a job a student or a working lab actually needs.</p></div>
+      <div class="sechead" style="margin-top:38px"><h2>All eighteen benches</h2><p>Each one does a job a student or a working lab actually needs.</p></div>
       <div class="grid g4 mods" id="modGrid"></div>
 
       <div class="sechead" style="margin-top:38px"><h2>Who it is for</h2></div>
@@ -628,6 +629,28 @@
         </div>
       </div>
     </section>
+    <section data-view="crispr" class="hidden">
+      <div class="head"><div class="ic c-cr" data-ic="crispr"></div><div><h1>CRISPR Designer</h1><p>Find the guide RNAs in your gene, see why each one is good or bad, and get the sequence to order.</p></div></div>
+      <div class="grid gelgrid">
+        <div>
+          <div class="card">
+            <h3>Target sequence</h3>
+            <label class="l" for="crIn" style="margin-top:10px">The gene, exon or region you want to cut</label>
+            <textarea class="in mono" id="crIn" rows="7" placeholder="Paste DNA, or FASTA"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn" id="crGo">Find guides</button><button class="btn line" id="crEx">Example</button><button class="btn line" id="crClear">Clear</button></div>
+            <label class="l" for="crEnz" style="margin-top:14px">Enzyme</label><select class="in" id="crEnz"></select>
+            <label class="chip" style="margin-top:12px;display:inline-block"><input type="checkbox" id="crGood" checked> Only show guides scoring 70 or better</label>
+          </div>
+          <div class="card" style="margin-top:16px"><h3>At a glance</h3><div id="crStat" style="margin-top:10px"></div>
+            <div class="callout" style="margin-top:12px">Off-target checking here covers <b>only the sequence you pasted</b>. Before you order anything, run the guide through a genome-wide checker such as CRISPOR or Cas-OFFinder against your actual organism. A guide that is perfect in one gene can cut in ten other places in the genome.</div>
+          </div>
+        </div>
+        <div>
+          <div class="card"><h3>Guides, best first</h3><div id="crOut" style="margin-top:10px"><p class="note">Paste a sequence, or press Example.</p></div></div>
+          <div class="card" style="margin-top:16px"><div id="crDetail"></div></div>
+        </div>
+      </div>
+    </section>
     <section data-view="calc" class="hidden">
       <div class="head"><div class="ic c-ca" data-ic="calc"></div><div><h1>Lab Calculators</h1><p>Everyday wet-lab maths with units: answers update as you type.</p></div></div>
       <div class="card" style="margin-bottom:16px"><input class="in" id="calcFind" placeholder="Find a calculator: dilution, primer, ligation, rpm…"></div>
@@ -653,6 +676,7 @@
           <details class="faq"><summary>Where does Gene Explorer's data come from?</summary><p>Gene names, locations, transcripts and sequences come from <a href="https://www.ensembl.org" target="_blank" rel="noopener">Ensembl</a>, the reference genome database for vertebrates and several model organisms. Pathways come from <a href="https://reactome.org" target="_blank" rel="noopener">Reactome</a>, used under the CC-BY 4.0 licence, which allows free use as long as Reactome is credited; the bench credits them on screen. If you publish anything built on either, cite them: both are under References.</p></details>
           <details class="faq"><summary>What can I do with the .ab1 file my sequencing service sent?</summary><p>Open it in the <a href="#/sanger">Sanger Viewer</a>. It reads the ABIF format those machines write, shows the four dye traces with the base letters above them, and colours the quality of every base. The ends of a Sanger read are always poor, so it trims them by Mott's algorithm, the same method phred and most assemblers use, and you can move the cutoff yourself. Then send the clean sequence to the Workbench or to BLAST. The file is read inside your browser and never uploaded anywhere.</p></details>
           <details class="faq"><summary>Can I change how Koshika looks?</summary><p>Open <b>Appearance</b> at the top. Beyond light and dark there are three <b>finishes</b>, each for a different place of work. <b>Lab</b> is the default. <b>Paper</b> is flat and high contrast, for printing, projecting in class, or reading on a bright bench. <b>Console</b> is dark and precise, for a dim room, and makes gels and traces read the way they do on instrument software. <b>Density</b> switches between roomy and tight, which matters on a small screen. Everything is remembered on your device, and each bench carries its own colour so you can tell at a glance where you are.</p></details>
+          <details class="faq"><summary>Can I trust the CRISPR guide scores?</summary><p>They are built only from rules that are published and that you can check yourself: GC content in the 40–60% window, no TTTT (which ends transcription early from a U6 promoter), no long runs of one base, a G next to the PAM, and the GC content of the seed region. Every point gained or lost is shown with its reason, so you can disagree with the ranking. Koshika deliberately does not report a machine-learned efficiency score, because those depend on weights you cannot inspect. <b>The off-target check here looks only inside the sequence you paste.</b> A guide that is unique in one gene can still cut in ten places across a genome, so before ordering anything run it through a genome-wide tool such as CRISPOR or Cas-OFFinder against your actual organism. This bench narrows the field; it does not clear a guide for use.</p></details>
           <details class="faq"><summary>Do I need an account?</summary><p>No. Every bench works without signing in. An account only keeps your saved sequences, primers and results across phone and PC.</p></details>
           <details class="faq"><summary>Can I use Koshika results in my project or thesis?</summary><p>Yes. Cite the original methods and databases listed under <a href="#/about">References</a>, and the accession numbers of the sequences you used.</p></details>
           <details class="faq"><summary>Literature shows "via PubMed". Why?</summary><p>Koshika searches Europe PMC first. If it is slow or unreachable on your network, PubMed at NCBI answers instead, so you always get papers.</p></details>
@@ -676,13 +700,13 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/icons.js?v=20261210n"></script>
-<script src="js/lang.js?v=20261210n"></script>
-<script src="js/config.js?v=20261210n"></script>
-<script src="js/seq.js?v=20261210n"></script>
-<script src="js/core.js?v=20261210n"></script>
-<script src="js/home.js?v=20261210n"></script>
-<script src="js/account.js?v=20261210n"></script>
+<script src="js/icons.js?v=20261210p"></script>
+<script src="js/lang.js?v=20261210p"></script>
+<script src="js/config.js?v=20261210p"></script>
+<script src="js/seq.js?v=20261210p"></script>
+<script src="js/core.js?v=20261210p"></script>
+<script src="js/home.js?v=20261210p"></script>
+<script src="js/account.js?v=20261210p"></script>
 <script>Koshika.start();</script>
 </body>
 </html>

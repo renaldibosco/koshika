@@ -80,7 +80,7 @@
   };
 
   // ---------- router ----------
-  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", buffer: "Buffers & Media", gene: "Gene Explorer", sanger: "Sanger Viewer", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
+  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", protein: "Protein Properties", assay: "Assay Analysis", buffer: "Buffers & Media", gene: "Gene Explorer", sanger: "Sanger Viewer", crispr: "CRISPR Designer", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
   // one line per bench, used as the page description so a search result or a shared link
   // says what that page does rather than repeating the site's tagline
   var DESC = {
@@ -97,6 +97,7 @@
     protein: "Molecular weight, isoelectric point, extinction coefficient and hydropathy for any protein sequence.",
     assay: "qPCR relative expression by the 2^-ddCt method, amplification efficiency from a standard curve, and growth rate from OD readings.",
     buffer: "What to weigh out for any buffer or medium, scaled to the volume you want, with standard recipes.",
+    crispr: "Find CRISPR guide RNAs in a gene for SpCas9, SaCas9 or Cas12a, ranked on published rules, with the sequence to order.",
     sanger: "Open the .ab1 file a sequencing service sends back: chromatogram peaks, quality scores, end trimming and a clean sequence, all inside your browser.",
     gene: "Look a gene up by name in human, mouse, zebrafish, yeast, Arabidopsis and more: location, transcripts, sequences and pathways.",
     search: "Search NCBI nucleotide, protein, gene and PubMed from one box.",
@@ -116,7 +117,7 @@
     workbench: "workbench", primer: "primerview", search: "search", blast: "blast",
     literature: "literature", wiki: "wiki", structure: "structure", gel: "gel",
     calc: "calc", plasmid: "plasmid", stats: "stats", align: "align",
-    protein: "protein", assay: "assay", buffer: "buffer", gene: "gene", sanger: "sanger"
+    protein: "protein", assay: "assay", buffer: "buffer", gene: "gene", sanger: "sanger", crispr: "crispr"
   };
   var pending = {};
   function ensure(v) {
