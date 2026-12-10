@@ -61,6 +61,28 @@
   };
 
   // ---------- hand-off between benches ----------
+  // ---------- keep the whole site on the device ----------
+  // The service worker saves a file once it has been asked for, which means a student who
+  // opened three benches has three benches when the signal goes. This asks for everything
+  // once, so the rest is there too. It is a plain fetch per file: the service worker is
+  // already listening and stores each one as it arrives, so there is nothing to keep in step.
+  K.cacheAll = function (onProgress) {
+    var v = window.KOSHIKA_V || "", q = v ? "?v=" + v : "";
+    var files = ["/", "css/app.css" + q, "manifest.webmanifest", "vendor/3Dmol-min.js"];
+    Object.keys(LAZY).forEach(function (k) { files.push("js/" + LAZY[k] + ".js" + q); });
+    ["icons", "lang", "config", "seq", "core", "home", "account"].forEach(function (k) { files.push("js/" + k + ".js" + q); });
+    var done = 0, bytes = 0, failed = 0, total = files.length;
+    return files.reduce(function (chain, f) {
+      return chain.then(function () {
+        return fetch(f, { cache: "no-cache" })
+          .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+          .then(function (b) { bytes += b.size; })
+          .catch(function () { failed++; })
+          .then(function () { done++; if (onProgress) onProgress(done, total, bytes, failed); });
+      });
+    }, Promise.resolve()).then(function () { return { total: total, bytes: bytes, failed: failed }; });
+  };
+
   K.handoff = function (target, payload) { K.store.set("handoff." + target, payload); location.hash = "#/" + target; };
   K.takeHandoff = function (target) { var v = K.store.get("handoff." + target, null); if (v) K.store.set("handoff." + target, null); return v; };
   K.download = function (name, text, type) {
@@ -183,8 +205,34 @@
     var d = K.$("abDate"); if (d) d.textContent = K.built;
     var f = K.$("footVer"); if (f) f.textContent = "v" + K.version + (K.built ? " · " + K.built : "");
   }
+  // The offline button lives on a static page, so it is wired here rather than in a view.
+  function wireOffline() {
+    var b = K.$("offlineGo"), s = K.$("offlineStat");
+    if (!b || !s) return;
+    if (!("serviceWorker" in navigator) || location.protocol !== "https:") {
+      b.disabled = true;
+      s.textContent = "Saving for offline needs the live site at koshika-dun.vercel.app.";
+      return;
+    }
+    b.onclick = function () {
+      b.disabled = true;
+      K.cacheAll(function (done, total, bytes) {
+        s.textContent = "Saving " + done + " of " + total + " files · " + Math.round(bytes / 1024) + " KB";
+      }).then(function (r) {
+        b.disabled = false;
+        if (r.failed) {
+          s.textContent = r.failed + " of " + r.total + " files could not be fetched. Try again on a better connection.";
+        } else {
+          s.textContent = "Saved. " + Math.round(r.bytes / 1024) + " KB on this device; all nineteen benches now open offline.";
+          K.announce("Koshika saved for offline use");
+        }
+      });
+    };
+  }
+
   K.start = function () {
     stamp();
+    wireOffline();
     if (K.lang) try { K.lang.apply(K.lang.get()); } catch (e) {}
     if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
