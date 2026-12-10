@@ -80,7 +80,7 @@
   };
 
   // ---------- router ----------
-  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
+  var NAMES = { home: "Home", workbench: "Sequence Workbench", primer: "Primer Studio", search: "NCBI Search", blast: "BLAST", literature: "Literature", wiki: "Bacillus Wiki", structure: "3D Structures", gel: "Gel Simulator", calc: "Lab Calculators", plasmid: "Plasmid Studio", stats: "Stats & Graphs", align: "Alignment & Tree", account: "Account & Saved", about: "About", help: "Help & FAQ", privacy: "Privacy & Terms" };
   K.views = {};
   function route() {
     var parts = (location.hash.replace(/^#\/?/, "") || "home").split("/");

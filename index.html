@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261210a">
+<link rel="stylesheet" href="css/app.css?v=20261210b">
 </head>
 <body>
 <div class="top"><button id="menuBtn" aria-label="Open menu">☰</button><b>Koshika</b></div>
@@ -42,6 +42,7 @@
       <a href="#/calc"><span class="dot">🧮</span>Lab Calculators</a>
       <a href="#/plasmid"><span class="dot">🧷</span>Plasmid Studio</a>
       <a href="#/stats"><span class="dot">📊</span>Stats &amp; Graphs</a>
+      <a href="#/align"><span class="dot">🧬</span>Alignment &amp; Tree</a>
       <div class="sec">Knowledge</div>
       <a href="#/search"><span class="dot">🔎</span>NCBI Search</a>
       <a href="#/wiki"><span class="dot">🦠</span>Bacillus Wiki</a>
@@ -69,7 +70,7 @@
         <div class="row"><a class="btn" href="#/workbench">🧪 Open the Workbench</a><a class="btn ghost" href="#/primer">🧬 Design primers</a></div>
       </div>
       <div class="grid g4" style="margin-top:22px">
-        <div class="stat"><b>11</b><span>lab benches in one place</span></div>
+        <div class="stat"><b>12</b><span>lab benches in one place</span></div>
         <div class="stat"><b>₹0</b><span>free for every student</span></div>
         <div class="stat"><b>NCBI · EBI · PDB</b><span>live public data</span></div>
         <div class="stat"><b>📱 + 💻</b><span>phone and PC</span></div>
@@ -297,6 +298,36 @@
         </div>
       </div>
     </section>
+    <section data-view="align" class="hidden">
+      <div class="head"><div class="ic c-al">🌳</div><div><h1>Alignment &amp; Tree</h1><p>Line several sequences up against each other, see which letters every one of them shares, and draw the family tree those differences imply.</p></div></div>
+      <div class="grid gelgrid">
+        <div>
+          <div class="card">
+            <h3>Your sequences</h3>
+            <p class="note" style="margin-top:6px">Three to twelve sequences in FASTA form: a line starting with <span class="mono">&gt;</span> and a name, then the sequence. Up to 1600 letters each.</p>
+            <textarea class="in mono" id="alIn" rows="8" placeholder="&gt;Species A&#10;ATGAGAAAAGGC...&#10;&gt;Species B&#10;ATGAGAAAAGGT..."></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn" id="alRun">Align &amp; build tree</button><button class="btn line" id="alEx">Example</button><button class="btn line" id="alClear">Clear</button></div>
+            <p class="note" style="margin-top:8px">The example makes five sequences in your browser from one ancestor down a known tree, so you can check the method recovers it. For real data, use <a href="#/search">NCBI Search</a> or <a href="#/wiki">Bacillus Wiki</a> and paste the sequences here.</p>
+            <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+              <div><label class="l" for="alKind">Sequence type</label><select class="in" id="alKind"><option value="auto" selected>Detect automatically</option><option value="dna">DNA or RNA</option><option value="protein">Protein</option></select></div>
+              <div><label class="l" for="alTreeType">Tree method</label><select class="in" id="alTreeType"><option value="nj" selected>Neighbour joining</option><option value="upgma">UPGMA</option></select></div>
+            </div>
+            <label class="chip" style="margin-top:12px;display:inline-block"><input type="checkbox" id="alColour" checked> Colour the letters</label>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Family tree</h3>
+            <div style="background:#fff;border-radius:12px;margin-top:10px;display:flex;justify-content:center"><canvas id="alTreeCv" role="img" aria-label="Phylogenetic tree"></canvas></div>
+            <div class="row" style="margin-top:12px"><button class="btn sm" id="alPng">⬇ Tree PNG</button><button class="btn sm line" id="alNwk">⬇ Newick</button><button class="btn sm line" id="alFasta">⬇ Aligned FASTA</button><button class="btn sm alt" id="alSave">💾 Save</button></div>
+            <p class="note" style="margin-top:10px">Branch length is the estimated number of changes per letter, corrected for changes that happened twice at the same position.</p>
+          </div>
+        </div>
+        <div>
+          <div class="card"><h3>At a glance</h3><div id="alStat" style="margin-top:10px"></div></div>
+          <div class="card" style="margin-top:16px"><h3>Alignment</h3><div id="alOut" class="aln" style="margin-top:10px"></div></div>
+          <div class="card" style="margin-top:16px"><h3>Percent identity</h3><div id="alMatrix" style="margin-top:10px"></div></div>
+        </div>
+      </div>
+    </section>
     <section data-view="calc" class="hidden">
       <div class="head"><div class="ic c-ca">🧮</div><div><h1>Lab Calculators</h1><p>Everyday wet-lab maths with units: answers update as you type.</p></div></div>
       <div class="card" style="margin-bottom:16px"><input class="in" id="calcFind" placeholder="🔎 Find a calculator: dilution, primer, ligation, rpm…"></div>
@@ -312,6 +343,7 @@
           <details class="faq"><summary>Are the primers the same as Primer3 / Primer-BLAST?</summary><p>Koshika follows Primer3's published method with Primer-BLAST's default settings: nearest-neighbour Tm (SantaLucia 1998), the same complementarity and penalty rules. Use <b>Specificity check</b> to confirm a pair against a genome at NCBI before ordering.</p></details>
           <details class="faq"><summary>How accurate is the plasmid map and the cloning check?</summary><p>The map is drawn from your own sequence: positions, GC content and open reading frames are counted directly, and the restriction sites come from the 20 common enzymes listed in the Workbench. The cloning check tells you whether each enzyme cuts the vector exactly once and whether it would also cut inside your insert, and works out the sizes you should see on a gel. It does not know about methylation (Dam/Dcm), star activity, or which buffer suits a double digest, so confirm those with your enzyme supplier's chart before you digest.</p></details>
           <details class="faq"><summary>Which statistical test does Stats &amp; Graphs use?</summary><p>Two groups give Welch's unpaired t-test, which does not assume both groups have the same spread; tick <b>paired</b> for before-and-after readings on the same samples. Three or more groups give a one-way ANOVA with pairwise comparisons, and the Bonferroni column is the p value to quote, because comparing many pairs at once raises the chance of a false positive. The p values are computed from the t and F distributions in your browser, not read from a printed table. For small or skewed data sets, ask your guide whether a non-parametric test suits better.</p></details>
+          <details class="faq"><summary>How does Alignment &amp; Tree work, and can I trust the tree?</summary><p>It follows the same four steps as ClustalW and MUSCLE. First a fast k-mer comparison of every pair decides the order of work. Then neighbour joining (Saitou &amp; Nei 1987) builds a guide tree. Then the sequences are aligned progressively along that tree, profile against profile, with affine gap penalties (Gotoh 1982) and BLOSUM62 for protein. Finally the real distances are measured from the finished alignment and corrected for changes that happened twice at the same position (Jukes &amp; Cantor 1969 for DNA, Kimura's correction for protein), and the tree you see is built from those. The Example button makes five sequences in your browser from one ancestor down a known tree, so you can see for yourself that the method recovers it. For a published phylogeny you would still want bootstrap support values and a maximum-likelihood program such as RAxML or IQ-TREE; this bench is for seeing the relationships quickly and for teaching.</p></details>
           <details class="faq"><summary>Do I need an account?</summary><p>No. Every bench works without signing in. An account only keeps your saved sequences, primers and results across phone and PC.</p></details>
           <details class="faq"><summary>Can I use Koshika results in my project or thesis?</summary><p>Yes. Cite the original methods and databases listed under <a href="#/about">References</a>, and the accession numbers of the sequences you used.</p></details>
           <details class="faq"><summary>Literature shows "via PubMed". Why?</summary><p>Koshika searches Europe PMC first. If it is slow or unreachable on your network, PubMed at NCBI answers instead, so you always get papers.</p></details>
@@ -335,22 +367,23 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/config.js?v=20261210a"></script>
-<script src="js/seq.js?v=20261210a"></script>
-<script src="js/core.js?v=20261210a"></script>
-<script src="js/home.js?v=20261210a"></script>
-<script src="js/workbench.js?v=20261210a"></script>
-<script src="js/search.js?v=20261210a"></script>
-<script src="js/blast.js?v=20261210a"></script>
-<script src="js/literature.js?v=20261210a"></script>
-<script src="js/wiki.js?v=20261210a"></script>
-<script src="js/gel.js?v=20261210a"></script>
-<script src="js/calc.js?v=20261210a"></script>
-<script src="js/plasmid.js?v=20261210a"></script>
-<script src="js/stats.js?v=20261210a"></script>
-<script src="js/structure.js?v=20261210a"></script>
-<script src="js/primerview.js?v=20261210a"></script>
-<script src="js/account.js?v=20261210a"></script>
+<script src="js/config.js?v=20261210b"></script>
+<script src="js/seq.js?v=20261210b"></script>
+<script src="js/core.js?v=20261210b"></script>
+<script src="js/home.js?v=20261210b"></script>
+<script src="js/workbench.js?v=20261210b"></script>
+<script src="js/search.js?v=20261210b"></script>
+<script src="js/blast.js?v=20261210b"></script>
+<script src="js/literature.js?v=20261210b"></script>
+<script src="js/wiki.js?v=20261210b"></script>
+<script src="js/gel.js?v=20261210b"></script>
+<script src="js/calc.js?v=20261210b"></script>
+<script src="js/plasmid.js?v=20261210b"></script>
+<script src="js/stats.js?v=20261210b"></script>
+<script src="js/align.js?v=20261210b"></script>
+<script src="js/structure.js?v=20261210b"></script>
+<script src="js/primerview.js?v=20261210b"></script>
+<script src="js/account.js?v=20261210b"></script>
 <script>Koshika.start();</script>
 </body>
 </html>
