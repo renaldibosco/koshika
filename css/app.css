@@ -448,3 +448,30 @@ ul.chk .si.ok{color:var(--green)}
 ul.chk .si.no{color:var(--amber)}
 #menuBtn .bi{margin:0}
 #menuBtn .bi svg{width:22px;height:22px}
+
+/* ---------- icon styles: the same drawings, seven ways ---------- */
+/* 1 fine — hairline, flat ends, sharp corners: a technical drawing */
+:root[data-icons=fine] svg{stroke-width:1.15;stroke-linecap:butt;stroke-linejoin:miter}
+/* 2 line — the default: 1.75, rounded */
+/* 3 bold — heavier, easiest to read on a small phone */
+:root[data-icons=bold] svg{stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+/* 4 schematic — square ends and mitred corners, like an engineering diagram */
+:root[data-icons=schematic] svg{stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+/* 5 soft — thick and fully rounded, friendlier */
+:root[data-icons=soft] svg{stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+/* 6 plated — each icon on its own tinted plate */
+:root[data-icons=plated] .nav a .dot,:root[data-icons=plated] .calc h3 .ci,
+:root[data-icons=plated] .res h4 .ri,:root[data-icons=plated] .bi{
+  background:color-mix(in srgb,var(--bench) 14%,transparent);border-radius:9px;padding:5px;color:var(--bench)
+}
+:root[data-icons=plated] .nav a .dot{background:rgba(255,255,255,.14);color:#fff;padding:0}
+:root[data-icons=plated] .nav a.on .dot{background:color-mix(in srgb,var(--r1) 12%,transparent);color:var(--r1)}
+/* 7 mono — one ink colour everywhere, nothing tinted */
+:root[data-icons=mono] svg{stroke-width:1.6}
+:root[data-icons=mono] .calc h3 .ci,:root[data-icons=mono] .pw-eye,
+:root[data-icons=mono] .res h4 .ri,:root[data-icons=mono] .empty .big[data-ic]{color:var(--ink2)}
+:root[data-icons=mono] .head .ic{background:var(--ink)!important;box-shadow:var(--lift)}
+:root[data-icons=mono] .mod .ic{background:var(--ink)!important}
+.ap .seg.wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:transparent;padding:0}
+.ap .seg.wrap button{border-radius:9px;background:var(--soft);padding:7px 4px;font-size:12px}
+.ap .seg.wrap button.on{background:var(--brand);color:var(--onbrand)}
