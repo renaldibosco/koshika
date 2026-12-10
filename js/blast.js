@@ -42,7 +42,7 @@
     curKey = k;
     if (window.Notification && Notification.permission === "default") try { Notification.requestPermission(); } catch (e) {}
     clearTimeout(timer); $("blGo").disabled = true; status("Sending to NCBI…", true);
-    K.loading($("blOut"), "Your search is queued at NCBI BLAST. It usually takes 1 to 5 minutes. You can use other benches meanwhile: Koshika will alert you when it is ready.");
+    K.loading($("blOut"), "Your search is queued at NCBI BLAST. Often a few minutes, sometimes much longer when their servers are busy. You can use other benches meanwhile: Koshika will alert you when it is ready.");
     K.net(URL_, { method: "POST", body: form(p), contentType: "application/x-www-form-urlencoded", proxy: true })
       .then(function (html) {
         var rid = (html.match(/RID = (\S+)/) || [])[1], rtoe = +((html.match(/RTOE = (\d+)/) || [])[1] || 20);

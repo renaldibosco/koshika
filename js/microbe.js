@@ -117,7 +117,7 @@
     var ck = "mb" + hash(SEQ.seq), hit = K.store.get(ck, null);
     if (hit && Date.now() - hit.t < 864e5) { K.toast("Shown from your recent searches"); return show(hit.j, hit.rid, true); }
     $("mbGo").disabled = true; status("Sending to NCBI…", true);
-    K.loading($("mbOut"), "The search is queued at NCBI, against the 16S sequences of named type strains. It usually takes one to five minutes. You can use other benches meanwhile.");
+    K.loading($("mbOut"), "The search is queued at NCBI, against the 16S sequences of named type strains. Often a few minutes, sometimes a good deal longer when their servers are busy. You can use other benches meanwhile, or close the page \u2014 the search is remembered and picked up when you come back.");
     K.net(URL_, { method: "POST", body: form(p), contentType: "application/x-www-form-urlencoded", proxy: true })
       .then(function (html) {
         var rid = (html.match(/RID = (\S+)/) || [])[1];
