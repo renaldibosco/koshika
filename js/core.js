@@ -111,11 +111,14 @@
     var v = NAMES[parts[0]] ? parts[0] : "home";
     document.querySelectorAll("[data-view]").forEach(function (s) { s.classList.toggle("hidden", s.getAttribute("data-view") !== v); });
     document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#/" + v); });
-    K.$("crumb").textContent = "Koshika  ›  " + NAMES[v];
+    var cname = NAMES[v];
+    if (K.lang && K.lang.get() !== "en" && K.lang.word) cname = K.lang.word(cname) || cname;
+    K.$("crumb").textContent = "Koshika  ›  " + cname;
     document.title = (v === "home" ? "Koshika · India's Dry Laboratory" : NAMES[v] + " · Koshika");
     var md = document.querySelector('meta[name="description"]');
     if (md && DESC[v]) md.setAttribute("content", DESC[v]);
     if (K.fillIcons) K.fillIcons();
+    if (K.lang && v === "home") try { K.lang.apply(K.lang.get()); } catch (e) {}
     K.$("rail").classList.remove("open"); var sc = document.querySelector(".scrim"); if (sc) sc.remove();
     if (K.views[v] && K.views[v].show) K.views[v].show(parts.slice(1));
     window.scrollTo(0, 0);
@@ -130,6 +133,7 @@
   }
   K.start = function () {
     stamp();
+    if (K.lang) try { K.lang.apply(K.lang.get()); } catch (e) {}
     if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
     window.addEventListener("hashchange", route); route();
@@ -155,6 +159,9 @@
         '<div class="lab">Mode</div>' + seg("mode", [["light", "Light"], ["dark", "Dark"], ["system", "Auto"]]) +
         '<div class="lab">Accent colour</div><div class="sw">' + ACC.map(function (a) { return '<button data-a="' + a[0] + '" title="' + a[2] + '" aria-label="' + a[2] + '" style="background:' + a[1] + '"' + (AP.accent === a[0] ? ' class="on"' : "") + "></button>"; }).join("") + "</div>" +
         '<div class="lab">Text size</div>' + seg("size", [["s", "A−"], ["m", "A"], ["l", "A+"], ["xl", "A++"]]) +
+        (K.lang ? '<div class="lab">Language</div><div class="seg" data-k="lang">' + K.lang.list.map(function (L) {
+          return '<button data-l="' + L.code + '"' + (K.lang.get() === L.code ? ' class="on"' : "") + ">" + L.label + "</button>";
+        }).join("") + '</div><p class="hint" id="langNote"></p>' : "") +
         '<p class="hint">Saved on this device. Auto follows your phone or computer setting.</p></div>';
       document.body.appendChild(el);
       var close = function () { el.remove(); document.removeEventListener("keydown", esc_); };
@@ -165,6 +172,7 @@
         if (t === el || t.classList.contains("x")) return close();
         if (t.dataset.a) { AP.accent = t.dataset.a; el.querySelectorAll(".sw button").forEach(function (b) { b.classList.toggle("on", b === t); }); apply(); }
         if (t.dataset.v) { var k = t.parentNode.dataset.k; AP[k] = t.dataset.v; t.parentNode.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === t); }); apply(); }
+        if (t.dataset.l && K.lang) { K.lang.set(t.dataset.l); t.parentNode.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === t); }); var n = K.$("langNote"); if (n) n.textContent = t.dataset.l === "en" ? "" : "The benches stay in English: gene and enzyme names are the same in every laboratory."; }
       };
       el.querySelector(".x").focus();
     };

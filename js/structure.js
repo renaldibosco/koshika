@@ -40,20 +40,23 @@
     K.json("https://alphafold.ebi.ac.uk/api/prediction/" + acc)
       .then(function (r) {
         var m = r && r[0];
-        if (!m || !m.pdbUrl) throw new Error("AlphaFold has no model for " + acc);
-        return K.net(m.pdbUrl).then(function (text) { return { text: text, m: m }; });
+        // AlphaFold is changing some field names, so read whichever is present and
+        // never build the file URL by hand: its version number drifts (v4, v6, …).
+        var url = m && (m.pdbUrl || m.structureUrl || m.modelUrl);
+        if (!url) throw new Error("AlphaFold has no model for " + acc);
+        return K.net(url).then(function (text) { return { text: text, m: m, url: url }; });
       })
       .then(function (d) {
         isAF = true;
         return showPdb(d.text, acc).then(function (c) {
           var m = d.m;
           $("stInfo").innerHTML = '<h3>' + esc(acc) + ' <span class="tag pred">predicted</span></h3>' +
-            "<p>" + esc(m.uniprotDescription || "") + "</p>" +
+            "<p>" + esc(m.uniprotDescription || m.uniprotId || "") + "</p>" +
             '<dl class="kv"><dt>Organism</dt><dd>' + esc(m.organismScientificName || "–") + "</dd>" +
             "<dt>Gene</dt><dd>" + esc(m.gene || "–") + "</dd>" +
             "<dt>Residues</dt><dd>" + K.fmt(c.residues, 0) + "</dd>" +
             "<dt>Atoms</dt><dd>" + K.fmt(c.atoms, 0) + "</dd>" +
-            "<dt>Model</dt><dd>AlphaFold " + esc(m.latestVersion ? "v" + m.latestVersion : "") + "</dd></dl>" +
+            "<dt>Model</dt><dd>AlphaFold " + esc((/model_(v\d+)/.exec(d.url) || [, ""])[1]) + "</dd></dl>" +
             '<div class="callout" style="margin-top:12px">This is a <b>prediction</b>, not an experimental structure. Choose <b>Confidence (pLDDT)</b> in the style box to see which parts the model is sure about: dark blue is very high, yellow and orange are low and often mean a floppy region with no fixed shape at all.</div>' +
             '<div class="row" style="margin-top:12px"><a class="btn sm line" target="_blank" rel="noopener" href="https://alphafold.ebi.ac.uk/entry/' + esc(acc) + '">AlphaFold ↗</a><a class="btn sm line" target="_blank" rel="noopener" href="https://www.uniprot.org/uniprotkb/' + esc(acc) + '">UniProt ↗</a><button class="btn sm line" id="stSave">Save</button></div>';
           $("stSave").onclick = function () { K.saved.add("structure", acc + " · " + (m.uniprotDescription || "").slice(0, 90) + " (AlphaFold)", { af: acc }); };
