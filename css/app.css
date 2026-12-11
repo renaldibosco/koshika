@@ -532,6 +532,18 @@ body[data-bench=microbe]{--bench:#0d9488}
 .calc .f .off{opacity:.45}
 .calc .f .off input{background:var(--soft)}
 
+
+/* "you are looking at an old copy": has to be visible without being a modal, because the
+   page underneath may be the only thing that works if the network is bad */
+.updbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:12px;
+  max-width:min(560px,calc(100vw - 24px));background:#0f172a;color:#fff;padding:12px 14px;border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.35);font-size:14.5px;line-height:1.45}
+.updbar span{flex:1}
+.updbar .btn{flex:none;background:#fff;color:#0f172a;border:0}
+.updbar .x{flex:none;background:transparent;border:0;color:#cbd5e1;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+@media(max-width:480px){.updbar{flex-wrap:wrap;bottom:10px}.updbar span{flex:1 0 100%}}
+@media print{.updbar{display:none!important}}
+
 /* ---------- PRACTICALS ---------- */
 .prac{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px;box-shadow:var(--lift)}
 .prachead{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}

@@ -203,7 +203,7 @@
   function stamp() {
     ["abVer", "abVer2"].forEach(function (id) { var e = K.$(id); if (e) e.textContent = K.version; });
     var d = K.$("abDate"); if (d) d.textContent = K.built;
-    var f = K.$("footVer"); if (f) f.textContent = "v" + K.version + (K.built ? " · " + K.built : "");
+    var f = K.$("footVer"); if (f) f.textContent = "v" + K.version + (K.built ? " · " + K.built : "") + (window.KOSHIKA_V ? " · build " + window.KOSHIKA_V : "");
   }
   // The offline button lives on a static page, so it is wired here rather than in a view.
   function wireOffline() {
@@ -242,9 +242,57 @@
     return false;
   }
 
+  // ---------- am I looking at an old copy? ----------
+  // The service worker falls back to the saved page when the network is slow, and that saved
+  // page asks for the script URLs of the build it came from, so the whole app can quietly be
+  // a week old with nothing on screen to say so. This asks the server what the current build
+  // is and offers a real way out. It catches every cause — stale worker cache, stale browser
+  // cache, a tab left open for days — because it compares what is running with what is live
+  // rather than trying to reason about which cache did it.
+  function offerUpdate(live) {
+    if (document.getElementById("updBar")) return;
+    var bar = document.createElement("div");
+    bar.id = "updBar"; bar.className = "updbar"; bar.setAttribute("role", "status");
+    bar.innerHTML = '<span>You are viewing a saved copy of Koshika. A newer version is available.</span>' +
+      '<button class="btn sm" id="updGo">Update</button><button class="x" id="updNo" aria-label="Dismiss">\u00d7</button>';
+    document.body.appendChild(bar);
+    announce("A newer version of Koshika is available");
+    K.$("updNo").onclick = function () { bar.remove(); };
+    K.$("updGo").onclick = function () {
+      K.$("updGo").disabled = true; K.$("updGo").textContent = "Updating\u2026";
+      var done = function () { location.replace(location.pathname + "?u=" + Date.now() + location.hash); };
+      // clear every saved copy and retire the worker, or the reload just serves the same files
+      var jobs = [];
+      try { if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })); } catch (e) {}
+      try {
+        if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+          return Promise.all(rs.map(function (r) { return r.unregister(); }));
+        }));
+      } catch (e) {}
+      Promise.all(jobs).catch(function () {}).then(done);
+      setTimeout(done, 4000);   // never leave the button spinning
+    };
+  }
+
+  function checkBuild() {
+    if (!navigator.onLine || !window.fetch) return;
+    var mine = window.KOSHIKA_V;
+    if (!mine) return;
+    fetch("js/config.js?fresh=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (txt) {
+        if (!txt) return;
+        var m = /KOSHIKA_V\s*=\s*"([^"]+)"/.exec(txt);
+        if (m && m[1] && m[1] !== mine) offerUpdate(m[1]);
+      })
+      .catch(function () {});
+  }
+
   K.start = function () {
     stamp();
     wireOffline();
+    // after first paint, and only once: this is a diagnosis, not part of loading the page
+    setTimeout(checkBuild, 3500);
     // Load the account module only for someone it concerns: a saved session to restore, or a
     // confirmation or password-reset link that brought them here. Opening #/account loads it
     // through the ordinary lazy route. Everything in core guards on K.account being absent,
@@ -253,7 +301,7 @@
       ensure("account").catch(function () {});
     }
     if (K.lang) try { K.lang.apply(K.lang.get()); } catch (e) {}
-    if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
     window.addEventListener("hashchange", route); route();
     // ---------- appearance: mode, accent, text size ----------
