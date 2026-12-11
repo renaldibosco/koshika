@@ -7,7 +7,7 @@
 // becomes that old build. Waiting longer for the real page is the lesser cost, and core.js
 // now checks the live build number after loading and offers an update when they disagree.
 // Data from NCBI, Europe PMC, RCSB, SubtiWiki, Supabase and /api is never cached here.
-var CACHE = "koshika-v20261211m";
+var CACHE = "koshika-v20261211n";
 
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {

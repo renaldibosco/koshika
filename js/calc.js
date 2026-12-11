@@ -20,6 +20,7 @@
     return num(x / best[1]) + " " + best[0];
   }
   function num(v) { if (!isFinite(v)) return "—"; var a = Math.abs(v); return (a >= 1000 ? Math.round(v).toLocaleString("en-IN") : a >= 100 ? v.toFixed(1) : a >= 10 ? v.toFixed(2) : a >= 0.01 ? v.toFixed(3) : v.toPrecision(3)).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ""); }
+  function said(f, k) { var r = f.$ && f.$[k]; return r ? num(r.n) + (r.u ? " " + r.u : "") : "—"; }
   function bad(m) { return '<span class="errline">' + m + "</span>"; }
   function sci(v) { if (!isFinite(v) || v <= 0) return "—"; var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e); return m.toFixed(2) + " × 10<sup>" + e + "</sup>"; }
   // volume in mL, which is what a bench worker actually measures
@@ -30,8 +31,9 @@
       fields: [["mw", "Molecular weight (g/mol)", null, 58.44], ["c", "Concentration", CONC, 1, "M"], ["v", "Final volume", VOL, 100, "mL"]],
       run: function (f) { var g = f.c * f.v * f.mw; return "Weigh <b>" + fmt(g, MASS) + "</b><small>Dissolve in a little less than " + fmt(f.v, VOL) + ", then make up to volume.</small>"; },
       work: function (f) { return ["mass = concentration × volume × molecular weight",
-        "mass = " + num(f.c) + " mol/L × " + num(f.v) + " L × " + num(f.mw) + " g/mol",
-        "mass = " + num(f.c * f.v * f.mw) + " g"]; } },
+        "mass = " + said(f, "c") + " × " + said(f, "v") + " × " + num(f.mw) + " g/mol",
+        "mass = " + fmt(f.c * f.v * f.mw, MASS),
+        "Converted to moles per litre and litres first, so the result comes out in grams."]; } },
 
     { id: "dil", icon: "buffer", title: "Dilution (C₁V₁ = C₂V₂)", desc: "Solve for whichever one of the four you do not know.",
       fields: [["solve", "Solve for", [["V₁ — volume of stock to take", "v1"], ["C₁ — stock concentration", "c1"], ["C₂ — final concentration", "c2"], ["V₂ — final volume", "v2"]], 0, null, "select"],
@@ -53,11 +55,15 @@
       },
       work: function (f) {
         var s = f.solve, L = { v1: "V₁ = C₂V₂ ÷ C₁", c1: "C₁ = C₂V₂ ÷ V₁", c2: "C₂ = C₁V₁ ÷ V₂", v2: "V₂ = C₁V₁ ÷ C₂" }[s];
-        var sub = { v1: "V₁ = (" + num(f.c2) + " M × " + num(f.v2) + " L) ÷ " + num(f.c1) + " M",
-                    c1: "C₁ = (" + num(f.c2) + " M × " + num(f.v2) + " L) ÷ " + num(f.v1) + " L",
-                    c2: "C₂ = (" + num(f.c1) + " M × " + num(f.v1) + " L) ÷ " + num(f.v2) + " L",
-                    v2: "V₂ = (" + num(f.c1) + " M × " + num(f.v1) + " L) ÷ " + num(f.c2) + " M" }[s];
-        return ["C₁V₁ = C₂V₂, rearranged: " + L, sub, "Everything is converted to moles per litre and litres first, so the units cancel."];
+        var sub = { v1: "V₁ = (" + said(f, "c2") + " × " + said(f, "v2") + ") ÷ " + said(f, "c1"),
+                    c1: "C₁ = (" + said(f, "c2") + " × " + said(f, "v2") + ") ÷ " + said(f, "v1"),
+                    c2: "C₂ = (" + said(f, "c1") + " × " + said(f, "v1") + ") ÷ " + said(f, "v2"),
+                    v2: "V₂ = (" + said(f, "c1") + " × " + said(f, "v1") + ") ÷ " + said(f, "c2") }[s];
+        var ans = { v1: fmt(f.c2 * f.v2 / f.c1, VOL), c1: fmt(f.c2 * f.v2 / f.v1, CONC),
+                    c2: fmt(f.c1 * f.v1 / f.v2, CONC), v2: fmt(f.c1 * f.v1 / f.c2, VOL) }[s];
+        var cancels = s === "v1" || s === "v2" ? "The concentration units cancel, leaving a volume." : "The volume units cancel, leaving a concentration.";
+        return ["C₁V₁ = C₂V₂, rearranged: " + L, sub, "= " + ans,
+          cancels + " Mix the units if you like — millilitres with litres, mM with M — the conversion is done for you before dividing."];
       } },
 
     { id: "a260", icon: "helix", title: "Nucleic acid from A₂₆₀", desc: "Concentration from a spectrophotometer reading, with the purity check.",
@@ -104,7 +110,7 @@
       work: function (f) {
         var unit = f.kind === "wv" ? "g" : "mL";
         return [(f.kind === "wv" ? "grams" : "millilitres") + " = % × final volume in mL ÷ 100",
-          "= " + num(f.p) + " × " + num(f.v * 1e3) + " ÷ 100",
+          "= " + num(f.p) + " × " + num(f.v * 1e3) + " mL ÷ 100" + (f.$ && f.$.v && f.$.v.u !== "mL" ? "   (" + said(f, "v") + " is " + num(f.v * 1e3) + " mL)" : ""),
           "= " + num(f.p * (f.v * 1e3) / 100) + " " + unit];
       } },
 
@@ -116,7 +122,8 @@
         return "Take <b>" + fmt(take, VOL) + "</b> of " + num(f.s) + "× stock, add <b>" + fmt(f.v - take, VOL) + "</b> of water<small>A " + num(f.s / f.w) + "× dilution. For TAE, TBE, PBS and SDS running buffer this is the whole calculation.</small>";
       },
       work: function (f) { var take = f.v * f.w / f.s; return ["stock volume = final volume × working strength ÷ stock strength",
-        "= " + mL(f.v) + " mL × " + num(f.w) + " ÷ " + num(f.s), "= " + mL(take) + " mL of stock, topped up with " + mL(f.v - take) + " mL of water"]; } },
+        "= " + said(f, "v") + " × " + num(f.w) + " ÷ " + num(f.s),
+        "= " + fmt(take, VOL) + " of stock, topped up with " + fmt(f.v - take, VOL) + " of water"]; } },
 
     { id: "pri", icon: "primer", title: "Primer resuspension", desc: "Make a 100 µM stock and 10 µM working primer from the nmol on the tube.",
       fields: [["n", "Amount on the tube (nmol)", null, 25], ["s", "Stock concentration (µM)", null, 100], ["w", "Working concentration (µM)", null, 10], ["wv", "Working volume to make (µL)", null, 100]],
@@ -191,7 +198,7 @@
   }
 
   function read(c) {
-    var v = {}, ok = true;
+    var v = {}, ok = true, raw = {};
     // selects first, because one of them may decide which number is not needed
     c.fields.forEach(function (fd) {
       if (fd[5] !== "select") return;
@@ -209,18 +216,34 @@
       else if (!(x > 0)) ok = false;
       var u = $("cl_" + c.id + "_" + fd[0] + "_u");
       v[fd[0]] = x * (u ? +u.value : 1);
+      // the working is written in the units the student typed, not in base units: someone
+      // who entered 1 mM should not have to recognise themselves in "0.001 M"
+      raw[fd[0]] = { n: x, u: u ? u.options[u.selectedIndex].text : "" };
     });
+    v.$ = raw;
     return ok ? v : null;
   }
 
+  var opened = {};   // which calculators have their working showing
+  var last = {};     // the last answer rendered, so an event that changes nothing rebuilds nothing
   function update(c) {
     var v = read(c), el = $("cl_" + c.id + "_ans");
-    if (!v) { el.innerHTML = '<span class="note">Enter a positive number in every box.</span>'; return; }
+    var d = el.querySelector("details");
+    if (d) opened[c.id] = d.open;
+    if (!v) { var m = '<span class="note">Enter a positive number in every box.</span>';
+      if (last[c.id] !== m) { last[c.id] = m; el.innerHTML = m; } return; }
     var out = c.run(v), steps = c.work ? c.work(v) : null;
     if (out.indexOf("errline") >= 0) steps = null;   // no working for an answer that does not exist
-    el.innerHTML = out + (steps
-      ? '<details class="work"><summary>Show the working</summary><ol>' + steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol></details>"
+    var html = out + (steps
+      ? '<details class="work"' + (opened[c.id] ? " open" : "") + '><summary>Show the working</summary><ol>' + steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol></details>"
       : "");
+    // Tapping "Show the working" just after editing a box blurs that box, which fires change,
+    // which used to rebuild this panel and undo the tap. Nothing has changed, so build nothing.
+    if (last[c.id] === html) return;
+    last[c.id] = html;
+    el.innerHTML = html;
+    var nd = el.querySelector("details");
+    if (nd) nd.addEventListener("toggle", function () { opened[c.id] = nd.open; });
   }
 
   K.views.calc = {
