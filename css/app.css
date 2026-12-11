@@ -198,10 +198,24 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .callout{border-left:4px solid var(--saffron);background:rgba(245,158,11,.1);padding:10px 14px;border-radius:10px;font-size:14.5px;color:var(--ink2)}
 .chip input{accent-color:var(--brand);margin:0 4px 0 0;vertical-align:-1px}
 .c-ge{background:linear-gradient(135deg,#0f766e,#22d3ee)}.c-pl{background:linear-gradient(135deg,#4338ca,#a78bfa)}.c-sg{background:linear-gradient(135deg,#0369a1,#38bdf8)}.c-al{background:linear-gradient(135deg,#15803d,#86efac)}.c-pt{background:linear-gradient(135deg,#9333ea,#f0abfc)}.c-as{background:linear-gradient(135deg,#0e7490,#67e8f9)}.c-bf{background:linear-gradient(135deg,#b45309,#fcd34d)}.c-gn{background:linear-gradient(135deg,#1d4ed8,#93c5fd)}.c-sq{background:linear-gradient(135deg,#be123c,#fda4af)}.c-cr{background:linear-gradient(135deg,#065f46,#5eead4)}.c-ca{background:linear-gradient(135deg,#c2410c,#fb923c)}.c-tc{background:linear-gradient(135deg,#9a3412,#fdba74)}
-.calc h3{display:flex;align-items:center;gap:8px}.calc .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.calc h3{display:flex;align-items:center;gap:8px}.calc .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
 .calc .ans{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:600;min-height:46px}
 .calc .ans small{display:block;font-weight:500;color:var(--mute);margin-top:4px}
-.unit{display:flex;gap:6px}.unit .in{flex:1}.unit select{width:auto;flex:none}
+/* the number must never be clipped by its unit dropdown: inputs have a default min-width
+   that stops them shrinking inside a flex row, which on a phone eats the last digit */
+.unit{display:flex;gap:6px}
+/* on a phone, two number-plus-unit pairs side by side leave about 60px for the number,
+   which clips a three-digit volume. One field per row instead. */
+@media(max-width:430px){.calc .f{grid-template-columns:1fr}}
+
+.unit .in{min-width:0}
+/* the spinner arrows take about 17px and push the last digit out of view; these are
+   decimal lab values that people type, and inputmode="decimal" already gives phones
+   the right keypad */
+.unit input[type=number]{-moz-appearance:textfield}
+.unit input[type=number]::-webkit-outer-spin-button,.unit input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit input{flex:1 1 auto}
+.unit select{flex:0 0 auto;width:auto;padding-left:8px;padding-right:22px;background-position:right 6px center}.unit .in{flex:1}.unit select{width:auto;flex:none}
 .gelgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
 @media(max-width:980px){.gelgrid{grid-template-columns:1fr}.gelgrid>div:last-child{order:-1}}
 
@@ -503,6 +517,20 @@ tr.hl{background:color-mix(in srgb,var(--bench,var(--brand)) 9%,transparent)}
 tr.hl td{font-weight:650}
 body[data-bench=microbe]{--bench:#0d9488}
 .c-mb{background:linear-gradient(135deg,#0f766e,#5eead4)}
+
+
+/* the working, shown on request: a number a student cannot reproduce by hand
+   is a number they cannot defend in a viva */
+.calc .work{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}
+.calc .work summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--bench,var(--brand));list-style:none;display:flex;gap:6px;align-items:center}
+.calc .work summary::-webkit-details-marker{display:none}
+.calc .work summary::before{content:"+";font-weight:800;width:12px}
+.calc .work[open] summary::before{content:"\2212"}
+.calc .work ol{margin:8px 0 0;padding-left:20px}
+.calc .work li{font-weight:500;color:var(--mute);font-size:13.5px;line-height:1.65;margin-bottom:5px}
+.calc .ans .errline{font-weight:600;color:var(--bad,#b91c1c)}
+.calc .f .off{opacity:.45}
+.calc .f .off input{background:var(--soft)}
 
 /* ---------- PRACTICALS ---------- */
 .prac{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px;box-shadow:var(--lift)}
