@@ -164,8 +164,14 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 :root[data-size=l] .main{zoom:1.12}
 :root[data-size=xl] .main{zoom:1.25}
 
-.ap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:flex-end;padding:70px 20px 20px;background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
-.ap .panel{width:min(380px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.3);padding:20px}
+/* The panel has grown to seven sections. On a phone that is taller than the window, so the
+   overlay itself has to scroll — without this the last settings simply cannot be reached. */
+.ap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:flex-end;padding:70px 20px 20px;background:rgba(15,23,42,.35);backdrop-filter:blur(2px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* max-height + its own scrollbar, not the overlay's. A flex item taller than its container
+   overflows UPWARD past the top of the screen, and scrollTop cannot go negative, so the
+   title and the first settings become unreachable however much you swipe. Capping the
+   panel keeps it inside the overlay and lets it scroll itself. */
+.ap .panel{width:min(380px,100%);flex:0 0 auto;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.3);padding:20px}
 .ap h3{font-size:19px;display:flex;align-items:center;gap:8px}
 .ap .x{margin-left:auto;border:0;background:var(--line2);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:18px}
 .ap .lab{font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
@@ -176,7 +182,11 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .sw button{aspect-ratio:1;border-radius:50%;border:3px solid var(--card);outline:2px solid transparent;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .sw button.on{outline-color:var(--ink)}
 .ap .hint{font-size:13px;color:var(--mute);margin-top:6px}
-@media(max-width:600px){.ap{padding:0;align-items:flex-end}.ap .panel{border-radius:22px 22px 0 0;width:100%}}
+/* On a phone this is a bottom sheet. align-items:flex-end means anything taller than the
+   screen overflows upward, off the top, where no amount of swiping reaches it. Capped so
+   it scrolls inside itself and a strip of backdrop stays tappable to dismiss. dvh keeps
+   it right when the browser bar shows and hides; vh first for anything that lacks dvh. */
+@media(max-width:600px){.ap{padding:0;align-items:flex-end}.ap .panel{border-radius:22px 22px 0 0;width:100%;max-height:86vh;max-height:86dvh}}
 
 .site-foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .site-foot .sp{flex:1}.site-foot a{color:var(--mute);text-decoration:none}.site-foot a:hover{color:var(--brand)}
