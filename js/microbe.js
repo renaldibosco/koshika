@@ -13,7 +13,17 @@
   var K = window.Koshika, $ = K.$, esc = K.esc;
 
   var URL_ = "https://blast.ncbi.nlm.nih.gov/Blast.cgi";
-  var DB = "rRNA_typestrains/16S_ribosomal_RNA";
+  // Searched against RefSeq rRNA sequences from type material, which is the right comparison
+  // for naming an isolate: one named reference culture per species.
+  //
+  // Not against NCBI's "rRNA_typestrains/16S_ribosomal_RNA" database, which is the obvious
+  // choice and the wrong one. Through the URL API that database is not on the fast path:
+  // asked for an estimate on the same short query at the same moment, NCBI said 26,407
+  // seconds for it and 30 seconds for core_nt. Searches against it sat WAITING for half an
+  // hour and more and never came back. Restricting core_nt with an Entrez filter gives the
+  // same set of records — the NR_ targeted-loci accessions — in about half a minute.
+  var DB = "core_nt";
+  var ENTREZ = 'biomol_rrna[PROP] AND sequence_from_type[Filter]';
 
   // Yarza et al. 2014, Table 1. Lowest rank the identity still supports.
   var RANKS = [
@@ -112,7 +122,7 @@
     if (!SEQ) return K.toast("Paste a 16S sequence first");
     if (SEQ.len < 100) return K.toast("Too short to search");
     var p = {
-      CMD: "Put", PROGRAM: "blastn", MEGABLAST: "on", DATABASE: DB,
+      CMD: "Put", PROGRAM: "blastn", MEGABLAST: "on", DATABASE: DB, ENTREZ_QUERY: ENTREZ,
       QUERY: Seq.fasta(SEQ.name, SEQ.seq), HITLIST_SIZE: 25, FORMAT_TYPE: "JSON2_S",
       TOOL: (K.cfg && K.cfg.ncbiTool) || "koshika"
     };
@@ -120,7 +130,7 @@
     var ck = "mb" + hash(SEQ.seq), hit = K.store.get(ck, null);
     if (hit && Date.now() - hit.t < 864e5) { K.toast("Shown from your recent searches"); return show(hit.j, hit.rid, true); }
     $("mbGo").disabled = true; status("Sending to NCBI…", true);
-    K.loading($("mbOut"), "The search is queued at NCBI, against the 16S sequences of named type strains. Often a few minutes, sometimes a good deal longer when their servers are busy. You can use other benches meanwhile, or close the page \u2014 the search is remembered and picked up when you come back.");
+    K.loading($("mbOut"), "The search is queued at NCBI, against the rRNA sequences of named type strains. Usually about a minute. You can use other benches meanwhile, or close the page \u2014 the search is remembered and picked up when you come back.");
     K.net(URL_, { method: "POST", body: form(p), contentType: "application/x-www-form-urlencoded", proxy: true })
       .then(function (html) {
         var rid = (html.match(/RID = (\S+)/) || [])[1];
@@ -144,7 +154,7 @@
       var el = Math.round((Date.now() - t0) / 1000);
       var elapsed = el >= 60 ? Math.floor(el / 60) + " min " + (el % 60) + "s" : el + "s";
       status("Running at NCBI · request " + rid + " · next check in " + left + "s · " + elapsed + " elapsed"
-        + (el > 300 ? " · NCBI is busy. You can leave this page and come back: the result is kept for 24 hours." : ""), true);
+        + (el > 180 ? " · Longer than usual. You can leave this page and come back: the result is kept for 24 hours." : ""), true);
       if (left-- > 0) { timer = setTimeout(tick, 1000); return; }
       K.net(URL_ + "?" + form({ CMD: "Get", FORMAT_OBJECT: "SearchInfo", RID: rid }), { proxy: true }).then(function (t) {
         var st = (t.match(/Status=(\w+)/) || [])[1];

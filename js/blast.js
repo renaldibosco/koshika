@@ -3,7 +3,7 @@
   var K = window.Koshika, $ = K.$, esc = K.esc;
   var URL_ = "https://blast.ncbi.nlm.nih.gov/Blast.cgi";
   var DBS = {
-    blastn: [["core_nt", "Core nucleotide (core_nt)"], ["rRNA_typestrains/16S_ribosomal_RNA", "16S rRNA (bacteria & archaea type strains)"], ["refseq_rna", "RefSeq RNA"], ["refseq_genomes", "RefSeq genomes"]],
+    blastn: [["core_nt", "Core nucleotide (core_nt)"], ["16S", "16S rRNA (bacteria & archaea type strains)"], ["refseq_rna", "RefSeq RNA"], ["refseq_genomes", "RefSeq genomes"]],
     blastp: [["nr", "Non-redundant proteins (nr)"], ["refseq_protein", "RefSeq proteins"], ["swissprot", "UniProtKB/Swiss-Prot"], ["pdb", "PDB proteins"]],
     blastx: [["nr", "Non-redundant proteins (nr)"], ["swissprot", "UniProtKB/Swiss-Prot"], ["refseq_protein", "RefSeq proteins"]],
     tblastn: [["core_nt", "Core nucleotide (core_nt)"], ["refseq_rna", "RefSeq RNA"]]
@@ -33,7 +33,14 @@
   function run() {
     var recs = Seq.parse($("blIn").value); if (!recs.length) return K.toast("Paste a query sequence first");
     var q = Seq.fasta(recs[0].name, recs[0].seq), prog = $("blProg").value, org = $("blOrg").value.trim();
-    var p = { CMD: "Put", PROGRAM: prog, DATABASE: $("blDb").value, QUERY: q, HITLIST_SIZE: 50, FORMAT_TYPE: "JSON2_S", TOOL: K.cfg.ncbiTool || "koshika" };
+    // "16S" is our own label, not a database NCBI has. NCBI's rRNA_typestrains database is
+    // not on the fast path through this API — it estimates seven hours where core_nt
+    // estimates thirty seconds — so the same records are reached by filtering core_nt down
+    // to rRNA sequences from type material instead.
+    var db = $("blDb").value, entrez = "";
+    if (db === "16S") { db = "core_nt"; entrez = "biomol_rrna[PROP] AND sequence_from_type[Filter]"; }
+    var p = { CMD: "Put", PROGRAM: prog, DATABASE: db, QUERY: q, HITLIST_SIZE: 50, FORMAT_TYPE: "JSON2_S", TOOL: K.cfg.ncbiTool || "koshika" };
+    if (entrez) p.ENTREZ_QUERY = entrez;
     if (prog === "blastn") p.MEGABLAST = "on";
     if (org) p.ENTREZ_QUERY = '"' + org + '"[Organism]';
     if (K.cfg.ncbiEmail) p.EMAIL = K.cfg.ncbiEmail;
@@ -108,7 +115,7 @@
         K.loading($("blOut"), "Picking up your earlier BLAST search at NCBI…");
         wait(pend.rid, 20, pend.t);
       }
-      $("blEx").onclick = function () { $("blProg").value = "blastn"; fillDb(); $("blDb").value = "rRNA_typestrains/16S_ribosomal_RNA"; $("blIn").value = EX16S; };
+      $("blEx").onclick = function () { $("blProg").value = "blastn"; fillDb(); $("blDb").value = "16S"; $("blIn").value = EX16S; };
     },
     show: function () { var h = K.takeHandoff("blast"); if (h) { $("blIn").value = h.seq; if (h.prog) { $("blProg").value = h.prog; fillDb(); } } }
   };

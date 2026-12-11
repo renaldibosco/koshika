@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script>try{var a=JSON.parse(localStorage.getItem("koshika.appearance")||"null")||{},m=a.mode||"system",r=document.documentElement;r.setAttribute("data-theme",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(a.accent&&a.accent!=="indigo")r.setAttribute("data-accent",a.accent);if(a.size&&a.size!=="m")r.setAttribute("data-size",a.size)}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=20261211f">
+<link rel="stylesheet" href="css/app.css?v=20261211g">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -174,7 +174,7 @@
           <button class="btn" id="mbGo">Identify</button>
           <span class="note" id="mbStat"></span>
         </div>
-        <p class="note" style="margin:10px 0 0"><b>Example</b> downloads a real reference sequence from NCBI rather than one kept in this page. The search runs against NCBI&rsquo;s 16S database of <b>type strains</b> &mdash; the single named reference culture for each species &mdash; which is the right comparison for an identification. How long it takes is up to NCBI: often a few minutes, but fifteen or more when their servers are busy. India&rsquo;s evening is the American morning, which is their busiest time &mdash; a search started late at night or at the weekend comes back far quicker.</p>
+        <p class="note" style="margin:10px 0 0"><b>Example</b> downloads a real reference sequence from NCBI rather than one kept in this page. The search runs against NCBI&rsquo;s 16S database of <b>type strains</b> &mdash; the single named reference culture for each species &mdash; which is the right comparison for an identification. It runs on NCBI&rsquo;s servers and usually takes about a minute.</p>
       </div>
       <div id="mbChecks" style="margin-top:16px"></div>
       <div id="mbOut" style="margin-top:16px"></div>
@@ -239,7 +239,7 @@
 
     <!-- BLAST -->
     <section data-view="blast" class="hidden">
-      <div class="head"><div class="ic c-bl" data-ic="blast"></div><div><h1>BLAST</h1><p>Find similar sequences in NCBI databases. Your query runs on NCBI's BLAST servers. That is usually a few minutes, but can be much longer when they are busy, which is the American working day.</p></div></div>
+      <div class="head"><div class="ic c-bl" data-ic="blast"></div><div><h1>BLAST</h1><p>Find similar sequences in NCBI databases. Your query runs on NCBI's BLAST servers, which usually takes from half a minute to a few minutes depending on the database.</p></div></div>
       <div class="card">
         <div class="grid g3">
           <div><label class="l" for="blProg">Program</label><select class="in" id="blProg"><option value="blastn">blastn: DNA vs DNA</option><option value="blastp">blastp: protein vs protein</option><option value="blastx">blastx: DNA (translated) vs protein</option><option value="tblastn">tblastn: protein vs DNA (translated)</option></select></div>
@@ -755,12 +755,12 @@
 </div>
 
 <script>/* If the design file failed on a weak connection, try again once */(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()){var l=document.createElement("link");l.rel="stylesheet";l.href="css/app.css?retry="+Date.now();document.head.appendChild(l);}}catch(e){}})();</script>
-<script src="js/icons.js?v=20261211f"></script>
-<script src="js/lang.js?v=20261211f"></script>
-<script src="js/config.js?v=20261211f"></script>
-<script src="js/seq.js?v=20261211f"></script>
-<script src="js/core.js?v=20261211f"></script>
-<script src="js/home.js?v=20261211f"></script>
+<script src="js/icons.js?v=20261211g"></script>
+<script src="js/lang.js?v=20261211g"></script>
+<script src="js/config.js?v=20261211g"></script>
+<script src="js/seq.js?v=20261211g"></script>
+<script src="js/core.js?v=20261211g"></script>
+<script src="js/home.js?v=20261211g"></script>
 <script>Koshika.start();</script>
 <div id="liveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 </body>
