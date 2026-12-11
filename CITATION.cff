@@ -1,5 +1,12 @@
 cff-version: 1.2.0
 title: "Koshika: a free browser-based dry laboratory for biology teaching and small labs"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25075353"
+    description: Concept DOI, always resolving to the latest version
+  - type: doi
+    value: "10.5281/zenodo.25075354"
+    description: Version 1.0
 message: >-
   If you use Koshika in teaching, in a report or in a paper, please cite it
   along with the original data sources and the published methods listed under
@@ -12,6 +19,7 @@ authors:
     affiliation: >-
       Department of Biotechnology, Arignar Anna College (Arts & Science),
       Krishnagiri, Tamil Nadu, India
+doi: "10.5281/zenodo.25075353"
 repository-code: "https://github.com/renaldibosco/koshika"
 url: "https://koshika-dun.vercel.app"
 abstract: >-

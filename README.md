@@ -1,6 +1,6 @@
 # Koshika · India's Dry Laboratory
 
-![license](https://img.shields.io/badge/license-MIT-green?style=flat-square) ![stack](https://img.shields.io/badge/stack-HTML_·_JS_·_Vercel_·_Supabase-4338ca?style=flat-square) ![benches](https://img.shields.io/badge/benches-19-0f766e?style=flat-square)
+![license](https://img.shields.io/badge/license-MIT-green?style=flat-square) ![stack](https://img.shields.io/badge/stack-HTML_·_JS_·_Vercel_·_Supabase-4338ca?style=flat-square) ![benches](https://img.shields.io/badge/benches-19-0f766e?style=flat-square) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25075353.svg)](https://doi.org/10.5281/zenodo.25075353)
 
 **कोशिका (koshika) = "cell".** A free, phone-friendly dry laboratory for Indian students, teachers and small labs, connected live to the world's public biology databases.
 
@@ -108,7 +108,9 @@ tools/bump.sh 20261211c
 
 ## Citing
 
-Koshika's About page carries a version number and a build date, so a result can be traced to the build that produced it. If you use it in teaching or in a report, please cite the original data sources (NCBI, Europe PMC, RCSB PDB, Ensembl, UniProt, Reactome, SubtiWiki) and the published methods listed under **References** on that page, alongside Koshika itself.
+> Renaldi, P. (2026). *Koshika: a free browser-based dry laboratory for biology teaching and small labs* (Version 1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25075353
+
+`10.5281/zenodo.25075353` always resolves to the newest version; v1.0 is `10.5281/zenodo.25075354`. Koshika's About page carries a version number and a build date, so a result can be traced to the build that produced it. If you use it in teaching or in a report, please cite the original data sources (NCBI, Europe PMC, RCSB PDB, Ensembl, UniProt, Reactome, SubtiWiki) and the published methods listed under **References** on that page, alongside Koshika itself.
 
 ## Credits
 
