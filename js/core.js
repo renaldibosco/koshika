@@ -144,7 +144,7 @@
     workbench: "workbench", primer: "primerview", search: "search", blast: "blast",
     literature: "literature", wiki: "wiki", structure: "structure", gel: "gel",
     calc: "calc", plasmid: "plasmid", stats: "stats", align: "align",
-    protein: "protein", assay: "assay", buffer: "buffer", gene: "gene", sanger: "sanger", crispr: "crispr", microbe: "microbe", teach: "teach"
+    protein: "protein", assay: "assay", buffer: "buffer", gene: "gene", sanger: "sanger", crispr: "crispr", microbe: "microbe", teach: "teach", account: "account"
   };
   var pending = {};
   function ensure(v) {
@@ -230,9 +230,28 @@
     };
   }
 
+  // Supabase keeps its session under a key beginning sb-. Checking for one here means
+  // account.js itself can wait: twenty kilobytes that a first-time visitor never needs.
+  function hasSavedSession() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("sb-") === 0 && localStorage.getItem(k)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   K.start = function () {
     stamp();
     wireOffline();
+    // Load the account module only for someone it concerns: a saved session to restore, or a
+    // confirmation or password-reset link that brought them here. Opening #/account loads it
+    // through the ordinary lazy route. Everything in core guards on K.account being absent,
+    // so until then saving simply goes to this device, which is the signed-out behaviour.
+    if (/access_token=|error_description=|[?&#]code=/.test(location.hash + location.search) || hasSavedSession()) {
+      ensure("account").catch(function () {});
+    }
     if (K.lang) try { K.lang.apply(K.lang.get()); } catch (e) {}
     if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
     Object.keys(K.views).forEach(function (k) { if (K.views[k].init) try { K.views[k].init(); } catch (e) { console.error(k, e); } });
