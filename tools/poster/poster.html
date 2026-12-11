@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Koshika poster</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body { width:210mm; height:297mm; }
+body { font-family:"Fira Sans",sans-serif; color:#0f172a; background:#fff; }
+.page { width:210mm; height:297mm; display:flex; flex-direction:column; }
+.page > * { flex:0 0 auto; }
+
+/* ---- masthead ---- */
+.top { background:#0f172a; color:#fff; padding:12mm 14mm 13mm; position:relative; overflow:hidden; }
+.top::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2.2mm;
+  background:linear-gradient(90deg,#4338ca,#0d9488 55%,#fcd34d); }
+.mark { display:flex; align-items:center; gap:4.5mm; margin-bottom:7mm; }
+.mark svg { width:13mm; height:13mm; display:block; }
+.eyebrow { font-size:9.5pt; letter-spacing:.26em; text-transform:uppercase; color:#fcd34d; font-weight:600; }
+h1 { font-family:"Archivo Black","Fira Sans",sans-serif; font-weight:900;
+  font-size:46pt; line-height:.94; letter-spacing:-.025em; }
+.tagline { font-size:15.5pt; font-weight:300; color:#cbd5e9; margin-top:3.5mm; line-height:1.3; }
+
+/* ---- hero: claims + QR ---- */
+.hero { display:flex; gap:10mm; padding:9mm 14mm 7mm; align-items:flex-start; }
+.claims { flex:1; }
+.claim { display:flex; gap:4mm; align-items:baseline; padding:2.4mm 0;
+  border-bottom:0.3mm solid #e3e7f0; }
+.claim:last-child { border-bottom:0; }
+.claim b { font-size:14.5pt; font-weight:700; white-space:nowrap; }
+.claim span { font-size:10.5pt; color:#475069; line-height:1.35; }
+.tick { width:5.2mm; height:5.2mm; flex:0 0 5.2mm; border-radius:50%; background:#0d9488;
+  position:relative; top:.8mm; }
+.tick::after { content:""; position:absolute; left:1.5mm; top:1.7mm; width:2.1mm; height:1.1mm;
+  border-left:0.65mm solid #fff; border-bottom:0.65mm solid #fff; transform:rotate(-45deg); }
+
+.scan { flex:0 0 54mm; text-align:center; }
+.scan .box { border:0.9mm solid #0f172a; border-radius:3mm; padding:4mm; background:#fff; }
+.scan img { width:100%; display:block; }
+.scan .url { font-family:"DejaVu Sans Mono",monospace; font-size:9.6pt; font-weight:700;
+  margin-top:3mm; letter-spacing:-.01em; }
+.scan .cap { font-size:8.6pt; color:#64748b; margin-top:1.2mm; letter-spacing:.04em;
+  text-transform:uppercase; }
+
+/* ---- benches ---- */
+.benches { padding:0 14mm; }
+.rule { display:flex; align-items:center; gap:4mm; margin-bottom:5mm; }
+.rule h2 { font-size:11pt; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  white-space:nowrap; }
+.rule i { flex:1; height:0.4mm; background:#cbd3e2; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2.2mm 5mm; }
+.b { font-size:10.4pt; display:flex; gap:2.6mm; align-items:baseline; }
+.b::before { content:""; width:1.8mm; height:1.8mm; flex:0 0 1.8mm; border-radius:50%;
+  background:#4338ca; position:relative; top:-.4mm; }
+
+/* ---- teachers ---- */
+.teach { margin:8mm 14mm 0; background:#f5f6fb; border-left:1.6mm solid #0d9488;
+  border-radius:0 2.5mm 2.5mm 0; padding:5mm 7mm; }
+.teach h3 { font-size:13pt; font-weight:700; margin-bottom:1.6mm; }
+.teach p { font-size:10.4pt; color:#3f4861; line-height:1.45; }
+
+/* ---- footer ---- */
+.foot { margin-top:auto; padding:6mm 14mm 7mm; border-top:0.4mm solid #e3e7f0;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:8mm; }
+.foot .who { font-size:10pt; line-height:1.5; }
+.foot .who b { font-weight:700; }
+.foot .who em { font-style:normal; color:#64748b; }
+.foot .cite { font-size:8.4pt; color:#64748b; text-align:right; line-height:1.5;
+  font-family:"DejaVu Sans Mono",monospace; }
+</style></head>
+<body><div class="page">
+
+  <div class="top">
+    <div class="mark">
+      <svg viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><circle cx="24" cy="24" r="16" fill="none" stroke="#fcd34d" stroke-width="2.6"/><path d="M18 14c6 4 7 15 12 20M30 14c-6 4-7 15-12 20" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M20 19h8M19 24h10M20 29h8" stroke="#fcd34d" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="eyebrow">India&rsquo;s Dry Laboratory</div>
+    </div>
+    <h1>KOSHIKA</h1>
+    <p class="tagline">Nineteen bioinformatics benches that run in the browser<br>on the phone already in your pocket.</p>
+  </div>
+
+  <div class="hero">
+    <div class="claims">
+      <div class="claim"><i class="tick"></i><div><b>Free, no account</b><br><span>Nothing to sign up for, nothing to install. Open it and work.</span></div></div>
+      <div class="claim"><i class="tick"></i><div><b>Built for a phone</b><br><span>Every bench is usable on a small screen, on a slow connection.</span></div></div>
+      <div class="claim"><i class="tick"></i><div><b>Works offline</b><br><span>Save it once and the calculating benches keep working with no signal.</span></div></div>
+      <div class="claim"><i class="tick"></i><div><b>States its methods</b><br><span>Each bench names the published method it follows &mdash; and where that method stops.</span></div></div>
+    </div>
+    <div class="scan">
+      <div class="box"><img src="qr.svg" alt="QR code"></div>
+      <div class="url">koshika-dun.vercel.app</div>
+      <div class="cap">Scan or type it in</div>
+    </div>
+  </div>
+
+  <div class="benches">
+    <div class="rule"><h2>The nineteen benches</h2><i></i></div>
+    <div class="grid">
+      <div class="b">Sequence Workbench</div>
+      <div class="b">Primer Studio</div>
+      <div class="b">BLAST</div>
+      <div class="b">Microbe ID (16S)</div>
+      <div class="b">Alignment &amp; Tree</div>
+      <div class="b">Gel Simulator</div>
+      <div class="b">Plasmid Studio</div>
+      <div class="b">CRISPR Designer</div>
+      <div class="b">Sanger Viewer</div>
+      <div class="b">Protein Properties</div>
+      <div class="b">3D Structures</div>
+      <div class="b">Gene Explorer</div>
+      <div class="b"><span><em style="font-style:italic">Bacillus</em> Wiki</span></div>
+      <div class="b">NCBI Search</div>
+      <div class="b">Literature</div>
+      <div class="b">Lab Calculators</div>
+      <div class="b">Buffers &amp; Media</div>
+      <div class="b">Stats &amp; Graphs</div>
+      <div class="b">Assay Analysis</div>
+    </div>
+  </div>
+
+  <div class="teach">
+    <h3>For teachers &mdash; eleven practicals, ready to run</h3>
+    <p>One exercise per bench, each with the aim, the steps, the result a class should reach,
+       what belongs in the record and a question to discuss. They print one exercise to a page,
+       and a class with no computer lab can still do every one of them.</p>
+  </div>
+
+  <div class="foot">
+    <div class="who">
+      <b>Built by Paul Renaldi</b><br>
+      <em>I B.Sc. Biotechnology &middot; Arignar Anna College, Krishnagiri</em>
+    </div>
+    <div class="cite">
+      Open source, MIT licensed<br>
+      github.com/renaldibosco/koshika<br>
+      doi.org/10.5281/zenodo.25075353
+    </div>
+  </div>
+
+</div></body></html>
