@@ -535,6 +535,12 @@ body[data-bench=microbe]{--bench:#0d9488}
 
 /* "you are looking at an old copy": has to be visible without being a modal, because the
    page underneath may be the only thing that works if the network is bad */
+/* a DOI is one long unbroken token; in a monospace block it pushes the whole page wider
+   than the phone rather than wrapping */
+.card p.mono{overflow-wrap:anywhere;word-break:break-word}
+/* long unbroken tokens — DOIs, URLs, accessions, email addresses — push a card wider
+   than a small phone instead of wrapping. Cheap phones are the point of this site. */
+.card p,.card li,.card dd,.card summary{overflow-wrap:break-word}
 .updbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:12px;
   max-width:min(560px,calc(100vw - 24px));background:#0f172a;color:#fff;padding:12px 14px;border-radius:14px;
   box-shadow:0 18px 44px rgba(0,0,0,.35);font-size:14.5px;line-height:1.45}
